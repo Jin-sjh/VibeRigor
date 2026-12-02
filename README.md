@@ -29,6 +29,9 @@ npx --yes skills add <本仓库来源> --skill viberigor setup-engineering-skill
 - [文件布局、共享写入与恢复协议](viberigor/references/project-contract.md)
 - [Agent 目录、入口与验证说明](viberigor/references/agent-adapters.md)
 - [按需求聚合的第三方产物路径协议](viberigor/references/artifact-paths.md)
+- [Engine 的固定候选、主辅交接与阶段验收](viberigor/references/engine.md)
+
+Engine 通过指令与已有执行记录实现，不是额外运行程序。它按阶段内的具体问题自动选择既定清单中的一个主 Skill，辅助调用须有明确触发，默认只返回意见；切换须继承已有成果，重要分歧按需求与证据协调，必要门禁缺失就保留阻塞。项目化正文默认放 `.viberigor/workflow/engine.md`，问题、调用、裁决和验收沿用同一执行记录。配置工程体系不自动开始业务研发。
 
 执行中产生的文档默认集中在 `.viberigor/artifacts/`：项目共有资料放 `project/context/`、`project/architecture/`；每个独立需求放 `changes/<需求编号-简短名称>/`，按需包含 `requirement.md`、`design.md`、`plan.md`、`verification.md`、`knowledge.md`。子任务、重试和跨会话共用原需求目录，原生需求目录登记复用，不复制。工程接入时只配置这套约定，不创建空需求目录。调用第三方前传入具体输出路径，之后检查完整差异。
 
@@ -36,7 +39,7 @@ npx --yes skills add <本仓库来源> --skill viberigor setup-engineering-skill
 
 ## 维护与发布
 
-两个模块的业务内容各自维护。共同写入协议、产物路径协议、Agent 适配和 manifest 模板以 `viberigor/` 内文件为唯一维护源，独立安装的模块携带生成副本，避免依赖安装后的兄弟目录布局。更新维护源后执行：
+两个模块的业务内容各自维护。共同写入协议、产物路径协议、Engine、Agent 适配和 manifest 模板以 `viberigor/` 内文件为唯一维护源，独立安装的模块携带生成副本，避免依赖安装后的兄弟目录布局。更新维护源后执行：
 
 ```sh
 node tools/sync-shared.mjs

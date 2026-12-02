@@ -100,18 +100,7 @@
 
 #### 阶段内遇到具体问题时的 Skill 选择
 
-先按阶段确定要解决的问题，选已安装且匹配的一个主 skill，出现下一类问题时再切换。工具缺失时用仓库现有流程完成对应阶段。L0 可以直接完成。
-
-| 情况 | 首选与后续选择 |
-|---|---|
-| 需求模糊、有业务约束待确认 | 已有需求文档或术语用 `grill-with-docs`。只有初步构想且本地有 `grill-me` 时用它追问。需求明确、实现方案仍需比较时用 `brainstorming`。 |
-| 理解存量代码、核实关键假设 | 根据源码追踪行为用 `source-driven-development`。对关键推断做交叉验证用 `doubt-driven-development`。需要把工程命令、索引、惯例或限制整理成可复用上下文时用 `context-engineering`。 |
-| 设计领域、模块和契约 | 术语与实体关系用 `domain-modeling`，新模块职责与边界用 `codebase-design`，存量耦合诊断用 `improve-codebase-architecture`，公共接口用 `api-and-interface-design`，重要决策记录用 `documentation-and-adrs`。 |
-| 方案已定、需要规划 | 拆成有验证步骤的实施计划用 `writing-plans`。偏重跨模块依赖与任务边界时可用 `planning-and-task-breakdown`，产物合入同一份计划。 |
-| 开始执行 | 已有实施计划用 `executing-plans`；需要划分可独立验证的存量修改，用 `incremental-implementation`。需隔离工作区时用 `using-git-worktrees`。并行或子 Agent 执行须符合当前授权与任务依赖。 |
-| Bug、失败或异常 | 用 `systematic-debugging` 诊断，确定预期行为后用 `test-driven-development` 补能观察到失败的回归场景。 |
-| 重构或专项工作 | 局部可读性用 `code-simplification`。接口下线和数据迁移用 `deprecation-and-migration`。性能基线与瓶颈用 `performance-optimization`，权限与安全检查用 `security-and-hardening`，流水线门禁用 `ci-cd-and-automation`，日志和指标用 `observability-and-instrumentation`，无障碍用 `accessibility-engineering`，真实浏览器路径用 `browser-testing-with-devtools`。 |
-| 准备交付 | 用 `verification-before-completion` 核对实际验证。需要发起评审用 `requesting-code-review`，需要系统化检查存量回归与范围用 `code-review-and-quality`，收到意见后用 `receiving-code-review`。 |
+统一遵守本包 [Engine 调用协调](engine.md) 的固定候选与触发条件表，不在本文维护第二份路由表。配置时生成项目版 Engine 并将此引用改为其实际路径，要求每个问题和 Skill 调用前先读。阶段输入、产物和门禁仍以本文为准，具体问题主辅选择、交接和验收由 Engine 协调。候选缺失先核查原因，仅使用适用的既定替代；无替代则记录阻塞，不泛化为让其他 Skill 或当前 Agent 临时代替。L0 沿既定流程可直接完成并验证，不强制调用 Skill。
 
 ## C. 交付与持续演进
 
