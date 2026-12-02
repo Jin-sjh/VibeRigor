@@ -10,7 +10,7 @@ if (process.argv.slice(2).some(arg => arg !== '--check')) {
 }
 const copies = [];
 for (const module of ['setup-engineering-skills', 'repo-rule-system']) {
-  for (const name of ['project-contract.md', 'agent-adapters.md', 'artifact-paths.md']) {
+  for (const name of ['project-contract.md', 'agent-adapters.md', 'artifact-paths.md', 'engine.md']) {
     copies.push([`viberigor/references/${name}`, `${module}/references/${name}`]);
   }
 }
