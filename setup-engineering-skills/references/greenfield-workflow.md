@@ -2,7 +2,11 @@
 
 ## 执行前读取进度
 
-先按技能入口“执行记录与中断恢复”的规则，读取项目入口指定的执行记录，默认路径为 `.agent/workflow-state.md`。本文件适用新项目的七阶段流程，首版及后续增量按本次执行范围分别建执行段。先核验未完成步骤的实际状态，再恢复本次阶段。
+先按技能入口“执行记录与中断恢复”的规则，读取 manifest／项目入口指定的执行记录，新建默认路径为 `.viberigor/state/workflow-state.md`；已有 `.agent/workflow-state.md` 或等价位置时复用登记，不另建。本文件适用新项目的七阶段流程，首版及后续增量按本次执行范围分别建执行段。先核验未完成步骤的实际状态，再恢复本次阶段。
+
+只配置本流程时，完成项目化的流程正文与交接即可，不自动进入产品研发。由 VibeRigor 组合接入时按主入口交接后续规则模块，共享文件的写入遵守本包 project-contract 协议。
+
+开始任何生成文档的阶段前，读取项目已登记的产物路径协议；配置阶段依据本包 [产物路径协议](artifact-paths.md) 生成项目版，并将本段替换为该项目真实引用。项目共有资料复用 project 范围；独立需求使用稳定 ID 的单一目录，调用每个 Skill 时传入具体输入／输出文件路径。原生规格目录登记复用，不复制；阶段产物不是额外创建整套文档的要求。
 
 每阶段开始时将其展开为可核验步骤，执行前登记进行中，每步结束保存结果、产物、验证证据和下一动作。阻塞或待确认时保存恢复条件，阶段通过时记录门禁证据。将本分支配置到项目时，同时写入入口中的恢复规则和实际记录路径。
 
@@ -50,7 +54,7 @@
 
 输入为阶段 3 选出的任务及其关联需求、技术方案和验收标准。
 
-常规任务以 Superpowers 为主执行流程。先读取关联材料，用 `writing-plans` 将任务细化到文件修改、实现步骤和验证方式。需要隔离时用 `using-git-worktrees`。按授权和依赖选择 `executing-plans` 或 `subagent-driven-development`。用 `test-driven-development` 实现需要覆盖的业务行为，异常和失败交给 `systematic-debugging`。阶段内进行 `requesting-code-review` 与 `verification-before-completion`，按授权保存提交或 PR。
+常规任务以 Superpowers 为主执行流程。先读取关联材料，用 `writing-plans` 将任务细化到文件修改、实现步骤和验证方式，显式指定当前需求已登记的 plan 产物路径（无原生权威文件时为需求目录下 `plan.md`），不沿第三方默认位置重复创建。需要隔离时用 `using-git-worktrees`。按授权和依赖选择 `executing-plans` 或 `subagent-driven-development`。用 `test-driven-development` 实现需要覆盖的业务行为，异常和失败交给 `systematic-debugging`。阶段内进行 `requesting-code-review` 与 `verification-before-completion`，评审与验证记录写入本需求已登记产物，按授权保存提交或 PR。
 
 跨会话、长周期复杂任务可选 GSD Core 为主编排器，导入已有需求和方案，按 Discuss、Plan、Execute、Fresh Context、Verify、Ship 推进。入口包括 `gsd-plan-phase`、`gsd-execute-phase`、`gsd-verify-work`。单项任务确定一个主编排器，并引用既有任务与规格。
 
@@ -107,7 +111,7 @@ L0 做相关基础检查，L1 明确局部验收并运行相关测试，L2 按�
 
 输入为开发和交付中已验证的故障根因、有效方案及工程决策。
 
-用 Compound Engineering `/ce-compound` 或项目现有知识流程记录现象、原因、失败尝试、有效方案、验证及预防方法。经验保存在项目知识目录，常见位置为 `docs/solutions/`。开发下一轮任务前检索相关经验。按需更新入口规则、skills、测试及 CI，并记录自动门禁实际启用情况。
+用 Compound Engineering `/ce-compound` 或项目现有知识流程记录现象、原因、失败尝试、有效方案、验证及预防方法。经验默认保存在本需求 `knowledge.md`；已有权威经验位置时登记复用，不另建 `docs/solutions/`。将实际输出路径传给工具，遇到工具硬性位置约束先核实并登记，不能事后复制一份充当统一。开发下一轮任务前检索并引用相关经验。按需更新入口规则、skills、测试及 CI，并记录自动门禁实际启用情况。
 
 经验可在各阶段产生，经过验证即可沉淀。随后按阶段 6 进入下一轮增量迭代。
 
