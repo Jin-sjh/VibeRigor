@@ -84,12 +84,12 @@
 
 产物为增量规格和可执行计划。门禁为下一任务的依赖已满足，修改与验证边界明确。
 
-### 7. 隔离开发与阶段验证
+### 7. 当前工作区开发与阶段验证
 
 输入为任务及其关联规格、方案、验收条件和基线。
 
 1. 读取相关上下文与工程经验，复查当前实现、工作区改动和基线。
-2. 需要隔离时用 `using-git-worktrees`，按项目约定和授权建立恢复点。
+2. 核对当前工作区、已有修改与恢复点；暂不安装或调用 worktree Skill，不创建、切换或删除工作树。第三方调用显式携带此约束。
 3. 用 `executing-plans` 或授权的 `subagent-driven-development` 执行计划。用 `incremental-implementation` 小步修改，按需要通过 `test-driven-development` 补测试并实现。
 4. 跑新增行为测试、相关回归和规则检查，用 `verification-before-completion` 核对结果。异常先 `systematic-debugging` 定位，失败留在本阶段修复并复验。
 5. 阶段通过后记录验证证据与检查点，按授权保存提交，再进入下一任务。影响扩大时返回阶段 5，规格变化时更新阶段 6。
@@ -138,7 +138,7 @@
 | 任务 | 路径与验收重点 |
 |---|---|
 | 常规 Bug | `systematic-debugging` → 复现与根因 → 失败测试 → 最小修复 → 完成前验证与相关回归 → 按授权提交。范围内修复对应阶段 4–9。 |
-| 增量功能 | `grill-with-docs` → OpenSpec 探索 → 影响分析 → 提案 → 实施计划 → 按需隔离 → TDD 与增量实现 → 审查、回归、CI → 交付与归档。 |
+| 增量功能 | `grill-with-docs` → OpenSpec 探索 → 影响分析 → 提案 → 实施计划 → 当前工作区执行 → TDD 与增量实现 → 审查、回归、CI → 交付与归档。 |
 | 架构重构 | 架构与耦合分析 → 特征测试 → 接口影响分析 → 方案评审 → 分阶段重构与检查点 → 完整回归 → ADR。按确定的行为契约验收。 |
 | 性能优化 | `performance-optimization` → 可比较的 Benchmark 基线 → Profiling → 瓶颈与方案 → 小步实施 → 同条件复测 → 功能回归 → 沉淀结果。 |
 | 系统迁移 | `deprecation-and-migration` → 技术与兼容方案 → OpenSpec 变更 → 必要时 Task Master 依赖管理与 GSD 阶段执行 → 数据验证与回归 → 按方案灰度 → 部署验证与恢复准备。 |

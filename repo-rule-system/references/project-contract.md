@@ -21,6 +21,7 @@
 | 需主动读取的目录规则 | `.viberigor/rules/scopes/<模块名>.md` | repo-rule-system |
 | 四份工程专题 | `.viberigor/rules/topics/<专题名>.md` | repo-rule-system |
 | 本次接入和后续流程执行记录 | `.viberigor/state/workflow-state.md` | 协调者 |
+| 所选流程的安装与阶段能力报告 | `.viberigor/state/installation-report.json` | setup 提供证据，协调者登记 |
 | Agent 启动入口的受管区块、必要适配文件 | Agent 实际支持的位置 | 协调者 |
 | 原生路径规则的匹配配置 | Agent 实际支持的位置 | repo-rule-system 提供，协调者接入 |
 | 技能、安装锁文件 | 安装工具与 Agent 支持的项目级位置 | setup-engineering-skills |
@@ -33,6 +34,8 @@
 后续研发及第三方调用遵守 [按需求聚合的产物路径协议](artifact-paths.md)。可配置位置的文档按需求集中，只有工具实际依赖的原生落点保留；不能一概将“第三方产物”视为外置例外。接入时将协议项目化并由工程流程明确要求调用前先读，生成文件中的引用必须指向项目内真实路径，而不是安装包相对路径。
 
 工作流中每个问题的主辅选择、交接、切换和门禁遵守 [Engine 调用协调](engine.md)，候选限于本套既定清单。Engine 与产物协议是互补的项目执行正文，沿用同一 workflow-state，不为每个 Skill 另建状态文件。共享入口由协调者写入必要的先读要求，详细规则由工程流程引用项目化 Engine。
+
+安装成功与阶段可执行按 [安装闭环](installation.md) 分别判断，必要依赖和 Agent 发现缺口必须登记。当前不接入 worktree，保护原工作区及已有改动，不因第三方默认要求创建、切换或删除工作树。
 
 ## 二、入口与正文
 
@@ -68,7 +71,7 @@ manifest 使用 JSON，至少包含以下字段（主入口包附有初始模板
 
 - `schemaVersion`、`contractVersion`、`projectRoot`（项目相对根用 `.`）、`updatedAt`（带时区）。
 - `targets`：Agent id、使用端、实际版本或未知、技能目录、安装工具标识与版本、入口及加载方式、验证状态与证据。不同工具的 Agent id 分别登记；不能把 Skills CLI 的 id 原样假定为 OpenSpec id。
-- `paths`：索引、执行记录、流程正文、规则正文、项目化 Engine（`engine`）、产物协议及默认产物根的实际项目相对路径；未接入项使用 null。
+- `paths`：索引、执行记录、流程正文、规则正文、项目化 Engine（`engine`）、安装报告（`installationReport`）、产物协议及默认产物根的实际项目相对路径；未接入项使用 null。
 - `changes`：按产物路径协议维护需求 ID、权威目录、关联需求及角色到文件路径的映射，不接管业务任务状态。版本 1 的旧清单按该协议增量升级，保留原文件位置。
 - `files`：实际存在的文件路径、维护方、受管范围（全文或区块标记）、上次写入受管内容的 SHA-256、来源及验证状态。不要将未执行的草案记成已生成文件。
 

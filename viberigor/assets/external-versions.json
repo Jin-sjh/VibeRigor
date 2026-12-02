@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-02",
+  "purpose": "Verified upstream baseline, not a mandatory permanent version lock. Target projects record their actual versions separately.",
+  "skillsCli": {
+    "package": "skills",
+    "version": "1.10.0",
+    "verification": "Actual --version and --help; --list cannot combine with --json"
+  },
+  "sources": [
+    {
+      "source": "addyosmani/agent-skills",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "verifiedCatalogCount": 26,
+      "verifiedBaseSkills": [
+        "git-workflow-and-versioning",
+        "api-and-interface-design",
+        "context-engineering",
+        "documentation-and-adrs",
+        "ci-cd-and-automation",
+        "security-and-hardening",
+        "performance-optimization"
+      ],
+      "verification": "CLI list and requested names checked; not a full runtime compatibility test",
+      "verifiedBrownfieldSkills": [
+        "source-driven-development",
+        "doubt-driven-development",
+        "incremental-implementation",
+        "planning-and-task-breakdown",
+        "code-review-and-quality",
+        "deprecation-and-migration",
+        "code-simplification"
+      ],
+      "verifiedOptionalSkills": [
+        "browser-testing-with-devtools",
+        "accessibility-engineering",
+        "observability-and-instrumentation",
+        "shipping-and-launch"
+      ]
+    },
+    {
+      "source": "mattpocock/skills",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "verifiedCatalogCount": 40,
+      "verifiedBaseSkills": [
+        "setup-matt-pocock-skills",
+        "grill-with-docs",
+        "domain-modeling",
+        "codebase-design",
+        "ask-matt",
+        "writing-for-agents"
+      ],
+      "verification": "CLI list and requested names checked; not a full runtime compatibility test",
+      "verifiedBrownfieldSkills": [
+        "improve-codebase-architecture"
+      ],
+      "verifiedOptionalSkills": []
+    },
+    {
+      "source": "obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "verifiedCatalogCount": 15,
+      "verifiedBaseSkills": [
+        "using-superpowers",
+        "brainstorming",
+        "writing-plans",
+        "executing-plans",
+        "test-driven-development",
+        "systematic-debugging",
+        "verification-before-completion",
+        "requesting-code-review",
+        "receiving-code-review",
+        "subagent-driven-development",
+        "dispatching-parallel-agents",
+        "finishing-a-development-branch",
+        "writing-skills",
+        "diagnosing-superpowers"
+      ],
+      "verification": "CLI list and requested names checked; not a full runtime compatibility test",
+      "verifiedBrownfieldSkills": [],
+      "verifiedOptionalSkills": []
+    }
+  ],
+  "otherFrameworks": {
+    "status": "not verified here; resolve official project-scoped installation and actual entries before using selected stages"
+  },
+  "installationSmoke": {
+    "skill": "verification-before-completion",
+    "source": "obra/superpowers",
+    "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "agents": [
+      "codex",
+      "claude-code",
+      "qoder-cn"
+    ],
+    "result": "Installed into an isolated temporary project; three project copies, name/content and lock commit verified.",
+    "limitation": "Not installed into VibeRigor or global directories. No live Agent discovery or workflow execution verified."
+  }
+}

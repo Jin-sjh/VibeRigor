@@ -30,6 +30,10 @@ npx --yes skills add <本仓库来源> --skill viberigor setup-engineering-skill
 - [Agent 目录、入口与验证说明](viberigor/references/agent-adapters.md)
 - [按需求聚合的第三方产物路径协议](viberigor/references/artifact-paths.md)
 - [Engine 的固定候选、主辅交接与阶段验收](viberigor/references/engine.md)
+- [安装闭环与阶段能力核对](viberigor/references/installation.md)
+- [外部版本核对记录](external-versions.json)
+
+安装时根据选定流程补齐必需能力：先核对真实来源、精确名称与 CLI 参数，再检查落盘、必要资源、Agent 发现及阶段缺口。基础三包安装完成不等于全流程已就绪。当前在现有工作区执行，不接入 worktree；此约束同时传给第三方 Skill，避免其默认指令间接创建工作树。版本文件记录核对基线，不强制永久锁定；项目 manifest／安装报告记录实际装入版本。
 
 Engine 通过指令与已有执行记录实现，不是额外运行程序。它按阶段内的具体问题自动选择既定清单中的一个主 Skill，辅助调用须有明确触发，默认只返回意见；切换须继承已有成果，重要分歧按需求与证据协调，必要门禁缺失就保留阻塞。项目化正文默认放 `.viberigor/workflow/engine.md`，问题、调用、裁决和验收沿用同一执行记录。配置工程体系不自动开始业务研发。
 
@@ -39,7 +43,7 @@ Engine 通过指令与已有执行记录实现，不是额外运行程序。它�
 
 ## 维护与发布
 
-两个模块的业务内容各自维护。共同写入协议、产物路径协议、Engine、Agent 适配和 manifest 模板以 `viberigor/` 内文件为唯一维护源，独立安装的模块携带生成副本，避免依赖安装后的兄弟目录布局。更新维护源后执行：
+两个模块的业务内容各自维护。共同写入协议、产物路径协议、Engine、安装闭环、Agent 适配和 manifest 模板以 `viberigor/` 内文件为唯一维护源；外部版本以根目录 `external-versions.json` 为维护源。独立安装的模块携带生成副本，避免依赖安装后的兄弟目录布局。更新维护源后执行：
 
 ```sh
 node tools/sync-shared.mjs

@@ -1,6 +1,6 @@
 # 工程工作流 Engine：选择、交接与验收
 
-Engine 版本：1。维护源为本仓库 `viberigor/references/engine.md`，模块携带同步副本。Engine 是主执行者按本文执行的协调职责，不是独立运行程序，也不自动创建子 Agent。它不改变完整接入的 setup → rules 顺序，不因读取阶段文档启动未授权研发。
+Engine 版本：2。维护源为本仓库 `viberigor/references/engine.md`，模块携带同步副本。Engine 是主执行者按本文执行的协调职责，不是独立运行程序，也不自动创建子 Agent。它不改变完整接入的 setup → rules 顺序，不因读取阶段文档启动未授权研发。
 
 配置工作流时由 setup 将本文项目化到 `paths.engine`，新建默认 `.viberigor/workflow/engine.md`，填入实际可用能力、工作流与记录位置，删去源码发布说明。由工程流程明确要求开始工作和调用 Skill 前先读项目版；不依赖安装包相对路径。仅安装技能时不创建项目 Engine 或业务需求。
 
@@ -14,7 +14,7 @@ Engine 版本：1。维护源为本仓库 `viberigor/references/engine.md`，模
 
 ## 二、固定候选与触发条件
 
-候选仅来自现有 setup 七／十阶段流程及其专项表；工具名称以其在本套流程中的简称标识，实际入口按已安装版本核对。候选表不是新的安装清单。项目版只标记可用、不可用及证据，不能因机器还装有其他 Skill 就扩充清单或自动安装。
+候选仅来自现有 setup 七／十阶段流程及其专项表；工具名称以其在本套流程中的简称标识，实际入口按已安装版本核对。候选表不是新的安装清单。阶段执行前必须依据项目安装报告核实本路径必要能力；基础三包完成不等于全流程可执行。项目版只标记可用、不可用及证据，不能因机器还装有其他 Skill 就扩充清单或自动安装。
 
 | 问题 | 默认主 Skill／工具 | 切换或辅助的明确条件 | 交接产物／完成依据 |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Engine 版本：1。维护源为本仓库 `viberigor/references/engine.md`，模
 | 实施计划 | `writing-plans` | 主要困难是跨模块任务依赖时主选 `planning-and-task-breakdown`；局部依赖检查可仅作辅助意见 | 一份权威计划，步骤、依赖、检查点可验证 |
 | 按计划实施 | `executing-plans` | 需明确切分存量行为修改时主选 `incremental-implementation`；只有已授权子 Agent 执行且任务可独立验证时选 `subagent-driven-development` | 实现对应计划，各步有相关回归证据 |
 | 长周期主编排 | 常规维持 Superpowers 的既定执行路径 | 已接入且明确选择 GSD 为本任务主编排器时使用其既有阶段；不能与 Superpowers 各维护一套进度或计划 | 同一需求、同一计划、可恢复的交接状态 |
-| 工作区隔离 | `using-git-worktrees` | 仅当已有改动冲突、需要隔离环境或已授权并行时触发；沿用已确认的工作树，不重复创建 | 工作区、分支、路径和恢复点已核实 |
+| 当前工作区准备 | 直接检查现有工作区，不调用 worktree Skill | 暂不接入 worktree；第三方要求隔离时显式传入当前工作区约束，保护用户已有改动 | 当前目录、分支、已有改动和恢复点已核实 |
 | 缺陷或验证失败 | `systematic-debugging` | 复现与预期明确后，用 `test-driven-development` 处理需要覆盖的回归行为；失败不意味着随意改选规划工具 | 根因证据、针对性修复及有效回归 |
 | 专项治理 | 按问题选 `code-simplification`、`deprecation-and-migration`、`performance-optimization`、`security-and-hardening` 或 `ci-cd-and-automation` | 分别对应局部复杂度、迁移、测得性能瓶颈、安全／权限、流水线；日志指标问题用 `observability-and-instrumentation`，无障碍问题用 `accessibility-engineering` | 范围明确，行为／兼容、性能或专项门禁有证据 |
 | 代码审查 | 常规用 `requesting-code-review` | 系统性存量回归与范围审查主选 `code-review-and-quality`；已配置 GStack 且选择其主审查路径时用 `review`；收到意见用 `receiving-code-review` 协调落实 | 一份主审查结论，意见关联修订和复验证据 |
