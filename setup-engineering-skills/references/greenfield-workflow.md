@@ -54,7 +54,7 @@
 
 输入为阶段 3 选出的任务及其关联需求、技术方案和验收标准。
 
-常规任务以 Superpowers 为主执行流程。先读取关联材料，用 `writing-plans` 将任务细化到文件修改、实现步骤和验证方式，显式指定当前需求已登记的 plan 产物路径（无原生权威文件时为需求目录下 `plan.md`），不沿第三方默认位置重复创建。需要隔离时用 `using-git-worktrees`。按授权和依赖选择 `executing-plans` 或 `subagent-driven-development`。用 `test-driven-development` 实现需要覆盖的业务行为，异常和失败交给 `systematic-debugging`。阶段内进行 `requesting-code-review` 与 `verification-before-completion`，评审与验证记录写入本需求已登记产物，按授权保存提交或 PR。
+常规任务以 Superpowers 为主执行流程。先读取关联材料，用 `writing-plans` 将任务细化到文件修改、实现步骤和验证方式，显式指定当前需求已登记的 plan 产物路径（无原生权威文件时为需求目录下 `plan.md`），不沿第三方默认位置重复创建。当前不使用 worktree，在现有工作区执行，并将该约束传给第三方 Skill。按授权和依赖选择 `executing-plans` 或 `subagent-driven-development`。用 `test-driven-development` 实现需要覆盖的业务行为，异常和失败交给 `systematic-debugging`。阶段内进行 `requesting-code-review` 与 `verification-before-completion`，评审与验证记录写入本需求已登记产物，按授权保存提交或 PR。
 
 跨会话、长周期复杂任务可选 GSD Core 为主编排器，导入已有需求和方案，按 Discuss、Plan、Execute、Fresh Context、Verify、Ship 推进。入口包括 `gsd-plan-phase`、`gsd-execute-phase`、`gsd-verify-work`。单项任务确定一个主编排器，并引用既有任务与规格。
 
@@ -68,7 +68,7 @@ Git、接口、领域、上下文等专项 skills 只在对应问题出现时加
 
 L0 做相关基础检查，L1 明确局部验收并运行相关测试，L2 按功能规格与实施计划做回归和审查，L3 审查跨模块影响并分阶段验证，L4 明确兼容、迁移、停止和恢复方式。首版任务引用阶段 2 的功能规格与阶段 3 的任务，首版后的正式增量按阶段 6 管理。
 
-每项任务开始前确认验收、依赖、现有实现与相关验证基线。每个独立步骤完成后运行相关检查，记录结果与恢复点，再推进后续步骤。工作树用于需要隔离并行改动、工作区冲突或独立环境的情形。新增失败留在当前步骤修复并复验，规格与架构变化返回阶段 2，依赖或任务边界变化返回阶段 3。保护已有工作区修改，数据和外部状态恢复须另行设计。
+每项任务开始前确认验收、依赖、现有实现与相关验证基线。每个独立步骤完成后运行相关检查，记录结果与恢复点，再推进后续步骤。先检查当前工作区和用户已有修改；暂不创建、切换或删除 worktree。新增失败留在当前步骤修复并复验，规格与架构变化返回阶段 2，依赖或任务边界变化返回阶段 3。保护已有工作区修改，数据和外部状态恢复须另行设计。
 
 ### 阶段内遇到具体问题时的 Skill 选择
 

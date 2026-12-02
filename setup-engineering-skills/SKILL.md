@@ -55,7 +55,7 @@ description: 为新项目或已有项目配置项目级 AI 工程 skills，并�
 | 1. 产品构想、需求与 PRD | `grill-me / grill-with-docs` → GStack `office-hours` → BMAD `product-brief`、`prd`、`ux` → `plan-ceo-review` | 产品简报、PRD、UX 和评审结论。用户确认目标、MVP 与核心需求后进入架构阶段。 |
 | 2. 系统架构与功能规格 | `domain-modeling` → BMAD `architecture` → `codebase-design` → `api-and-interface-design` → Spec Kit `constitution → specify → clarify → plan` → `plan-eng-review` | 领域模型、整体架构、接口契约、工程原则、功能规格和技术方案。确认核心边界与关键决策。 |
 | 3. 任务拆解与研发排期 | BMAD Epic／Story → Spec Kit `tasks → analyze` → Task Master 导入、复杂度分析、细化和依赖检查 → Sprint／Projects 排期 → `next_task` | 规格一致的任务列表、依赖、验收标准、排期与下一项可执行任务。指定一个权威任务状态来源。 |
-| 4. AI Coding 工程开发 | 读取任务关联需求／方案／验收 → Superpowers 实施计划、按需隔离、执行与 TDD → 阶段内评审和验证 | 实现、测试和阶段验证记录。异常用 `systematic-debugging`。跨会话长任务可选择 GSD 为主编排器。 |
+| 4. AI Coding 工程开发 | 读取任务关联需求／方案／验收 → Superpowers 实施计划、当前工作区执行与 TDD → 阶段内评审和验证 | 实现、测试和阶段验证记录。异常用 `systematic-debugging`。跨会话长任务可选择 GSD 为主编排器。 |
 | 5. 测试、审查与产品交付 | 完成前验证 → 主代码审查 → 浏览器 QA → Hooks／CI → PRD／Spec 验收 → 发布 → 任务状态更新 | 验收证据、评审、CI 和发布记录。失败返回实现或相关设计阶段。通过相应检查和审批后完成交付。 |
 | 6. 首版后的增量需求 | OpenSpec `explore → propose` → 确认变更 → `apply` → 测试审查 → `sync → archive` | 增量变更、更新后的权威规格和归档。明确与首版 Spec Kit 产物的衔接。 |
 | 7. 经验沉淀与持续改进 | 已验证经验 → Compound／知识目录 → 按需更新 Rules、Skills、Tests、CI → 下一轮迭代 | 可检索的工程知识与实际启用的质量门禁。各阶段有已验证经验时即可沉淀。 |
@@ -74,7 +74,7 @@ description: 为新项目或已有项目配置项目级 AI 工程 skills，并�
 | 每次任务 | 4. 需求理解与任务分级。识别 Bug、功能、重构、性能或迁移，取复杂度和风险的较高等级。 | 任务类型、范围、验收条件、风险依据及专项路径。 |
 | 每次任务 | 5. 影响分析与方案设计。检查上下游、接口、数据、状态、性能、安全、测试与回退。 | 技术方案、兼容策略、回归范围和恢复方式明确，必要取舍已经确认。 |
 | 每次任务 | 6. 增量规格与实施计划。OpenSpec 提案、设计、规格和任务，Superpowers 细化可验证步骤。 | 每项任务的范围、依赖、验收和检查点清楚。复杂依赖按需接入 Task Master。 |
-| 每次任务 | 7. 隔离开发与分阶段验证。按计划、TDD 和增量实现，每步完成相关回归与规则检查。 | 通过验证再保存检查点并继续。失败停在当前阶段修复，影响扩大返回阶段 5。 |
+| 每次任务 | 7. 当前工作区开发与分阶段验证。按计划、TDD 和增量实现，每步完成相关回归与规则检查。 | 通过验证再保存检查点并继续。失败停在当前阶段修复，影响扩大返回阶段 5。 |
 | 交付阶段 | 8. 回归测试与质量审查。按风险组合六类验证、代码审查、真实路径 QA 与 CI。 | 新增行为和旧行为均有验证证据，满足项目合并条件。 |
 | 交付阶段 | 9. 版本交付与规格归档。验收、规格、说明、PR、审批、合并、发布验证、归档和状态更新。 | 实际交付范围、规格和任务状态一致，发布后指标与回退条件明确。 |
 | 交付后及按需 | 10. 工程经验沉淀与体系更新。知识、Rules、Skills、Workflow、Tests、CI、ADR。 | 已验证经验可检索复用，下一轮任务读取相关经验。 |
@@ -82,6 +82,8 @@ description: 为新项目或已有项目配置项目级 AI 工程 skills，并�
 普通 Bug、增量功能、架构重构、性能优化和系统迁移的具体调用路径见十阶段参考。分级、单任务执行与专项 skill 选择已包含在十阶段流程中。代码检查点、数据备份和外部状态恢复分别设计与验证。
 
 ## 安装与接入
+
+安装前完整读取本包 [安装闭环与阶段能力核对](references/installation.md) 及其版本基线。先形成所选流程的阶段能力清单，再核实真实来源、精确 Skill 名称和 CLI 参数，按计划安装并逐项验收。仅有基础三包不代表完整七阶段可执行；必需框架未接入或 Agent 发现未验证时明确阶段缺口，不报告完整就绪。
 
 ### 判断项目类型
 
@@ -97,7 +99,7 @@ description: 为新项目或已有项目配置项目级 AI 工程 skills，并�
 |---|---|---|
 | Agent Skills | `addyosmani/agent-skills` | git-workflow-and-versioning, api-and-interface-design, context-engineering, documentation-and-adrs, ci-cd-and-automation, security-and-hardening, performance-optimization |
 | Matt Pocock | `mattpocock/skills` | setup-matt-pocock-skills, grill-with-docs, domain-modeling, codebase-design, ask-matt, writing-for-agents |
-| Superpowers | `obra/superpowers` | using-superpowers, brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, verification-before-completion, requesting-code-review, receiving-code-review, subagent-driven-development, dispatching-parallel-agents, using-git-worktrees, finishing-a-development-branch, writing-skills, diagnosing-superpowers |
+| Superpowers | `obra/superpowers` | using-superpowers, brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, verification-before-completion, requesting-code-review, receiving-code-review, subagent-driven-development, dispatching-parallel-agents, finishing-a-development-branch, writing-skills, diagnosing-superpowers |
 
 Matt Pocock 包中排除 `grill-me` 和 `grilling`（上游版本会覆盖本地合并版 grill-me）。
 
@@ -122,8 +124,10 @@ Matt Pocock 包中排除 `grill-me` 和 `grilling`（上游版本会覆盖本地
 
 ## 安装命令
 
+版本、精确来源和只读预检命令以安装闭环说明为准。每次列出与安装使用同一来源提交，沿用现有技能时不覆盖。以下只表示安装形状，不能未做能力计划就照清单整包执行：
+
 ```bash
-npx --yes skills add <来源仓库> --skill <技能名...> --agent <agent> --copy -y
+npx --yes skills@<已核实CLI版本> add <来源仓库>@<本次核实提交> --skill <精确技能名...> --agent <目标Agent...> --copy -y --json
 ```
 
 对每个目标 Agent 和来源合并安装缺失技能；共享同一落点且已验证可发现时复用，全部已存在则跳过命令。始终在目标项目根执行并显式指定目标，不能依赖安装器自动给所有探测到的 Agent 安装。不要追加任何未在本文件出现的 flag。
@@ -133,8 +137,8 @@ npx --yes skills add <来源仓库> --skill <技能名...> --agent <agent> --cop
 1. **确认目标项目**：解析用户提供的项目目录，缺失时询问。确定后按“执行记录与中断恢复”读取或初始化记录，登记本次安装接入执行段。
 2. **确定 Agent 与项目类型**：优先本次指定，其次项目已登记目标；首次不明确时询问一次，允许多选，不默认 `qoder-cn`，不把当前执行环境等同于目标。按适配说明核实使用端、版本、技能目录、安装器 id 和项目分支。
 3. **检查同名冲突**：检查所有目标实际发现目录及兼容目录，已有同名 skill 从对应安装清单剔除，绝不覆盖；只读核实用户级技能可能造成的遮蔽，结果中注明跳过项和实际解析状态，不改全局文件。
-4. **执行安装**（项目级）。如任务包含接入工作流，继续执行项目入口合入步骤。
-5. **汇报结果**。报告各包实际装入数、跳过项和锁文件位置。写入工作流时报告适用分支、主体、另一入口的指向和验证状态。某包失败时报告退出码，并检查部分改动再决定是否重试。
+4. **执行安装并校验**（项目级）：先核实每个精确名称，再按来源和目标批次执行；依安装闭环逐项检查返回、落盘、必要资源、锁文件及 Agent 发现证据。如任务包含工作流，完成对应阶段能力计划与入口接入，不以“安装三包”代替验证完整流程。
+5. **汇报结果**。报告实际装入数、复用／跳过／失败项和锁文件位置，将安装报告及每个必经阶段的就绪或缺口登记。写入工作流时报告适用分支、实际入口关系和验证状态。某包失败时检查部分改动再决定是否重试；配置完成、包完整、Agent 已发现和阶段可执行分别报告。
 
 ## 目录对照
 
@@ -145,3 +149,4 @@ npx --yes skills add <来源仓库> --skill <技能名...> --agent <agent> --cop
 - **只装项目级**：除非用户明确要求，禁止使用 `-g` 装到用户级目录（用户规则 2026-12-02）。
 - **保留已有内容**：目标目录已有同名 skill 一律跳过，除非用户点名要求更新。双入口的现有规则和用户修改按确认后的方案保留或合入主体。
 - **真实汇报**：只报告实际执行过的命令和结果，不虚构安装成功；未安装的工具（BMAD、GStack、GSD、Compound、Task Master）不得声称已执行。
+- **当前工作区执行**：本次体系暂不考虑 worktree；不安装或调用 using-git-worktrees，不创建、切换或删除工作树。将此约束显式传给第三方 Skill，保护已有改动；用户另行提出隔离需求时再讨论。

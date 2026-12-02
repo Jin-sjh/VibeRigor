@@ -9,6 +9,7 @@
     "state": ".viberigor/state/workflow-state.md",
     "workflow": null,
     "engine": null,
+    "installationReport": null,
     "rules": null,
     "artifactPolicy": null,
     "artifacts": ".viberigor/artifacts"

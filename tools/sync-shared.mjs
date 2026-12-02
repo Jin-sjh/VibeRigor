@@ -10,12 +10,13 @@ if (process.argv.slice(2).some(arg => arg !== '--check')) {
 }
 const copies = [];
 for (const module of ['setup-engineering-skills', 'repo-rule-system']) {
-  for (const name of ['project-contract.md', 'agent-adapters.md', 'artifact-paths.md', 'engine.md']) {
+  for (const name of ['project-contract.md', 'agent-adapters.md', 'artifact-paths.md', 'engine.md', 'installation.md']) {
     copies.push([`viberigor/references/${name}`, `${module}/references/${name}`]);
   }
 }
 for (const module of ['viberigor', 'setup-engineering-skills', 'repo-rule-system']) {
   copies.push(['LICENSE', `${module}/LICENSE`]);
+  copies.push(['external-versions.json', `${module}/assets/external-versions.json`]);
   copies.push(['viberigor/assets/manifest-template.json', `${module}/assets/manifest-template.json`]);
 }
 let differences = 0;
