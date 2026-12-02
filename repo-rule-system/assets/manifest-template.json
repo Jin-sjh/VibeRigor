@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": 2,
+  "projectRoot": ".",
+  "updatedAt": null,
+  "targets": [],
+  "paths": {
+    "index": ".viberigor/README.md",
+    "state": ".viberigor/state/workflow-state.md",
+    "workflow": null,
+    "rules": null,
+    "artifactPolicy": null,
+    "artifacts": ".viberigor/artifacts"
+  },
+  "changes": [],
+  "files": []
+}
