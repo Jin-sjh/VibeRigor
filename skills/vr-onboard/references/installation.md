@@ -23,6 +23,8 @@ npx --yes skills add Jin-sjh/VibeRigor --skill '*' --agent <目标Agent> --copy 
 
 Skills CLI 第一次使用前先运行 `npx --yes skills add --help`，以实际输出为准；与本文不符时按实际输出执行，并在执行记录里写明差异。
 
+安装会把每个 Skill 的完整目录复制到目标 Agent 的项目技能目录（Claude Code 是 `.claude/skills/`，Codex 是 `.agents/skills/`），并在项目根生成 `skills-lock.json`。这个文件由 Skills CLI 维护，建议提交进版本库。
+
 ## 3. 核对
 
 逐项核对，全部通过才算安装完成：
