@@ -5,7 +5,11 @@
     "state": ".viberigor/state/workflow-state.md",
     "workflow": null,
     "engine": null,
+    "templates": null,
     "rules": null,
-    "projectArtifacts": ".viberigor/artifacts/project"
-  }
+    "projectArtifacts": ".viberigor/artifacts/project",
+    "changes": "openspec/changes",
+    "specs": "openspec/specs"
+  },
+  "files": {}
 }
