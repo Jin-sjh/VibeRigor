@@ -1,5 +1,5 @@
 ---
-name: repo-rule-system
+name: vr-rule-system
 description: 为具体代码仓库搭建或更新三层工程规则体系：L1 工具检查、L2 目录规则、L3 全局正文与按需专题。
 ---
 

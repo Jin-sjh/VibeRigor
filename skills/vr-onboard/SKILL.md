@@ -1,5 +1,5 @@
 ---
-name: viberigor
+name: vr-onboard
 description: 为目标项目接入 VibeRigor 工程体系：安装工程技能与框架、配置规格驱动的开发流程、建设三层规则。也用于只更新其中一部分。
 ---
 

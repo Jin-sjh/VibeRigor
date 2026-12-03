@@ -1,5 +1,5 @@
 ---
-name: setup-engineering-skills
+name: vr-workflow-setup
 description: 为新项目或历史项目安装工程技能与框架，并配置规格驱动的开发流程（新项目七阶段、历史项目十阶段）。也用于只安装技能或只更新工作流。
 ---
 
