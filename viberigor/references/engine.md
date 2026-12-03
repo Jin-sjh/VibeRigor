@@ -1,79 +1,160 @@
-# 工程工作流 Engine：选择、交接与验收
+# Engine：能力对照、自动推进与阶段确认
 
-Engine 版本：2。维护源为本仓库 `viberigor/references/engine.md`，模块携带同步副本。Engine 是主执行者按本文执行的协调职责，不是独立运行程序，也不自动创建子 Agent。它不改变完整接入的 setup → rules 顺序，不因读取阶段文档启动未授权研发。
+维护源是 `viberigor/references/engine.md`。Engine 是主执行者照本文履行的职责：按阶段自动选 Skill、推进、在阶段结束时交给人确认。
 
-配置工作流时由 setup 将本文项目化到 `paths.engine`，新建默认 `.viberigor/workflow/engine.md`，填入实际可用能力、工作流与记录位置，删去源码发布说明。由工程流程明确要求开始工作和调用 Skill 前先读项目版；不依赖安装包相对路径。仅安装技能时不创建项目 Engine 或业务需求。
+工程流程文档只写**能力**（如“需求澄清”“实施计划”）。能力对应哪个 Skill、真实名称是什么，只在本文的对照表里维护；上游改名时只改这一处。
 
-## 一、阶段与问题
+配置工作流时，setup 把本文项目化到 `.viberigor/workflow/engine.md`：对照表只保留项目里实际装上的行，并填入项目的真实路径。
 
-阶段规定输入、交接产物与门禁，问题规定当前需要解决的具体事项。每个问题保持一个主 Skill，可按条件调用辅助 Skill；不为整个阶段绑定唯一 Skill，也不在阶段开始时把所有候选依次执行。
+## 自动推进
 
-问题以稳定 ID 关联执行段、阶段、需求和任务。需求 ID、产物路径及写入边界沿用项目产物协议；首次接管可使用 project 范围。完成领域建模后开始接口设计属于进入另一个问题，不是替换领域建模的主 Skill。产品、规格、计划、实现和验收也不能混成一个持续切换主 Skill 的问题。
+1. 读执行记录，定位当前阶段和步骤。
+2. 按工程流程取得本步需要的能力，在对照表里查到 Skill 并调用。调用名在 Claude Code 里是 `/名称`，在 Codex 里是 `$名称`。
+3. 把产物写到本需求目录，在步骤表登记所用 Skill、产物和验证证据。
+4. 本阶段的固定产物齐全且验证通过后，输出阶段小结并停下等用户确认。
+5. 用户确认后进入下一阶段。
 
-主执行者每次选择前核对：当前需求和验收、任务风险、已有材料、当前实现与失败证据、已安装且可实际调用的候选、授权边界。遵循本表及现有阶段约定自动选择，简要说明选择与触发理由；不要求用户每次选工具。改变已确认范围、公共契约、核心架构、重要技术取舍或新增外部操作时，沿用项目和会话的授权要求，不能以自动选择代替授权。
+阶段进行中遇到以下情况立即停下询问用户：需求或验收有歧义、发现与已确认方案矛盾的事实、要改公共接口或核心架构、验证失败且同一方法已重试无果、需要推送、合并、发布或改线上数据。
 
-## 二、固定候选与触发条件
+## 阶段小结
 
-候选仅来自现有 setup 七／十阶段流程及其专项表；工具名称以其在本套流程中的简称标识，实际入口按已安装版本核对。候选表不是新的安装清单。阶段执行前必须依据项目安装报告核实本路径必要能力；基础三包完成不等于全流程可执行。项目版只标记可用、不可用及证据，不能因机器还装有其他 Skill 就扩充清单或自动安装。
+每个阶段结束时固定输出四项，然后等待用户说“继续”或提出修改：
 
-| 问题 | 默认主 Skill／工具 | 切换或辅助的明确条件 | 交接产物／完成依据 |
+1. **产物**：本阶段生成或更新的文件及路径。
+2. **验证**：实际运行的命令或检查，以及结果。
+3. **未解决**：遗留问题、未覆盖的范围、需要用户决定的事项。
+4. **下一阶段**：将要做什么、会用到哪些能力。
+
+L0 和 L1 任务整个任务只输出一次小结。
+
+## 能力对照表
+
+核对日期 2026-12-03。名称来自各框架的官方文档和源码，尚未在目标环境实际运行；首次接入时以实际安装结果为准，发现不符就更新本表。
+
+### 需求与产品
+
+| 能力 | Skill | 来源 | 何时用 |
 |---|---|---|---|
-| 澄清需求 | 有资料用 `grill-with-docs`；仅初步构想且已有本地合并版时用 `grill-me` | 输入从构想变为已有材料时才重新判断；目标已清楚而方案待比较则进入方案问题 | 范围、场景、未决事项和验收清楚 |
-| 比较实施方案 | `brainstorming` | 必要的领域／契约问题拆给下列专项；不再重复需求追问 | 明确方案、取舍及所需确认 |
-| 产品定位与产品文档（新项目阶段 1） | 定位用 GStack `office-hours`；各文档分别用 BMAD `product-brief`／`prd`／`ux` | 产品评审检查点用 `plan-ceo-review`；各项职责分开，不让几个工具重写同一份 PRD | 产品简报、PRD、UX 和评审结论相互引用 |
-| 源码行为与关键假设 | `source-driven-development` | 影响决策的推断需交叉验证时辅助 `doubt-driven-development` | 调用链、证据和未知事项可追溯 |
-| 项目上下文整理 | `context-engineering` | 已接入 BMAD 且需其项目上下文格式时用 `bmad-project-context`，复用原事实 | 项目资料对应实际源码和工程命令 |
-| 领域术语与实体关系 | `domain-modeling` | 新的接口／模块问题另立问题，不直接替换本产物 | 术语、实体、职责和关系明确 |
-| 整体架构（新项目阶段 2） | BMAD `architecture` | 跨模块或高风险设计评审点用 GStack `plan-eng-review` | 系统架构、关键取舍及边界明确 |
-| 模块结构 | 新模块用 `codebase-design`，存量耦合分析用 `improve-codebase-architecture` | 任务从新建转为存量治理等性质变化才切换 | 职责、依赖和兼容范围明确 |
-| 公共接口与边界 | `api-and-interface-design` | 公共契约或跨模块数据格式发生变化时触发本问题；重要决策需沉淀时辅助 `documentation-and-adrs` | 契约与上下游、回归要求一致 |
-| 首版规格与业务任务（新项目阶段 2–3） | Spec Kit 的 `constitution → specify → clarify → plan`、`tasks → analyze` 按各自产物推进；Epic／Story 用 BMAD | 任务管理已选 Task Master 时复用其现有任务；复杂度、依赖与排期按原阶段条件处理 | 规格、方案与任务一致，每项有唯一权威来源 |
-| 增量规格（新项目阶段 6／历史项目阶段 6） | 已接入 OpenSpec 时按 `explore → propose` 形成正式变更 | 方案确认后才 `apply`；已启用的任务系统只关联原任务，不另生一套 | 提案、设计、行为变化和任务明确 |
-| 实施计划 | `writing-plans` | 主要困难是跨模块任务依赖时主选 `planning-and-task-breakdown`；局部依赖检查可仅作辅助意见 | 一份权威计划，步骤、依赖、检查点可验证 |
-| 按计划实施 | `executing-plans` | 需明确切分存量行为修改时主选 `incremental-implementation`；只有已授权子 Agent 执行且任务可独立验证时选 `subagent-driven-development` | 实现对应计划，各步有相关回归证据 |
-| 长周期主编排 | 常规维持 Superpowers 的既定执行路径 | 已接入且明确选择 GSD 为本任务主编排器时使用其既有阶段；不能与 Superpowers 各维护一套进度或计划 | 同一需求、同一计划、可恢复的交接状态 |
-| 当前工作区准备 | 直接检查现有工作区，不调用 worktree Skill | 暂不接入 worktree；第三方要求隔离时显式传入当前工作区约束，保护用户已有改动 | 当前目录、分支、已有改动和恢复点已核实 |
-| 缺陷或验证失败 | `systematic-debugging` | 复现与预期明确后，用 `test-driven-development` 处理需要覆盖的回归行为；失败不意味着随意改选规划工具 | 根因证据、针对性修复及有效回归 |
-| 专项治理 | 按问题选 `code-simplification`、`deprecation-and-migration`、`performance-optimization`、`security-and-hardening` 或 `ci-cd-and-automation` | 分别对应局部复杂度、迁移、测得性能瓶颈、安全／权限、流水线；日志指标问题用 `observability-and-instrumentation`，无障碍问题用 `accessibility-engineering` | 范围明确，行为／兼容、性能或专项门禁有证据 |
-| 代码审查 | 常规用 `requesting-code-review` | 系统性存量回归与范围审查主选 `code-review-and-quality`；已配置 GStack 且选择其主审查路径时用 `review`；收到意见用 `receiving-code-review` 协调落实 | 一份主审查结论，意见关联修订和复验证据 |
-| 真实用户路径 QA | 已选择 GStack QA 路径时用 `qa`／`qa-only`，否则已配置时用 `browser-testing-with-devtools` | 依据本次是否允许修改选择 qa 或只读路径；另一路仅在既定替代成立时启用，不重复全流程 | 核心及本次变更路径有真实执行证据 |
-| 完成前验证与阶段门禁 | `verification-before-completion` 配合项目实际检查命令 | 复用适用且未失效的前序证据；不代替代码审查、真实 QA 或专项验收 | 要求、产物、命令结果和未覆盖项核对完成 |
-| 交付与经验沉淀 | 按原阶段已接入的 `gstack-ship`／项目发布流程、OpenSpec `sync`／`archive`、Compound `ce-compound` 或原知识流程 | Git 用 `git-workflow-and-versioning`；发布专项已需要时用 `shipping-and-launch`；规格、发布及知识分别处理 | 实际交付范围、规格、任务关联和经验记录一致 |
+| 需求澄清 | `grill-with-docs` | Matt Pocock | 需求、范围或验收不清楚 |
+| 方案比较 | `brainstorming` | Superpowers | 目标清楚，有多个可选方案 |
+| 产品定位 | `office-hours` | GStack | 新产品定位、核心价值和 MVP |
+| 产品简报 | `bmad-product-brief` | BMAD | 新项目阶段 1 |
+| PRD | `bmad-prd` | BMAD | 新项目阶段 1 |
+| UX 设计 | `bmad-ux` | BMAD | 新项目阶段 1 |
+| 产品评审 | `plan-ceo-review` | GStack | PRD 完成后的评审点 |
 
-TDD、审查、验证和领域设计通常解决不同问题，不能因都能“提升质量”就互为替代。框架步骤是既定顺序而不是互斥候选。L0 沿原工作流可直接修改并运行基础检查，不为微小任务强行调用 Skill 或生成全套文档；仍由 Engine 核对本次完成条件。
+### 理解现有代码
 
-## 三、主辅职责与交接
+| 能力 | Skill | 来源 | 何时用 |
+|---|---|---|---|
+| 源码追踪 | `source-driven-development` | Agent Skills | 沿真实代码还原行为和调用链 |
+| 假设验证 | `doubt-driven-development` | Agent Skills | 会影响决策的推断需要交叉验证 |
+| 上下文整理 | `context-engineering` | Agent Skills | 组织项目资料 |
+| 项目上下文 | `bmad-project-context` | BMAD | 需要 BMAD 格式的项目上下文 |
 
-主 Skill 负责当前问题方案和权威产物的统一修订。辅助 Skill 默认只返回意见、依据、建议修订和未决项，不直接改主产物。Engine 每次触发辅助时记录具体原因，如公共契约变化、关键推断未证实、出现测试失败或达到已确定审查点；“可能有用”不构成全部调用的理由。
+### 架构与规格
 
-确需辅助直接修改时，由 Engine 明确授权范围内的文件或区块和交接顺序；一份产物在一个时点只有一个写入者。修改共享入口、manifest 和 workflow-state 仍由协调者按共享写入协议处理，不因它被列为主产物就转交外部 Skill。调用后的完整差异核对沿用产物协议。
+| 能力 | Skill | 来源 | 何时用 |
+|---|---|---|---|
+| 领域建模 | `domain-modeling` | Matt Pocock | 统一术语、实体和关系 |
+| 整体架构 | `bmad-architecture` | BMAD | 新项目阶段 2 |
+| 模块设计 | `codebase-design` | Matt Pocock | 新建模块的职责与依赖 |
+| 存量架构分析 | `improve-codebase-architecture` | Matt Pocock | 分析现有模块的耦合与边界 |
+| 接口设计 | `api-and-interface-design` | Agent Skills | 公共契约或跨模块数据格式变化 |
+| 决策记录 | `documentation-and-adrs` | Agent Skills | 重要决策需要留档 |
+| 工程评审 | `plan-eng-review` | GStack | 跨模块或高风险方案的评审点 |
+| 工程原则 | `speckit-constitution` | Spec Kit | 新项目阶段 2，一次 |
+| 功能规格 | `speckit-specify` | Spec Kit | 新项目首版的每个功能 |
+| 规格澄清 | `speckit-clarify` | Spec Kit | 紧接功能规格 |
+| 技术方案 | `speckit-plan` | Spec Kit | 紧接规格澄清 |
+| 任务生成 | `speckit-tasks` | Spec Kit | 新项目阶段 3 |
+| 一致性检查 | `speckit-analyze` | Spec Kit | 任务生成之后 |
+| 增量探索 | `openspec-explore` | OpenSpec | 增量需求的探索 |
+| 增量提案 | `openspec-propose` | OpenSpec | 形成提案、设计、规格变更和任务 |
+| 增量实施 | `openspec-apply-change` | OpenSpec | 提案确认后 |
+| 规格同步 | `openspec-sync-specs` | OpenSpec | 交付后把变更并入正式规格；不在默认配置里，需单独启用 |
+| 变更归档 | `openspec-archive-change` | OpenSpec | 交付完成后 |
 
-每次交接包含：
+### 任务与计划
 
-- 稳定需求／任务 ID、执行段、阶段和问题 ID，以及当前目标和已确定完成条件。
-- 已确认范围、约束、风险、授权及本次可写文件／区块。
-- 已有输入、权威产物具体路径和来源版本、需保留的内容。
-- 主 Skill 和选择理由、辅助触发原因与预期贡献；调用主 Skill 时不得把它误当成新的全项目接管者。
-- 已有证据及适用范围、未决问题、失败尝试和下一动作。
+| 能力 | Skill | 来源 | 何时用 |
+|---|---|---|---|
+| Epic 与 Story | `bmad-create-epics-and-stories` | BMAD | 新项目阶段 3 |
+| 迭代规划 | `bmad-sprint-planning` | BMAD | 新项目阶段 3 |
+| 任务状态库 | `add_task`、`add_subtask`、`add_dependency`、`validate_dependencies`、`next_task`、`set_task_status` | Task Master（MCP 工具） | 任务多、依赖复杂时登记任务、排依赖、取下一个任务 |
+| 实施计划 | `writing-plans` | Superpowers | 把任务细化为可验证步骤 |
+| 任务拆解 | `planning-and-task-breakdown` | Agent Skills | 主要困难是跨模块任务依赖 |
 
-交接不创建另一份需求、计划或进度文件；同一问题多次尝试使用原问题 ID。辅助输出短时可直接写入执行记录或当前 verification／design 的适当部分，不强制单独建报告。
+Task Master 只作状态库使用：任务由主执行者自己拆解，再用 `add_task` 的手工字段（`title`、`description`、`details`、`dependencies`、`priority`）写入。它需要调用模型的功能（`parse_prd`、`expand_task`、`analyze_project_complexity`）不使用，因此不配置模型提供方。
 
-## 四、切换、分歧与失败
+### 实施
 
-同一问题仅在能力缺失、任务性质变化，或诊断证据表明当前方法不能推进时切换主 Skill；另一个候选也合适不是切换理由。先保存已完成结果、文件差异、验证证据、未决项、切换原因和接任者，再读取接任 Skill 并确认可继承现有产物。不能重置阶段、重复产物或把旧失败抹掉。不同问题的正常推进也要交接，但不记为失败切换。
+| 能力 | Skill | 来源 | 何时用 |
+|---|---|---|---|
+| 计划执行 | `executing-plans` | Superpowers | 默认 |
+| 增量实现 | `incremental-implementation` | Agent Skills | 修改存量行为，需要小步切分 |
+| 子 Agent 执行 | `subagent-driven-development` | Superpowers | 用户已授权且任务可独立验证 |
+| 测试驱动 | `test-driven-development` | Superpowers | 需要测试覆盖的行为 |
+| 调试 | `systematic-debugging` | Superpowers | 缺陷或验证失败 |
+| 长周期编排 | `gsd-plan-phase`、`gsd-execute-phase`、`gsd-verify-work` | GSD | 仅在用户选择 GSD 作主编排器并已安装时 |
 
-分歧先定位到具体约束与产物：需求及已确认边界、代码现状、接口契约、测试和实测证据。Engine 可对证据充分且不改变既定边界的结论裁决，记录依据并交主 Skill 统一修订。证据不足且影响较大，或涉及公共接口、核心架构等重要取舍时，向用户提供具体选项、影响和推荐；在决定前暂停受影响动作。调用顺序、工具名气和“最后一个建议”不是裁决依据。
+### 专项
 
-候选缺失或调用失败时先核对安装、入口、版本、环境和实际副作用，排查后才重试或切换。仅使用本表和原流程中适用且已可用的既定替代；文中出现两个候选不代表它们在所有场景可互换。没有既定替代时记录阻塞、现有结果、恢复条件与所需输入，不临时引入其他 Skill、不自动安装，也不让当前 Agent 冒充已调用该 Skill。原阶段明确允许项目现有发布／知识流程或实际检查命令时可按该路径完成，须如实标明，不能泛化为任意替代。
+| 能力 | Skill | 来源 |
+|---|---|---|
+| 代码简化 | `code-simplification` | Agent Skills |
+| 迁移 | `deprecation-and-migration` | Agent Skills |
+| 性能优化 | `performance-optimization` | Agent Skills |
+| 安全加固 | `security-and-hardening` | Agent Skills |
+| 流水线 | `ci-cd-and-automation` | Agent Skills |
+| 可观测性 | `observability-and-instrumentation` | Agent Skills |
+| 无障碍 | `accessibility-engineering` | Agent Skills |
 
-可选辅助无触发或不适用时记录跳过理由；必要能力不可用不得以“可选”名义跳过门禁。相同前提与方法重复失败且没有新证据时停止无效重试，保留可恢复位置。
+### 验证与交付
 
-## 五、验收与恢复
+| 能力 | Skill | 来源 | 何时用 |
+|---|---|---|---|
+| 完成前验证 | `verification-before-completion` | Superpowers | 每个阶段门禁和声称完成之前 |
+| 代码审查 | `requesting-code-review` | Superpowers | 默认 |
+| 存量审查 | `code-review-and-quality` | Agent Skills | 历史项目的系统性回归与范围审查 |
+| 处理审查意见 | `receiving-code-review` | Superpowers | 收到审查意见后 |
+| 真实路径 QA | `qa` | GStack | Web 产品，允许边测边改 |
+| 只读 QA | `qa-only` | GStack | Web 产品，只报告不修改；需额外启用 |
+| 浏览器测试 | `browser-testing-with-devtools` | Agent Skills | GStack 未安装时的真实路径 QA |
+| Git 与版本 | `git-workflow-and-versioning` | Agent Skills | 提交、分支、PR、版本 |
+| 交付发布 | `gstack-ship` | GStack | PR、合并、部署 |
+| 上线准备 | `shipping-and-launch` | Agent Skills | 需要上线检查和回退条件 |
+| 经验沉淀 | `ce-compound` | Compound Engineering | 把已验证的经验写入本需求的 `knowledge.md` |
 
-执行前先明确本问题的完成条件、必须产物和所需证据，不在结果出来后降低标准。主 Skill 报告完成不等于问题通过，Engine 逐项核对真实产物、验收行为、命令结果、未决冲突及必要确认。记录每项通过、未通过或未覆盖的依据，再映射到既有步骤状态；必要项不满足就不标记已完成。
+### GStack 未安装时的替代
 
-失败留在当前问题修复和复验。仅当前提确实变化时回到相应需求／架构／计划阶段，标记受影响的旧结论和证据失效范围；不无故重跑整条流程。复用证据时核对代码／文档版本、依赖、环境、范围和验收条件未变，后续修改仅复验受影响部分。
+GStack 只能装到用户级，用户不同意安装时按下表替代，并在执行记录里写明。
 
-一个阶段的必要问题、产物、检查与确认满足后才进入下一阶段。历史未修复失败与本次新增失败分别记录，受阻检查不能伪装通过。实现、验收、合并与发布状态分开。
+| 能力 | 替代 |
+|---|---|
+| 产品定位、产品评审 | `brainstorming` |
+| 工程评审 | `requesting-code-review` |
+| 真实路径 QA、只读 QA | `browser-testing-with-devtools` |
+| 交付发布 | `git-workflow-and-versioning` 加项目自己的发布流程 |
 
-执行记录沿用共享 workflow-state：问题表记录问题 ID、需求／任务、阶段、目标、主 Skill、辅助触发、完成条件、产物、证据和下一动作；事件历史追加每次选择、实际调用、切换、裁决、失败和验收的时间及理由。仅记录选择不能声称已调用。恢复时先核查进行中的实际副作用和证据，再恢复同一问题，不重新选一套工具从头开始。缺少旧问题字段时补记已核实内容，不能编造历史。
+## 框架版本
+
+| 框架 | 核对版本 | 说明 |
+|---|---|---|
+| Agent Skills | `addyosmani/agent-skills@e997ac5` | Skills CLI 安装 |
+| Matt Pocock | `mattpocock/skills@fe3b143` | Skills CLI 安装 |
+| Superpowers | `obra/superpowers@22f0b46` | Skills CLI 安装 |
+| OpenSpec | 2.3.0 | 跟最新版 |
+| Spec Kit | 1.4.7 | 跟最新版 |
+| BMAD | 6.12.x | 锁定 v6；v7 改了技能和产物形态，待单独迁移 |
+| GStack | 1.106.x | 用户级安装，需用户同意 |
+| Task Master | 0.43.x | 只作状态库 |
+| Compound Engineering | 3.40.x | 插件形式 |
+| GSD | `@opengsd/gsd-core` 1.24.x | 默认不装 |
+
+## 选择规则
+
+- 一个问题用一个主 Skill，由它统一修订产物。辅助 Skill 只给意见，由主 Skill 落到产物上。
+- 换主 Skill 的条件只有三种：Skill 不可用、任务性质变了、证据表明当前方法推进不下去。换之前把已有成果和原因写进事件历史，接任的 Skill 在原产物上继续。
+- 多个 Skill 的意见冲突时，按需求、代码现状、接口契约和测试结果裁决；证据不足或涉及重要取舍时询问用户。
+- 表里的 Skill 调用失败时，先核对安装和名称；确实不可用且表里有替代就用替代，否则停下询问用户。
