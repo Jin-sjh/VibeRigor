@@ -5,6 +5,8 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 # Domain Modeling
 
+> **VibeRigor locations.** In a project using the VibeRigor workflow, wherever this skill says `GLOSSARY.md`, use `.viberigor/artifacts/project/architecture/domain-model.md`; with several contexts, that file is the map (in place of `GLOSSARY-MAP.md`) and each context's glossary is `.viberigor/artifacts/project/architecture/domain-model-<context>.md`. Wherever it says `docs/adr/` or `docs/decisions/`, store ADRs in `.viberigor/artifacts/project/architecture/decisions/` named `ADR-<NNNN>-<slug>.md`. Elsewhere, follow the paths below.
+
 Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
 ## File structure

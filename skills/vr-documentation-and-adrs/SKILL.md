@@ -5,6 +5,8 @@ description: Records decisions and documentation, and detects when documentation
 
 # Documentation and ADRs
 
+> **VibeRigor locations.** In a project using the VibeRigor workflow, wherever this skill says `GLOSSARY.md`, use `.viberigor/artifacts/project/architecture/domain-model.md`; with several contexts, that file is the map (in place of `GLOSSARY-MAP.md`) and each context's glossary is `.viberigor/artifacts/project/architecture/domain-model-<context>.md`. Wherever it says `docs/adr/` or `docs/decisions/`, store ADRs in `.viberigor/artifacts/project/architecture/decisions/` named `ADR-<NNNN>-<slug>.md`. Elsewhere, follow the paths below.
+
 ## Overview
 
 Document decisions, not just code. The most valuable documentation captures the *why* — the context, constraints, and trade-offs that led to a decision. Code shows *what* was built; documentation explains *why it was built this way* and *what alternatives were considered*. This context is essential for future humans and agents working in the codebase.

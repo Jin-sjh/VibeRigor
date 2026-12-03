@@ -18,7 +18,7 @@ Node.js 22.20 或更高（含 npm）、Python 3.11 或更高与 uv、git。完�
 
 ### 1. 接入（每个项目一次）
 
-在目标项目根安装本仓库 `skills/` 下的全部 Skill：我们的三个，加上收录的 31 个 `vr-` Skill。`--agent` 填 `claude-code`、`codex` 中的一个或两个：
+在目标项目根安装本仓库 `skills/` 下的全部 Skill：我们的三个，加上收录的 29 个 `vr-` Skill。`--agent` 填 `claude-code`、`codex` 中的一个或两个：
 
 ```sh
 npx --yes skills add Jin-sjh/VibeRigor --skill '*' --agent claude-code --copy -y
