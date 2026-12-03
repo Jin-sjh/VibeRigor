@@ -9,15 +9,19 @@ if (process.argv.slice(2).some(arg => arg !== '--check')) {
   throw new Error('Usage: node tools/sync-shared.mjs [--check]');
 }
 const copies = [];
-for (const module of ['setup-engineering-skills', 'repo-rule-system']) {
-  for (const name of ['project-contract.md', 'agent-adapters.md', 'artifact-paths.md', 'engine.md', 'installation.md']) {
+// Shared protocols each module needs when installed on its own.
+const shared = {
+  'setup-engineering-skills': ['project-contract.md', 'engine.md', 'installation.md'],
+  'repo-rule-system': ['project-contract.md'],
+};
+for (const [module, names] of Object.entries(shared)) {
+  for (const name of names) {
     copies.push([`viberigor/references/${name}`, `${module}/references/${name}`]);
   }
-}
-for (const module of ['viberigor', 'setup-engineering-skills', 'repo-rule-system']) {
-  copies.push(['LICENSE', `${module}/LICENSE`]);
-  copies.push(['external-versions.json', `${module}/assets/external-versions.json`]);
   copies.push(['viberigor/assets/manifest-template.json', `${module}/assets/manifest-template.json`]);
+}
+for (const module of ['viberigor', ...Object.keys(shared)]) {
+  copies.push(['LICENSE', `${module}/LICENSE`]);
 }
 let differences = 0;
 for (const [source, target] of copies) {

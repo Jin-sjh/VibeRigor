@@ -1,53 +1,49 @@
 # VibeRigor
 
-项目级 AI 工程接入体系：统一主入口协调两个独立模块，先配置工程技能与工作流，再建设三层规则。所有安装默认只作用于指定目标项目。
+给 AI 编码助手用的项目级工程接入体系。它把一组现成的 Skill 和框架串成固定的、规格驱动的开发流程：每个阶段有固定的能力和固定的产物，由流程自动选 Skill 逐阶段推进，每个阶段结束交给人确认。
 
 | Skill | 用途 |
 |---|---|
-| [viberigor](viberigor/SKILL.md) | 统一选择范围、目标 Agent、文件归属与入口写入，完整接入从这里开始 |
-| [setup-engineering-skills](setup-engineering-skills/SKILL.md) | 安装项目技能、配置 Greenfield／Brownfield 工作流，可独立使用 |
-| [repo-rule-system](repo-rule-system/SKILL.md) | 建设 L1 工具检查、L2 目录规则、L3 全局与专题规则，可独立使用 |
+| [viberigor](viberigor/SKILL.md) | 协调入口：确定范围，串行调度下面两个模块，写项目入口 |
+| [setup-engineering-skills](setup-engineering-skills/SKILL.md) | 安装工程技能与框架，配置新项目七阶段或历史项目十阶段流程，可单独使用 |
+| [repo-rule-system](repo-rule-system/SKILL.md) | 建设 L1 工具检查、L2 目录规则、L3 全局正文与专题，可单独使用 |
 
 ## 使用
 
-在目标项目安装这三个 Skill，或在本仓库直接指定对应 `SKILL.md`。完整接入需要两个模块可被定位；模块不必由独立 Agent 执行。使用 Skills CLI 时，在目标项目根运行，填入本仓库实际来源和目标 Agent id：
+在目标项目根安装这三个 Skill，填入本仓库的来源和目标 Agent：
 
 ```sh
 npx --yes skills add <本仓库来源> --skill viberigor setup-engineering-skills repo-rule-system --agent <目标Agent> --copy -y
 ```
 
-这只是安装本体系；不会自动给项目执行接入。接着可请求：
+这一步只安装本体系。接着向 Agent 提出：
 
-> 用 VibeRigor 为这个项目完整接入工程体系，目标支持 Codex 和 Claude Code。
+> 用 VibeRigor 为这个项目完整接入工程体系，目标 Agent 是 Claude Code。
 
-也可请求“仅更新工作流”“仅更新规则”或“仅安装工程技能”。用户已指定目标 Agent 时不重复询问；首次没有目标时询问使用意图，目录与加载差异由体系核实。
+也可以只要“仅安装技能”“仅更新工作流”或“仅更新规则”。
 
-## 产物与兼容
+## 它怎么工作
 
-自有文档默认集中在目标项目 `.viberigor/`，沿用项目已有等价位置。Agent 原生入口、技能、目录规则、检查脚本、CI 与第三方工具产物保留实际有效位置，由 manifest 和索引统一登记。共同入口使用单一受管区块，保留用户内容；单独调用模块也遵守同一协议。
+- **流程**：新项目走 [七阶段](setup-engineering-skills/references/greenfield-workflow.md)，历史项目走 [十阶段](setup-engineering-skills/references/brownfield-workflow.md)。流程文档只写每个阶段需要的能力。
+- **Engine**：[能力对照表](viberigor/references/engine.md) 把能力映射到具体 Skill 的真实名称，并规定自动推进、阶段小结和何时停下询问。上游改名时只改这一张表。
+- **任务分级**：L0、L1 的小任务直接做加基础验证；L2 及以上走完整阶段，每阶段的固定产物都要有。
+- **人工确认**：每个阶段结束固定输出产物、验证、未解决、下一阶段四项，等用户确认。
+- **产物位置**：一个需求的全部文档放在规格工具的原生需求目录里（如 `openspec/changes/<需求名>/`），VibeRigor 在同一目录补实施计划、验证记录和经验沉淀。流程、规则和执行记录放在 `.viberigor/`。详见 [项目文件协议](viberigor/references/project-contract.md)。
+- **安装**：按所选流程把用到的框架全部装上，见 [安装](viberigor/references/installation.md)。技能和配置写在项目里；GStack 只能装到用户级，需用户同意；GSD 在用户选择时才装。
 
-- [文件布局、共享写入与恢复协议](viberigor/references/project-contract.md)
-- [Agent 目录、入口与验证说明](viberigor/references/agent-adapters.md)
-- [按需求聚合的第三方产物路径协议](viberigor/references/artifact-paths.md)
-- [Engine 的固定候选、主辅交接与阶段验收](viberigor/references/engine.md)
-- [安装闭环与阶段能力核对](viberigor/references/installation.md)
-- [外部版本核对记录](external-versions.json)
+## 当前状态
 
-安装时根据选定流程补齐必需能力：先核对真实来源、精确名称与 CLI 参数，再检查落盘、必要资源、Agent 发现及阶段缺口。基础三包安装完成不等于全流程已就绪。当前在现有工作区执行，不接入 worktree；此约束同时传给第三方 Skill，避免其默认指令间接创建工作树。版本文件记录核对基线，不强制永久锁定；项目 manifest／安装报告记录实际装入版本。
+- 能力对照表里的 Skill 名称和安装命令来自各框架官方文档（核对日期 2026-12-03），尚未在真实项目上完整运行过。
+- 多个框架会修改同一个 `.claude/settings.json` 并各自安装钩子，它们之间的相互影响尚未实测。
+- BMAD 锁定在 v6；v7 改了技能和产物形态，待单独迁移。
 
-Engine 通过指令与已有执行记录实现，不是额外运行程序。它按阶段内的具体问题自动选择既定清单中的一个主 Skill，辅助调用须有明确触发，默认只返回意见；切换须继承已有成果，重要分歧按需求与证据协调，必要门禁缺失就保留阻塞。项目化正文默认放 `.viberigor/workflow/engine.md`，问题、调用、裁决和验收沿用同一执行记录。配置工程体系不自动开始业务研发。
+## 维护
 
-执行中产生的文档默认集中在 `.viberigor/artifacts/`：项目共有资料放 `project/context/`、`project/architecture/`；每个独立需求放 `changes/<需求编号-简短名称>/`，按需包含 `requirement.md`、`design.md`、`plan.md`、`verification.md`、`knowledge.md`。子任务、重试和跨会话共用原需求目录，原生需求目录登记复用，不复制。工程接入时只配置这套约定，不创建空需求目录。调用第三方前传入具体输出路径，之后检查完整差异。
-
-文件落盘与目标 Agent 加载分别验证；本仓库的适配表是文档调研基线，不代表已完成各 Agent 的实际联合运行。
-
-## 维护与发布
-
-两个模块的业务内容各自维护。共同写入协议、产物路径协议、Engine、安装闭环、Agent 适配和 manifest 模板以 `viberigor/` 内文件为唯一维护源；外部版本以根目录 `external-versions.json` 为维护源。独立安装的模块携带生成副本，避免依赖安装后的兄弟目录布局。更新维护源后执行：
+共享协议以 `viberigor/` 里的文件为唯一维护源，模块里的同名文件是为单独安装生成的副本。改完维护源后执行：
 
 ```sh
 node tools/sync-shared.mjs
 node tools/sync-shared.mjs --check
 ```
 
-发布时三个包保持同一协议版本，分别包含本地可读取的公共资源与许可证。主入口按已发现的技能路径定位模块，不能假定安装器将三个目录放在同一层。不要手改模块中的公共资源副本。
+第三方内容的来源与许可证见 [repo-rule-system/NOTICE.md](repo-rule-system/NOTICE.md)。
