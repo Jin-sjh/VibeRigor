@@ -5,6 +5,8 @@ description: Use when completing tasks, implementing major features, or before m
 
 # Requesting Code Review
 
+> **VibeRigor usage.** In a project using the VibeRigor workflow, the range to review is the task's starting commit (recorded at the start of stage 4) to the current `HEAD`. Review read-only with `git show`, `git diff` and `git log` in the current working tree; do not create a worktree. This skill reviews code; design documents are reviewed with the engineering review checklist in the Engine instead.
+
 Dispatch a code reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history.
 
 **Core principle:** Review early, review often.

@@ -5,30 +5,37 @@ description: 为新项目或历史项目配置规格驱动的工程流程：一�
 
 # 配置工程流程
 
-把工程流程写进用户指定的目标项目。本 Skill 只写流程正文和项目版 Engine；入口文件、manifest 和执行记录由 `vr-onboard` 统一写。
+把工程流程写进用户指定的目标项目。本 Skill 只写流程正文、项目版 Engine、模板和索引；入口文件、manifest 和执行记录由 `vr-onboard` 统一写。
 
 共享协议在已安装的 `vr-onboard` 里：[项目文件协议](../vr-onboard/references/project-contract.md)、[Engine](../vr-onboard/references/engine.md)、[安装核对](../vr-onboard/references/installation.md)。找不到 `vr-onboard` 时停下，告诉用户先安装本仓库的全部 Skill，并给出安装核对里的安装命令。
 
 ## 1. 确定项目类型
 
-- **新项目**（没有代码和提交历史）：[新项目前置阶段](references/greenfield-prelude.md) 加 [任务流程](references/task-workflow.md)。
+- **新项目**（没有业务代码）：[新项目前置阶段](references/greenfield-prelude.md) 加 [任务流程](references/task-workflow.md)。
 - **历史项目**：[历史项目前置阶段](references/brownfield-prelude.md) 加 [任务流程](references/task-workflow.md)。
 
-按协议读取或初始化执行记录（模板见 [执行记录模板](assets/workflow-state-template.md)），登记本次执行段。
-
-完成标准：项目类型和目标 Agent 已明确，执行段已登记。
+完成标准：项目类型和目标 Agent 已明确。
 
 ## 2. 生成流程正文
 
-1. 读所选的前置阶段和任务流程，生成项目的流程正文，默认写到 `.viberigor/workflow/engineering.md`。保留阶段顺序、每阶段的能力、固定产物和门禁；填入项目真实的构建与验证命令和文档位置。
-2. 把 Engine 项目化到 `.viberigor/workflow/engine.md`：对照表只保留安装核对确认已装上的 Skill，缺失的行记为缺口。
-3. 把模板复制到 `.viberigor/workflow/templates/`：[验证记录](assets/verification-template.md)、[经验记录](assets/knowledge-template.md)；新项目另加 [PRD](assets/prd-template.md) 和 [首版拆分](assets/roadmap-template.md)。
-4. 把流程正文里对本仓库文件的引用全部改成项目内的真实路径。
-5. 创建 `openspec/specs/`、`openspec/changes/` 和 `openspec/changes/archive/`，已存在的保留。
-6. 生成 `.viberigor/README.md`，列出各份正文的位置和读取顺序。
+写到 `.viberigor/workflow/engineering.md`。内容是所选的前置阶段在前、任务流程在后，**逐字保留原文**，只做下面几处改动：
 
-完成标准：流程正文和项目版 Engine 里的每个引用都指向项目内存在的文件；流程里出现的每个能力都能在项目版 Engine 里查到。
+1. 删掉两份原文各自开头以“配置到项目时”起头的那一段。
+2. 全文用一个一级标题“工程流程”。两份原文各自去掉自己的一级标题，其余标题都降一级，分别放在 `## 前置阶段` 和 `## 任务流程` 下面。
+3. 历史项目删去任务流程里只属于新项目的句子（提到 `prd.md`、`roadmap.md` 和首版建设的）。
+4. 在最前面加一节“项目命令与文档位置”，用表格列出构建、测试、Lint、类型检查等命令，以及架构、基线、规则正文的路径；历史项目另列项目概况，新项目另列 PRD 和首版拆分。接入时还不知道的写“待前置阶段确定”。
+5. 把指向本仓库文件的链接改成项目内的路径：Engine 指向 `.viberigor/workflow/engine.md`，模板指向 `.viberigor/workflow/templates/` 下的同名文件，前置阶段和任务流程之间的互相引用改成本文内的章节。
 
-## 3. 交接
+## 3. 生成项目版 Engine、模板和索引
 
-配置完成即停。向 `vr-onboard` 或用户交付：写了哪些文件、缺口、待验证项。前置阶段和业务研发等用户提出时再按流程开始。
+1. 把 Engine 写到 `.viberigor/workflow/engine.md`，逐字保留，只做这几处改动：删掉开头说明项目化做法的那一段；“表里的 Skill 都在本仓库的 `skills/` 下……见 `UPSTREAM.md`”一句改成“表里的 Skill 装在 `<目标 Agent 的项目技能目录>`”；对照表删去安装核对里记为缺失的行，并在表后列出这些缺口。
+2. 把 `assets/` 下的模板复制到 `.viberigor/workflow/templates/`：验证记录、经验记录、架构、测试基线；新项目另加 PRD 和首版拆分，历史项目另加项目概况。
+3. 生成 `.viberigor/README.md`，列出各份正文的位置和读取顺序。尚未产生的文件（如前置阶段的产物）不列，等前置阶段的收尾步骤再补。
+
+`openspec/` 下的目录不在这里创建，第一个需求建立时由变更提案的 Skill 创建。
+
+完成标准：流程正文和项目版 Engine 里的每个引用都指向项目内存在的文件；流程里出现的每个能力都能在项目版 Engine 里查到，或在 Engine 里写明由主执行者直接做。
+
+## 4. 交接
+
+配置完成即停。向 `vr-onboard` 或用户交付：写了哪些文件（供登记哈希）、缺口、待验证项。前置阶段和业务研发等用户提出时再按流程开始。

@@ -5,6 +5,8 @@ description: Breaks work into ordered tasks. Use when you have a spec or clear r
 
 # Planning and Task Breakdown
 
+> **VibeRigor locations.** In a project using the VibeRigor workflow, this skill supplies the method only: how to size tasks, order them by dependency and check them. Do not write `tasks/plan.md` or `tasks/todo.md`, do not enter a plan mode, and do not add checkpoints as checkboxes. When checking a change, the task list is `openspec/changes/<change-name>/tasks.md` in the format `vr-spec-propose` defines; apply this skill's sizing and dependency criteria to it and fix it in place. When splitting a first release, the only output is `.viberigor/artifacts/project/product/roadmap.md`, one row per change. In the Verification checklist at the end, the items about a task list target, checkpoints and per-task acceptance criteria do not apply: `Verify` lines take the place of acceptance criteria.
+
 ## Overview
 
 Decompose work into small, verifiable tasks with explicit acceptance criteria. Good task breakdown is the difference between an agent that completes work reliably and one that produces a tangled mess. Every task should be small enough to implement, test, and verify in a single focused session.

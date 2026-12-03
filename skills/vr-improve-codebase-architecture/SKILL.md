@@ -5,13 +5,13 @@ description: Scan a codebase for deepening opportunities, present them as a visu
 
 # Improve Codebase Architecture
 
-> **VibeRigor locations.** In a project using the VibeRigor workflow, wherever this skill says `GLOSSARY.md`, use `.viberigor/artifacts/project/architecture/domain-model.md`; with several contexts, that file is the map (in place of `GLOSSARY-MAP.md`) and each context's glossary is `.viberigor/artifacts/project/architecture/domain-model-<context>.md`. Wherever it says `docs/adr/` or `docs/decisions/`, store ADRs in `.viberigor/artifacts/project/architecture/decisions/` named `ADR-<NNNN>-<slug>.md`. Elsewhere, follow the paths below.
+> **VibeRigor locations.** In a project using the VibeRigor workflow, wherever this skill says `GLOSSARY.md`, use `.viberigor/artifacts/project/architecture/domain-model.md`; with several contexts, that file is the map (in place of `GLOSSARY-MAP.md`) and each context's glossary is `.viberigor/artifacts/project/architecture/domain-model-<context>.md`. Wherever it says `docs/adr/` or `docs/decisions/`, store ADRs in `.viberigor/artifacts/project/architecture/decisions/` named `ADR-<NNNN>-<slug>.md`. ADR format and lifecycle follow `vr-documentation-and-adrs`: use its template, number with four digits, and never delete an old ADR; mark it superseded instead. Elsewhere, follow the paths below.
 
 Surface architectural friction and propose **deepening opportunities**: refactors that turn shallow modules into deep ones. The aim is testability and AI-navigability.
 
 This command is _informed_ by the project's domain model and built on a shared design vocabulary:
 
-- Use the `` skill for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
+- Use the `vr-codebase-design` skill for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
 - The domain language in `GLOSSARY.md` gives names to good seams; ADRs in `docs/adr/` record decisions this command should not re-litigate.
 
 ## Process
@@ -69,4 +69,4 @@ Side effects happen inline as decisions crystallize; use the `vr-domain-modeling
 - **Naming a deepened module after a concept not in `GLOSSARY.md`?** Add the term to `GLOSSARY.md`. Create the file lazily if it doesn't exist.
 - **Sharpening a fuzzy term during the conversation?** Update `GLOSSARY.md` right there.
 - **User rejects the candidate with a load-bearing reason?** Offer an ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Only offer when the reason would actually be needed by a future explorer to avoid re-suggesting the same thing; skip ephemeral reasons ("not worth it right now") and self-evident ones.
-- **Want to explore alternative interfaces for the deepened module?** Use the `` skill and use its design-it-twice parallel sub-agent pattern.
+- **Want to explore alternative interfaces for the deepened module?** Use the `vr-codebase-design` skill and use its design-it-twice parallel sub-agent pattern.

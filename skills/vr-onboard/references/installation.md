@@ -9,9 +9,7 @@
 | 需要 | 用于 |
 |---|---|
 | Git | 全部 |
-| Node.js 22 或更高、npm | 运行 Skills CLI |
-
-计算文件哈希用系统自带的命令：`sha256sum <文件>`，或 PowerShell 的 `Get-FileHash <文件> -Algorithm SHA256`。
+| Node.js 22 或更高、npm | 运行 Skills CLI 和 `vr-onboard` 的 manifest 脚本 |
 
 ## 2. 安装命令
 
@@ -31,11 +29,11 @@ Skills CLI 第一次使用前先运行 `npx --yes skills add --help`，以实际
 
 1. [能力对照表](engine.md) 里的每个 Skill，都能在目标 Agent 的项目技能目录里找到，目录名与 `SKILL.md` 的 `name` 一致。
 2. 带子目录的 Skill 完整：例如 `vr-spec-propose` 有 `templates/` 和 `references/`，`vr-workflow-setup` 有 `references/` 和 `assets/`。
-3. 用户级技能目录里没有与本体系同名或去掉 `vr-` 前缀后同名的 Skill（如 `test-driven-development`、`brainstorming`）。有的话列给用户：它们不会覆盖 `vr-` 版本，但内容相近，可能让 Agent 选错，建议停用或卸载。是否处理由用户决定。
+3. 用户级技能目录里没有与本体系同名或去掉 `vr-` 前缀后同名的 Skill（如 `test-driven-development`、`brainstorming`）。用户级目录在项目之外，例如 Claude Code 的 `~/.claude/skills/`；只列出目录名，不读内容也不修改。Agent 的技能列表里能看到用户级 Skill 时以列表为准。有同名的就列给用户：它们不会覆盖 `vr-` 版本，但内容相近，可能让 Agent 选错，建议停用或卸载。是否处理由用户决定。
 4. 目标 Agent 没有浏览器工具时，在结果里注明浏览器测试会退化为端到端测试。
 
 对不上的 Skill 记为缺口，并告诉用户重新执行第 2 步的命令。
 
 ## 4. 登记
 
-把结果写进执行记录的“安装结果”：每个 Skill 是已安装还是缺失，以及是否已在目标 Agent 会话里实测调用。没有实测的记为待验证。
+把结果写进执行记录的“安装结果”：每个 Skill 是已安装还是缺失，以及是否已在目标 Agent 会话里实测调用。没有实测的记为待验证。“实测”指 Agent 在会话里按名称加载了这个 Skill 并照它执行；按文件路径读它不算。之后在流程里第一次实际用到某个 Skill 时，把它改为已实测。

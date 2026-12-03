@@ -19,7 +19,7 @@ The artifacts, in dependency order:
 
 File formats and rules are in [change-format.md](references/change-format.md); read it before writing. Templates are in [templates/](templates/).
 
-**Which artifacts to write**: when a workflow stage calls this skill, write only the artifacts that stage asks for and stop. Called on its own, write all four.
+**Which artifacts to write**: when a workflow stage calls this skill, write only the artifacts that stage asks for and stop. Called on its own, write all four. A workflow may ask for `design.md` before the delta specs; both depend only on the proposal, so follow the order the workflow gives.
 
 ## Steps
 
@@ -31,7 +31,7 @@ File formats and rules are in [change-format.md](references/change-format.md); r
 
 2. **Find or create the change directory**
 
-   Look in `openspec/changes/` (ignore `archive/`). If a change with this name exists, continue it; do not create a second one. Otherwise create `openspec/changes/<change-name>/` with `.openspec.yaml` as described in the format reference, creating `openspec/specs/`, `openspec/changes/` and `openspec/changes/archive/` first when they are missing.
+   Look in `openspec/changes/` (ignore `archive/`). If a change with this name exists, continue it; do not create a second one. Otherwise create `openspec/changes/<change-name>/` with `.openspec.yaml` as described in the format reference. Do not create other directories ahead of time; `openspec/specs/` and `openspec/changes/archive/` appear when a sync or an archive first writes into them.
 
 3. **Inspect the project before drafting**
 

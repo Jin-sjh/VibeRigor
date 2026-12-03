@@ -5,7 +5,7 @@ description: Shared vocabulary for designing deep modules. Use when the user wan
 
 # Codebase Design
 
-> **VibeRigor locations.** In a project using the VibeRigor workflow, wherever this skill says `GLOSSARY.md`, use `.viberigor/artifacts/project/architecture/domain-model.md`; with several contexts, that file is the map (in place of `GLOSSARY-MAP.md`) and each context's glossary is `.viberigor/artifacts/project/architecture/domain-model-<context>.md`. Wherever it says `docs/adr/` or `docs/decisions/`, store ADRs in `.viberigor/artifacts/project/architecture/decisions/` named `ADR-<NNNN>-<slug>.md`. Elsewhere, follow the paths below.
+> **VibeRigor locations.** In a project using the VibeRigor workflow, wherever this skill says `GLOSSARY.md`, use `.viberigor/artifacts/project/architecture/domain-model.md`; with several contexts, that file is the map (in place of `GLOSSARY-MAP.md`) and each context's glossary is `.viberigor/artifacts/project/architecture/domain-model-<context>.md`. Wherever it says `docs/adr/` or `docs/decisions/`, store ADRs in `.viberigor/artifacts/project/architecture/decisions/` named `ADR-<NNNN>-<slug>.md`. ADR format and lifecycle follow `vr-documentation-and-adrs`: use its template, number with four digits, and never delete an old ADR; mark it superseded instead. Elsewhere, follow the paths below.
 
 Design **deep modules**: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Use this language and these principles wherever code is being designed or restructured. The aim is leverage for callers, locality for maintainers, and testability for everyone.
 

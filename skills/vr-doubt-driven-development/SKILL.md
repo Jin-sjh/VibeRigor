@@ -5,6 +5,8 @@ description: Subjects every non-trivial decision to a fresh-context adversarial 
 
 # Doubt-Driven Development
 
+> **VibeRigor usage.** In a project using the VibeRigor workflow: skip the cross-model review question unless the user asked for a cross-model check, and say that it was skipped. Where this skill mentions `/review`, personas or an `agents/` roster, use `vr-code-review-and-quality` or a fresh-context subagent instead; those commands and personas are not part of this skill set. When the agent has no subagents, do one self-review pass against the adversarial prompt and state that it was not a fresh-context review.
+
 ## Overview
 
 A confident answer is not a correct one. Long sessions accumulate context that quietly turns assumptions into "facts" without anyone noticing. Doubt-driven development is the discipline of materializing a fresh-context reviewer — biased to **disprove**, not approve — before any non-trivial output stands.
