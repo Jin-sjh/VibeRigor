@@ -16,12 +16,12 @@ const shared = {
 };
 for (const [module, names] of Object.entries(shared)) {
   for (const name of names) {
-    copies.push([`viberigor/references/${name}`, `${module}/references/${name}`]);
+    copies.push([`skills/viberigor/references/${name}`, `skills/${module}/references/${name}`]);
   }
-  copies.push(['viberigor/assets/manifest-template.json', `${module}/assets/manifest-template.json`]);
+  copies.push(['skills/viberigor/assets/manifest-template.json', `skills/${module}/assets/manifest-template.json`]);
 }
 for (const module of ['viberigor', ...Object.keys(shared)]) {
-  copies.push(['LICENSE', `${module}/LICENSE`]);
+  copies.push(['LICENSE', `skills/${module}/LICENSE`]);
 }
 let differences = 0;
 for (const [source, target] of copies) {
