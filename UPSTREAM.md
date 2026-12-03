@@ -1,6 +1,6 @@
 # 上游映射表
 
-`skills/` 里带 `vr-` 前缀的 Skill 都来自下表的上游仓库，以我们的版本为准，上游只在这里记录来源。首次收录时原样复制，只把 `SKILL.md` 的 `name` 改成带前缀的名称；之后的修改记在下表“改动”一列。
+`skills/` 里除 `vr-onboard`、`vr-workflow-setup`、`vr-rule-system` 之外的 Skill 都来自下表的上游仓库，以我们的版本为准，上游只在这里记录来源。首次收录时原样复制，只把 `SKILL.md` 的 `name` 改成带 `vr-` 前缀的名称；之后的修改记在下表“改动”一列。修改只为接入本体系的流程，不改方法本身。
 
 升级某个 Skill 时，对比上游新旧提交之间该目录的差异，手工合并进我们的版本，再更新本表的提交号。
 
@@ -19,7 +19,7 @@
 | `vr-improve-codebase-architecture` | mattpocock/skills | `skills/engineering/improve-codebase-architecture` | `fe3b143` | 改名；去掉 `disable-model-invocation`；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称；“Call the Skill tool”改为中性说法 |
 | `vr-grilling` | mattpocock/skills | `skills/productivity/grilling` | `fe3b143` | 仅改名 |
 | `vr-source-driven-development` | addyosmani/agent-skills | `skills/source-driven-development` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
-| `vr-doubt-driven-development` | addyosmani/agent-skills | `skills/doubt-driven-development` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；未收录的 debugging-and-error-recovery 改指 vr-systematic-debugging |
+| `vr-doubt-driven-development` | addyosmani/agent-skills | `skills/doubt-driven-development` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；未收录的 debugging-and-error-recovery 改指 vr-systematic-debugging；对上游 agents/ 目录的引用改为通用的子 agent 说法 |
 | `vr-context-engineering` | addyosmani/agent-skills | `skills/context-engineering` | `e997ac5` | 仅改名 |
 | `vr-api-and-interface-design` | addyosmani/agent-skills | `skills/api-and-interface-design` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
 | `vr-documentation-and-adrs` | addyosmani/agent-skills | `skills/documentation-and-adrs` | `e997ac5` | 改名；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称 |
@@ -31,14 +31,14 @@
 | `vr-security-and-hardening` | addyosmani/agent-skills | `skills/security-and-hardening` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；未收录的 debugging-and-error-recovery 改指 vr-systematic-debugging |
 | `vr-ci-cd-and-automation` | addyosmani/agent-skills | `skills/ci-cd-and-automation` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；未收录的 debugging-and-error-recovery 改指 vr-systematic-debugging |
 | `vr-observability-and-instrumentation` | addyosmani/agent-skills | `skills/observability-and-instrumentation` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；未收录的 debugging-and-error-recovery 改指 vr-systematic-debugging |
-| `vr-accessibility-engineering` | addyosmani/agent-skills | `skills/accessibility-engineering` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
+| `vr-accessibility-engineering` | addyosmani/agent-skills | `skills/accessibility-engineering` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；删除指向未收录的 agents/ 目录的引用 |
 | `vr-code-review-and-quality` | addyosmani/agent-skills | `skills/code-review-and-quality` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；删除对未收录的 constraint-driven-development 的引用 |
 | `vr-browser-testing-with-devtools` | addyosmani/agent-skills | `skills/browser-testing-with-devtools` | `e997ac5` | 仅改名 |
 | `vr-git-workflow-and-versioning` | addyosmani/agent-skills | `skills/git-workflow-and-versioning` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
 | `vr-shipping-and-launch` | addyosmani/agent-skills | `skills/shipping-and-launch` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
 | `vr-frontend-ui-engineering` | addyosmani/agent-skills | `skills/frontend-ui-engineering` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
 | `vr-idea-refine` | addyosmani/agent-skills | `skills/idea-refine` | `e997ac5` | 改名；AskUserQuestion 工具改为直接询问用户 |
-| `vr-spec-explore` | Fission-AI/OpenSpec | `skills/openspec-explore` | `7413e41` | 改名；删除命令行、多仓库存储和生命周期动作相关段落，改为直接读取 `openspec/` 下的文件；创建变更改由 vr-spec-propose 完成 |
+| `vr-spec-explore` | Fission-AI/OpenSpec | `skills/openspec-explore` | `7413e41` | 改名；删除命令行、多仓库存储和生命周期动作相关段落，改为直接读取 `openspec/` 下的文件；创建变更改由 vr-spec-propose 完成；示例里的调用名去掉 openspec- 前缀 |
 | `vr-spec-propose` | Fission-AI/OpenSpec | `skills/openspec-propose` | `7413e41` | 改名；按纯文件操作重写：产物模板和规则来自上游 `schemas/spec-driven`，放进 `templates/` 和 `references/change-format.md`；提案增加分级、需保留行为、验收条件；设计增加影响分析、兼容、回归范围、回退；任务必须带 Files、Steps、Verify 细节行；可只生成当前阶段要求的产物 |
 | `vr-spec-sync` | Fission-AI/OpenSpec | `skills/openspec-sync-specs` | `7413e41` | 改名；按纯文件操作重写，保留上游的合并规则；命令行校验改为自检清单 |
 | `vr-spec-verify` | Fission-AI/OpenSpec | `skills/openspec-verify-change` | `7413e41` | 改名；按纯文件操作重写，保留三个检查维度和分级；报告写入 `verification.md` |

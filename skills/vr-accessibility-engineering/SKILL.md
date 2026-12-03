@@ -115,7 +115,6 @@ Apply the accessibility checklist (`references/shared/accessibility-checklist.md
 
 - `references/shared/accessibility-checklist.md` — Quick reference for WCAG 2.2 AA
 - `../vr-frontend-ui-engineering/SKILL.md` — Building accessible components from the start
-- `../../agents/accessibility-auditor.md` — Dedicated a11y audit persona for deep reviews
 
 ## Verification
 
