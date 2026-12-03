@@ -12,7 +12,7 @@
 | `vr-test-driven-development` | obra/superpowers | `skills/test-driven-development` | `22f0b46` | 改名；删除对未收录的 writing-skills 的引用 |
 | `vr-systematic-debugging` | obra/superpowers | `skills/systematic-debugging` | `22f0b46` | 改名；Skill 引用改为 vr- 名称 |
 | `vr-verification-before-completion` | obra/superpowers | `skills/verification-before-completion` | `22f0b46` | 仅改名 |
-| `vr-requesting-code-review` | obra/superpowers | `skills/requesting-code-review` | `22f0b46` | 改名；示例里的计划路径改为 OpenSpec 的 `tasks.md`；开头加 VibeRigor 说明：审查范围是任务起点到 HEAD，不建 worktree，不用于评审文档 |
+| `vr-requesting-code-review` | obra/superpowers | `skills/requesting-code-review` | `22f0b46` | 改名；示例里的计划路径改为 OpenSpec 的 `tasks.md`；开头加 VibeRigor 说明：审查范围是任务起点到 HEAD，不建 worktree，不用于评审文档；审查模板里去掉建 worktree 的做法 |
 | `vr-receiving-code-review` | obra/superpowers | `skills/receiving-code-review` | `22f0b46` | 仅改名 |
 | `vr-domain-modeling` | mattpocock/skills | `skills/engineering/domain-modeling` | `fe3b143` | 改名；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称；ADR 的格式和保留规则以 vr-documentation-and-adrs 为准 |
 | `vr-codebase-design` | mattpocock/skills | `skills/engineering/codebase-design` | `fe3b143` | 改名；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称 |

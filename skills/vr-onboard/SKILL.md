@@ -21,7 +21,7 @@ description: 为目标项目接入或更新 VibeRigor 工程体系：核对已�
 
 未初始化的项目按 [manifest 模板](assets/manifest-template.json) 建清单，按 [执行记录模板](assets/workflow-state-template.md) 建执行记录。然后在执行记录里登记本次执行段。执行记录只由本入口和之后的主执行者写，两个模块不写。
 
-已初始化的项目先运行 `node scripts/manifest.mjs verify`（脚本在本 Skill 的目录里，在项目根执行），被用户改过的受管文件按协议的“更新前对比”先问清怎么合并。
+已初始化的项目先在项目根运行 `node <本 Skill 的目录>/scripts/manifest.mjs verify`（Claude Code 下是 `node .claude/skills/vr-onboard/scripts/manifest.mjs verify`），被用户改过的受管文件按协议的“更新前对比”先问清怎么合并。
 
 工作区有未提交的改动时告诉用户，问清是先提交、先搁置，还是带着这些改动继续。
 
@@ -46,7 +46,7 @@ Skill 的选择与推进按 [Engine](references/engine.md) 执行。
 ## 4. 写入口并验收
 
 1. 按协议把受管区块写进目标 Agent 的入口文件。
-2. 用 `node scripts/manifest.mjs record <键>...` 登记本次写入的每个受管文件和入口区块。
-3. 逐项执行协议的“验收”，其中哈希一项运行 `node scripts/manifest.mjs verify`。
+2. 用同一个脚本的 `record <键>...` 登记本次写入的每个受管文件和入口区块。
+3. 逐项执行协议的“验收”，其中哈希一项用同一个脚本的 `verify`。
 4. 向用户汇报：实际修改的文件、安装核对结果（已安装、缺失、待验证）、缺口、下次从哪里继续。
 5. 询问用户是否把接入产生的文件提交为一次本地提交。建议提交，这样后面的任务从干净的工作区开始。推送、合并和发布留给用户决定。

@@ -22,7 +22,7 @@ openspec/
 
 - `<change-name>` is kebab-case and names the change ("add-order-export").
 - `<capability-path>` is the spec directory relative to `specs/` ("user-auth" or "identity/user-auth"). Keep an existing capability's exact path; follow the project's existing organization for new ones.
-- Create `openspec/specs/`, `openspec/changes/` and `openspec/changes/archive/` when they are missing.
+- Directories are created when something is first written into them; do not create empty ones.
 
 ## .openspec.yaml
 
