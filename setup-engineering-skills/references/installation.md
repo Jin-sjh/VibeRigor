@@ -1,53 +1,159 @@
-# 安装闭环与阶段能力核对
+# 安装
 
-本说明由 setup 使用，维护源为本仓库同路径文件。版本基线见本包 [外部版本记录](../assets/external-versions.json)，该文件只记录核对结果，不是强制锁定整个生态的版本锁。每次安装记录实际版本；沿用更新版本时先核实帮助和源目录，不假定基线参数永久有效。
+维护源是 `viberigor/references/installation.md`，由 setup 模块执行。按所选流程把该流程用到的框架全部装上，使 [能力对照表](engine.md) 里的每个能力都有可调用的 Skill。
 
-## 先确定实际需要的能力
+下面的命令来自各框架官方文档（核对日期 2026-12-03），尚未在目标环境实际运行。每个命令行工具第一次使用前先运行它的 `--help`，以实际输出为准；与本文不符时按实际输出执行，并在执行记录里写明差异。
 
-固定候选清单不代表全量安装。先根据目标 Agent、项目分支、本次范围和选定问题路径形成安装计划；不为未选中的备用路径安装整套框架。至少列出每个必经阶段的必需能力、对应来源与入口、现有可用证据、需安装项，以及可选辅助的触发条件。
+## 1. 检查环境
 
-基础三包只提供专项与实施能力，不等于完整七阶段工具链已齐。完整 Greenfield 路径中的 BMAD 产品／架构、Spec Kit 规格、任务管理与选定的评审路径，必须在执行相应阶段前完成安装／接入和入口核对。保留既定候选与已确认等价任务系统，不临时用清单外工具补位。没有为阶段选定可执行路径时标记缺口，不能报告“完整流程就绪”。GSD 等尚未触发的增强能力无需安装。
+只检查并报告，缺什么由用户自己安装。全部满足后再进入第 2 步。
 
-## 命令预检与精确选择
+| 需要 | 用于 |
+|---|---|
+| Git | 全部 |
+| Node.js 22.20 或更高、npm | Skills CLI、OpenSpec、BMAD、Task Master |
+| Python 3.11 或更高、uv | Spec Kit、BMAD |
+| Bun、Git Bash | GStack（仅在用户同意安装 GStack 时） |
+| Node.js 24 或更高 | GSD（仅在用户选择 GSD 时） |
 
-核对 Node、npm、Git 和目标路径的可用性。Skills CLI 的已核对基线为 1.10.0；Node 要求以该版本包声明为准。对实际所用 CLI 先运行 `--version` 和 `--help`。以下版本与来源提交仅是执行时占位，必须替换为本次核实值：
+## 2. 确定安装范围
+
+**项目级规则**：技能和配置写在目标项目里；命令行工具本身可以装在用户级。唯一的例外是 GStack，见下文。
+
+**目标 Agent**：用用户指定的 Agent。用户没指定时询问一次。
+
+**安装集合**按流程确定：
+
+| 框架 | 新项目（七阶段） | 历史项目（十阶段） |
+|---|---|---|
+| 基础三包 | 装 | 装 |
+| 历史项目专项 Skill | | 装 |
+| OpenSpec | 装 | 装 |
+| Spec Kit | 装 | |
+| BMAD（v6） | 装 | 装 |
+| Task Master | 装 | 装 |
+| Compound Engineering | 装 | 装 |
+| GStack | 征得同意后装 | 征得同意后装 |
+| GSD | 用户选择时才装 | 用户选择时才装 |
+
+目标项目里已有同名 Skill 时跳过它并在结果里注明。
+
+## 3. 逐个安装
+
+每装完一个框架，查看 `git status` 和差异，确认只出现了预期的文件，再装下一个。多个框架会修改同一个 `.claude/settings.json`，每次都核对之前的条目仍然保留。
+
+### 基础三包与历史项目专项（Skills CLI）
+
+在目标项目根执行，显式列出技能名和目标 Agent：
 
 ```sh
-npx --yes skills@<CLI版本> --version
-npx --yes skills@<CLI版本> --help
-npx --yes skills@<CLI版本> add <来源仓库>@<本次核实提交> --list --full-depth
-npx --yes skills@<CLI版本> add <同一来源仓库>@<同一提交> --skill <精确技能名...> --agent <目标Agent...> --copy -y --json
-npx --yes skills@<CLI版本> list --json
+npx --yes skills add <来源>@<提交> --skill <技能名...> --agent <目标Agent...> --copy -y
 ```
 
-这些命令在目标项目根执行。`--list` 只读发现；1.10.0 的 `--list` 不能与 `--json` 组合，即使帮助列出两项也不能混用。`--full-depth` 用于递归核对 Matt Pocock 等分层目录。安装时始终显式选择技能名及 Agent，禁止 `--all`、通配符和全局参数。源目录名称与 frontmatter `name` 不必等价，以实际发现名称匹配。
+| 来源 | 基础 Skill |
+|---|---|
+| `addyosmani/agent-skills` | git-workflow-and-versioning、api-and-interface-design、context-engineering、documentation-and-adrs、ci-cd-and-automation、security-and-hardening、performance-optimization |
+| `mattpocock/skills` | setup-matt-pocock-skills、grill-with-docs、domain-modeling、codebase-design、ask-matt、writing-for-agents |
+| `obra/superpowers` | using-superpowers、brainstorming、writing-plans、executing-plans、test-driven-development、systematic-debugging、verification-before-completion、requesting-code-review、receiving-code-review、subagent-driven-development、dispatching-parallel-agents、finishing-a-development-branch、writing-skills、diagnosing-superpowers |
 
-把每个计划安装名与列出结果逐个比对；只要某个必需名缺失，先定位更名、目录或版本原因，不把剩余技能的成功当成整包成功。列出和安装使用同一提交以避免本次执行中的源漂移；这不要求项目以后永远锁在该提交。新安装之前核查目标 Agent 所有发现目录、同名文件与现有锁；已有同名项先保留并核实能否复用，不整包覆盖。
+历史项目另装：
 
-框架原生安装器不统一套用上述命令：BMAD、Spec Kit、GStack、Task Master、OpenSpec 等先按当前官方安装说明核对目标 Agent 与项目级范围、入口和副作用，再执行本次已授权接入。仓库中的简称不是可直接执行的真实命令，不得凭名称猜包名、工具 id 或运行全局安装。不能核实安装途径时报告缺口，而不是省略该能力后宣布完整就绪。
+| 来源 | 专项 Skill |
+|---|---|
+| `addyosmani/agent-skills` | source-driven-development、doubt-driven-development、incremental-implementation、planning-and-task-breakdown、code-review-and-quality、deprecation-and-migration、code-simplification、browser-testing-with-devtools、accessibility-engineering、observability-and-instrumentation、shipping-and-launch |
+| `mattpocock/skills` | improve-codebase-architecture |
 
-## 安装不等于运行第三方 setup
+提交号见 Engine 的“框架版本”。
 
-`skills add` 复制能力文件，不等于执行这些 Skill 的工作流。Matt Pocock 包的 `setup-matt-pocock-skills` 需要项目配置；其原生读者可能固定读取 `docs/agents/`、GLOSSARY 或 ADR 位置。先读取实际 Skill 指令和消费者，核对现有任务系统与项目产物协议：路径可配置时传入既有真实路径，消费者硬性依赖时保留必要原生文件并登记。共享入口由协调者合入受管区块，第三方不得自行另选正文。禁止自动创建远程仓库、修改 remote、创建标签或发外部消息；这些不是“安装完成”的隐含授权。
+### OpenSpec
 
-当前工作区是唯一默认执行位置：不安装或调用 `using-git-worktrees`，不创建、切换或删除 worktree。第三方指令隐含要求 worktree 时，在调用上下文显式传入用户已确定的当前工作区执行约束，记录适配差异并保留已有修改；不能为了满足第三方默认流程偷偷创建工作树。不能安全继续时记录具体阻塞。
+```sh
+npm install -g @fission-ai/openspec@latest
+openspec init --tools <claude,codex 中的目标> --scope project
+```
 
-## 安装后的必要校验
+`--scope project` 必须带上，它让技能写进项目。
 
-逐个目标 Agent 核查，而不是只读命令退出码：
+### Spec Kit（新项目）
 
-1. 检查安装返回的成功／失败／跳过项与计划逐一对应，记录部分成功后再决定是否重试。
-2. 核对实际目录、`SKILL.md` 的精确名称、原生锁文件和来源提交，检查引用的脚本、模板、辅助文档等必要资源。单技能复制可能丢失仓库级公共目录；安装前读取必需引用，安装后确认可达。不能把“有 SKILL.md”当作包完整。
-3. 引用缺失时优先采用该来源支持的完整项目级分发；需要补资源或适配引用时只处理本次新安装副本，在项目内保留来源、补丁与校验证据，不覆盖已有同名用户 Skill。资源补齐且消费者可正确定位前，相关能力保持待修复。
-4. 用 CLI 的项目 `list --json` 等实际能力核对已安装清单；CLI 列出不等于 Agent 已发现。按目标 Agent 的真实会话／重载能力核实发现和入口，不能操作时记待验证，不能虚构工具调用。用户级同名遮蔽也要记录。
-5. 对本次选定的每个必经阶段核对全部必要入口及其依赖。安装阶段不执行产品研发或发布以“试一下”，也不扩展为完整样例演练。
+```sh
+uv tool install specify-cli
+specify init --here --non-interactive --integration claude --script ps
+specify integration install codex
+```
 
-结果登记在 `paths.installationReport`，新建默认 `.viberigor/state/installation-report.json`，在 manifest 文件清单登记实际文件。报告包含目标、CLI 实际版本、来源提交、计划项与对应阶段、安装／复用／失败状态、包完整性、Agent 发现与加载证据、阶段缺口和下一动作。不能把候选或计划记为已执行。
+第二个 Agent 用 `specify integration install` 追加；只有一个目标 Agent 时只执行对应的那一条。非 Windows 环境把 `--script ps` 换成 `--script sh`。
 
-阶段分别报告“缺少必要能力”“已落盘但待发现／加载验证”或“所需能力已核实”。整体接入配置完成和业务流程可执行是两个结论；只完成基础三包时明确未覆盖的阶段，必要依赖未齐不能进入对应阶段。状态核对复用共享执行记录，不另建业务任务状态源。
+### BMAD（锁定 v6）
 
-## 已核对的基线与限制
+```sh
+npx bmad-method@6 install
+```
 
-2026-12-02：实际运行 Skills CLI 1.10.0 的版本、帮助及三套来源的只读列表；所用来源提交见版本记录。清单名称核对覆盖基础与历史项目专项候选。目标 Agent 的完整框架联合运行仍须在目标环境逐项验证；不承诺未来网络或上游变动不会失败，只保证按上述证据闭环判断结果，不虚报就绪。
+按安装器提示选择目标项目目录和目标 Agent。
 
-同日另在隔离临时项目中用该 CLI 安装 `verification-before-completion`，核对 Codex、Claude Code、Qoder CN 的三个项目级副本名称、内容一致及锁文件来源提交；未向 VibeRigor 或用户全局目录安装，未执行 Agent 会话发现或完整工作流演练。
+### Task Master（只作状态库）
+
+```sh
+npx -y --package=task-master-ai task-master init --yes
+```
+
+`--yes` 会跳过模型配置，这正是需要的。然后把它的 MCP 服务登记到项目级，并只开放不调用模型的工具：
+
+```sh
+claude mcp add taskmaster-ai --scope project --env TASK_MASTER_TOOLS=get_tasks,get_task,next_task,set_task_status,add_task,add_subtask,add_dependency,remove_dependency,validate_dependencies,remove_task -- npx -y task-master-ai
+```
+
+Codex 的 MCP 登记写在项目的 `.codex/config.toml`，按 Codex 当前文档填写同样的命令和环境变量。
+
+初始化不会创建 `tasks.json`；第一个任务用 MCP 工具 `add_task` 的手工字段写入，文件会随之生成。
+
+### Compound Engineering
+
+Claude Code：
+
+```sh
+claude plugin marketplace add EveryInc/compound-engineering-plugin
+claude plugin install compound-engineering --scope project
+```
+
+Codex：
+
+```sh
+codex plugin marketplace add EveryInc/compound-engineering-plugin
+codex plugin add compound-engineering@compound-engineering-plugin
+```
+
+### GStack（用户级，需同意）
+
+安装前向用户说明并得到明确同意：GStack 只能装到用户目录（如 `~/.claude/skills/gstack`），并会在用户级的 Agent 设置里加入钩子，影响这台机器上的所有项目。
+
+用户同意后：
+
+```sh
+git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack
+cd ~/.claude/skills/gstack && ./setup
+./setup --add-include qa-only
+```
+
+目标含 Codex 时再执行 `./setup --host codex`。Windows 上在 Git Bash 里运行。
+
+用户不同意时跳过，Engine 改用“GStack 未安装时的替代”；项目里还没有 `browser-testing-with-devtools` 时从 `addyosmani/agent-skills` 补装它。
+
+### GSD（用户选择时）
+
+```sh
+npx @opengsd/gsd-core@latest --claude --local
+```
+
+它会向项目的 `.claude/settings.json` 写入多类钩子和权限，安装前向用户说明。
+
+## 4. 核对并登记
+
+逐项核对，全部通过才算安装完成：
+
+- 安装集合里的每个 Skill 都能在目标 Agent 的项目技能目录里找到，名称与能力对照表一致。
+- 每个框架的项目目录已生成（如 `openspec/`、`.specify/`、`.taskmaster/`）。
+- 能力对照表里所选流程用到的每一行都有可调用的 Skill；对不上的行记为缺口。
+
+把结果写进执行记录的“安装结果”：装上的、跳过的、失败的、用户拒绝的，以及尚未在目标 Agent 会话里实测调用的（记为待验证）。
