@@ -10,17 +10,44 @@
 
 ## 使用
 
-在目标项目根安装这三个 Skill，填入本仓库的来源和目标 Agent：
+VibeRigor 是三个 Agent Skill。接入时调用一次；接入之后日常开发不再调用它们，而是由项目入口文件里的受管区块驱动流程。
+
+### 前置条件
+
+Node.js 22.20 或更高（含 npm）、Python 3.11 或更高与 uv、git。完整清单见 [安装](viberigor/references/installation.md) 的“检查环境”。
+
+### 1. 接入（每个项目一次）
+
+在目标项目根安装这三个 Skill。`--agent` 填 `claude-code`、`codex` 中的一个或两个：
 
 ```sh
-npx --yes skills add <本仓库来源> --skill viberigor setup-engineering-skills repo-rule-system --agent <目标Agent> --copy -y
+npx --yes skills add Jin-sjh/VibeRigor --skill viberigor setup-engineering-skills repo-rule-system --agent claude-code --copy -y
 ```
 
-这一步只安装本体系。接着向 Agent 提出：
+这一步只安装本体系。接着在目标项目里打开 Agent，提出（或在 Claude Code 里输入 `/viberigor`）：
 
 > 用 VibeRigor 为这个项目完整接入工程体系，目标 Agent 是 Claude Code。
 
-也可以只要“仅安装技能”“仅更新工作流”或“仅更新规则”。
+Agent 会问清项目类型（新项目或历史项目），然后安装所需框架、生成流程与规则，并把受管区块写进 `CLAUDE.md` 或 `AGENTS.md`。接入完成后 Agent 停下，不会开始业务开发。
+
+接入后先做一次性的前置阶段：历史项目是代码库扫描、架构还原和测试基线（十阶段的 1–3）；新项目是 PRD、系统架构与功能规格、任务拆解（七阶段的 1–3）。向 Agent 提出“开始首次接管”或“开始写 PRD”即可。
+
+### 2. 日常开发（每个需求）
+
+像平时一样向 Agent 提需求、报 Bug 或要求重构，不需要调用任何 Skill。受管区块让 Agent 按 `.viberigor/workflow/engineering.md` 的流程推进：
+
+1. **定级**：Agent 先澄清需求，按复杂度和风险定为 L0–L4。L0、L1（改文案、小 Bug）直接改并做基础验证，结束时汇报一次。
+2. **逐阶段推进**：L2 及以上在需求目录里工作（历史项目和新项目首版交付后是 `openspec/changes/<需求名>/`，新项目首版开发期间是 Spec Kit 的功能目录），依次产出提案、方案、规格与计划、实现与验证记录。每个阶段结束输出“产物、验证、未解决、下一阶段”四项小结。
+3. **你需要做的**：在每个阶段小结后确认或提出修改；需求有歧义、方案与事实矛盾、要改公共接口、验证反复失败时，Agent 会中途停下问你。
+4. **交付**：推送、开 PR、合并、发布每一步都要你当次明确同意。
+5. **沉淀**：需求结束时 Agent 写经验记录并归档需求目录；值得成为项目规则的经验会提给你审核。
+
+需要的第三方 Skill 由 Agent 按 [能力对照表](viberigor/references/engine.md) 自动选择，你不必记它们的名字。
+
+### 3. 更新与恢复
+
+- 只调整某一部分时，提出“用 VibeRigor 仅更新规则”（或“仅更新工作流”“仅安装技能”）。
+- 接入或某个需求中途中断，在新会话里让 Agent 继续即可：它会读 `.viberigor/state/workflow-state.md`，核对未完成步骤的实际状态后接着做。
 
 ## 它怎么工作
 
