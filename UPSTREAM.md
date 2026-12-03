@@ -37,16 +37,23 @@
 | `vr-git-workflow-and-versioning` | addyosmani/agent-skills | `skills/git-workflow-and-versioning` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
 | `vr-shipping-and-launch` | addyosmani/agent-skills | `skills/shipping-and-launch` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
 | `vr-frontend-ui-engineering` | addyosmani/agent-skills | `skills/frontend-ui-engineering` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
+| `vr-idea-refine` | addyosmani/agent-skills | `skills/idea-refine` | `e997ac5` | 仅改名 |
+| `vr-spec-explore` | Fission-AI/OpenSpec | `skills/openspec-explore` | `7413e41` | 仅改名 |
+| `vr-spec-propose` | Fission-AI/OpenSpec | `skills/openspec-propose` | `7413e41` | 仅改名 |
+| `vr-spec-sync` | Fission-AI/OpenSpec | `skills/openspec-sync-specs` | `7413e41` | 仅改名 |
+| `vr-spec-verify` | Fission-AI/OpenSpec | `skills/openspec-verify-change` | `7413e41` | 仅改名 |
+| `vr-spec-archive` | Fission-AI/OpenSpec | `skills/openspec-archive-change` | `7413e41` | 仅改名 |
 
 完整提交号：
 
 - `addyosmani/agent-skills`：`e997ac5b9a74eab332d5e9793bb38a38c8cfdd74`
 - `obra/superpowers`：`22f0b463e7a5e579904dd6211a520321035526f7`
 - `mattpocock/skills`：`fe3b143d813e0d9f0b22531e4e4c5f239745d643`
+- `Fission-AI/OpenSpec`：`7413e4142d8e1639f03dd718f654b771cc2b874d`（版本 2.3.0）
 
 ## 许可证
 
-三个上游都使用 MIT 许可证，原文如下。
+四个上游都使用 MIT 许可证，原文如下。
 
 ### addyosmani/agent-skills
 
@@ -124,4 +131,31 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```
+
+### Fission-AI/OpenSpec
+
+```text
+MIT License
+
+Copyright (c) 2025 FISSION AI INC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 ```
