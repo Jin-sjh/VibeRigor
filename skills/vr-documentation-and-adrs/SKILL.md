@@ -5,7 +5,7 @@ description: Records decisions and documentation, and detects when documentation
 
 # Documentation and ADRs
 
-> **VibeRigor locations.** In a project using the VibeRigor workflow, wherever this skill says `GLOSSARY.md`, use `.viberigor/artifacts/project/architecture/domain-model.md`; with several contexts, that file is the map (in place of `GLOSSARY-MAP.md`) and each context's glossary is `.viberigor/artifacts/project/architecture/domain-model-<context>.md`. Wherever it says `docs/adr/` or `docs/decisions/`, store ADRs in `.viberigor/artifacts/project/architecture/decisions/` named `ADR-<NNNN>-<slug>.md`. Elsewhere, follow the paths below.
+> **VibeRigor locations.** In a project using the VibeRigor workflow, wherever this skill says `GLOSSARY.md`, use `.viberigor/artifacts/project/architecture/domain-model.md`; with several contexts, that file is the map (in place of `GLOSSARY-MAP.md`) and each context's glossary is `.viberigor/artifacts/project/architecture/domain-model-<context>.md`. Wherever it says `docs/adr/` or `docs/decisions/`, store ADRs in `.viberigor/artifacts/project/architecture/decisions/` named `ADR-<NNNN>-<slug>.md`. This skill is the authority for ADR format and lifecycle in such a project; number with four digits. Elsewhere, follow the paths below.
 
 ## Overview
 

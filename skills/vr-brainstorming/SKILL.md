@@ -238,7 +238,10 @@ or two each and goes straight to your human partner, without the
 builder check.
 
 **Where it goes:** in a project using the VibeRigor workflow, the
-current change's `openspec/changes/<change-name>/design.md`. Otherwise,
+current change's `openspec/changes/<change-name>/design.md`. During a
+prelude stage, when no change exists yet, write the approaches and the
+chosen one into `.viberigor/artifacts/project/architecture/architecture.md`
+instead. Otherwise,
 pick a sensible place and say where. Your human partner's preferences
 override both.
 

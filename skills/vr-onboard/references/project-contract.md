@@ -4,7 +4,7 @@
 
 ## 文件布局
 
-路径按这个顺序确定：用户本次指定 → 项目已有的同类位置 → 下表默认值。项目已有等价位置时登记并沿用。目录在有实际内容时才创建。
+路径按这个顺序确定：用户本次指定 → 项目已有的同类位置 → 下表默认值。项目已有等价位置时登记并沿用。目录在有实际内容时才创建，不建空目录。
 
 | 内容 | 默认位置 |
 |---|---|
@@ -15,7 +15,7 @@
 | 流程用到的模板 | `.viberigor/workflow/templates/` |
 | 执行记录 | `.viberigor/state/workflow-state.md` |
 | 全局规则正文 | `.viberigor/rules/project.md` |
-| 目录规则 | `.viberigor/rules/scopes/<模块名>.md` |
+| 目录规则 | `.viberigor/rules/scopes/<模块名>.md`；Agent 原生位置只放指向它的加载入口 |
 | 规则专题 | `.viberigor/rules/topics/<专题名>.md` |
 | 跨需求的项目资料 | `.viberigor/artifacts/project/` |
 | 单个需求的全部文档 | `openspec/changes/<需求名>/`，见“需求产物” |
@@ -38,50 +38,85 @@
 <!-- viberigor:end -->
 ```
 
-生成时填入真实路径，删去未接入的行。相对路径以入口文件所在目录为基准。目标 Agent 支持原生导入时用原生导入，否则保留上面的“先读”要求。
+生成时填入真实路径，删去未接入的行。相对路径以入口文件所在目录为基准。区块里只写路径，不用任何 Agent 专有的导入语法：这样每个 Agent 的写法相同，也不会把执行记录和流程正文的全文带进每次会话。各 Agent 的入口文件：Claude Code 是 `CLAUDE.md`，Codex 是 `AGENTS.md`；接入多个 Agent 时每个入口各写一份相同的区块。
+
 
 再次运行时更新同一个区块。发现单边标记、重复区块，或两份入口的规则相互矛盾时，列出具体条目和影响，暂停受影响的写入并询问用户。
 
 ## 更新前对比
 
-manifest 的 `files` 记录每个受管文件上次写入时的 sha256。更新任何已有的受管文件前，先计算它当前的哈希并与记录比较：
+manifest 的 `files` 记录每个受管文件上次写入时的 sha256。哈希按统一成 LF 换行后的内容计算，检出时换行符的变化不会被当成修改。
 
-- 一致：用户没有改过，直接更新。
-- 不一致，或文件存在但 manifest 里没有记录：有本体系之外的修改。停下来向用户展示差异，由用户决定保留自己的修改、接受新版本，还是手工合并。
-- 文件已被删除：告诉用户，询问是重新生成还是从清单里移除。
+哈希的计算、写入和核对都用 `vr-onboard` 自带的脚本，在项目根执行，不要手工拼命令或手工改 `files`：
 
-每次写入后立即更新 `files` 里对应的哈希。入口文件只对受管区块算哈希：取两个标记之间的内容（不含标记行），键写成 `<入口文件>#viberigor`。
+```sh
+node <vr-onboard 的目录>/scripts/manifest.mjs verify                 # 核对全部受管文件
+node <vr-onboard 的目录>/scripts/manifest.mjs record <键> [<键>...]   # 写入后登记哈希
+node <vr-onboard 的目录>/scripts/manifest.mjs forget <键>             # 文件不再受管时移除
+```
 
-计算哈希的命令见 [安装核对](installation.md)。
+键是文件相对项目根的路径。入口文件只对受管区块算哈希，键写成 `<入口文件>#viberigor`，范围是两个标记行之间的内容，不含标记行。
+
+更新任何已有的受管文件前先运行 `verify`，按结果处理：
+
+- `ok`：用户没有改过，直接更新。
+- `CHANGED`，或文件存在但 manifest 里没有记录：有本体系之外的修改。停下来向用户展示差异，由用户决定保留自己的修改、接受新版本，还是手工合并。
+- `MISSING`：文件已被删除。告诉用户，询问是重新生成还是用 `forget` 移除。
+
+每次写入受管文件后立即用 `record` 登记。
 
 ## manifest
 
 `.viberigor/manifest.json` 记录三类信息，初始内容见 [manifest 模板](../assets/manifest-template.json)：
 
-- `targets`：本项目接入的 Agent 及其入口文件。
-- `paths`：上表各项的实际路径，未接入的填 `null`。
-- `files`：受管文件的相对路径到 `sha256:<十六进制值>` 的映射。受管文件是本体系生成的流程正文、项目版 Engine、模板、规则正文、目录规则、专题、索引，以及入口文件的受管区块。执行记录和各需求目录里的文档不算受管文件。
+- `targets`：本项目接入的 Agent。每项写 Agent 的标识和它的入口文件。
+- `paths`：文件布局表各项的实际路径，未接入的填 `null`。`index`、`state`、`workflow`、`engine`、`rules` 填文件，其余填目录。
+- `files`：受管文件的键到哈希的映射，只由脚本写。受管文件是本体系生成的索引（`.viberigor/README.md`）、流程正文、项目版 Engine、模板、全局规则正文、目录规则、专题，以及入口文件的受管区块。执行记录、项目资料和各需求目录里的文档不算受管文件。
+
+填好的例子：
 
 ```json
-"files": {
-  ".viberigor/workflow/engineering.md": "sha256:3f2a…",
-  "CLAUDE.md#viberigor": "sha256:9c41…"
+{
+  "targets": [{ "agent": "claude-code", "entry": "CLAUDE.md" }],
+  "paths": {
+    "index": ".viberigor/README.md",
+    "state": ".viberigor/state/workflow-state.md",
+    "workflow": ".viberigor/workflow/engineering.md",
+    "engine": ".viberigor/workflow/engine.md",
+    "templates": ".viberigor/workflow/templates",
+    "rules": ".viberigor/rules/project.md",
+    "projectArtifacts": ".viberigor/artifacts/project",
+    "changes": "openspec/changes",
+    "specs": "openspec/specs"
+  },
+  "files": {
+    ".viberigor/workflow/engineering.md": "sha256:3f2a…",
+    "CLAUDE.md#viberigor": "sha256:9c41…"
+  }
 }
 ```
 
-更新时保留已有字段和另一模块写入的数据。
+更新时保留已有字段。
 
 ## 执行记录
 
-执行记录是中断后恢复的唯一依据，格式见 `vr-workflow-setup` 的执行记录模板。它有三部分：
+执行记录是中断后恢复的唯一依据，由 `vr-onboard` 按 [执行记录模板](../assets/workflow-state-template.md) 建立，之后由主执行者维护。它有三部分：
 
-- **当前摘要**：项目分支、当前阶段和步骤、阻塞、下一动作。
+- **当前摘要**：项目分支、当前阶段、阻塞、下一动作。
 - **步骤表**：每步的动作、所用 Skill、状态、产物和验证证据。
 - **事件历史**：每次状态变化追加一行，写明时间、步骤和发生了什么。
 
-每步开始前标为 `进行中`，结束后立即写结果。只有证据满足完成条件才标 `已完成`。恢复时先核对 `进行中` 步骤的真实结果（文件是否已写、安装是否已落盘、提交是否已存在），再继续。
+一步等于流程里的一个阶段；接入时一步等于入口 Skill 的一个编号步骤。步骤 ID 写成 `S<执行段编号>-<阶段号>`，如 `S3-4`。阶段开始前把这一步标为 `进行中`，阶段结束后立即写结果；只有证据满足门禁才标 `已完成`。任务流程阶段 4 内部的进度不在这里逐条记，以需求目录里的 `tasks.md` 为准。
 
-任务的完成状态以需求目录里的 `tasks.md` 为准，执行记录只记流程推进并关联需求目录。
+恢复时先核对 `进行中` 步骤的真实结果（文件是否已写、任务是否已打勾、提交是否已存在），再继续。
+
+## 提交
+
+本地提交是流程的一部分，按工程流程里的“提交约定”进行，不需要每次询问用户。推送、开 PR、合并、发布每一步都要用户当次明确同意。
+
+## 文档语言
+
+格式里的关键字和模板自带的标题保持原文，例如 `## ADDED Requirements`、`### Requirement:`、`SHALL`、`**WHEN**`、`Files:`、`Verify:`。其余正文跟随用户使用的语言。规格里按字符数的限制（如需求说明不超过 500 字符）对中文按字数计。
 
 ## 需求产物
 
@@ -97,7 +132,7 @@ manifest 的 `files` 记录每个受管文件上次写入时的 sha256。更新�
 | `verification.md` | 任务验证、规格一致性、回归、审查、QA、验收证据、交付状态 | 4–6 |
 | `knowledge.md` | 本需求沉淀的经验 | 7 |
 
-目录结构和文件格式与 OpenSpec 兼容，细则见 `vr-spec-propose` 的格式说明。正式规格在 `openspec/specs/<能力>/spec.md`，只通过规格同步或变更归档修改。
+目录结构和文件格式与 OpenSpec 兼容，细则见 `vr-spec-propose` 的格式说明。正式规格在 `openspec/specs/<能力>/spec.md`，只通过规格同步或变更归档修改；现有能力还没有正式规格时的做法见工程流程阶段 3。
 
 需求结束时整个目录移到 `openspec/changes/archive/YYYY-MM-DD-<需求名>/`。跨需求共享的资料放 `.viberigor/artifacts/project/`，需求文档引用它们：
 

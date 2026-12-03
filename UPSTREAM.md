@@ -8,23 +8,23 @@
 
 | 我们的 Skill | 上游仓库 | 上游路径 | 提交 | 改动 |
 |---|---|---|---|---|
-| `vr-brainstorming` | obra/superpowers | `skills/brainstorming` | `22f0b46` | 改名；设计确认后交回工作流，不再调用 writing-plans；设计文档写入 `openspec/changes/<需求名>/design.md`；删除可视化服务（`scripts/`、`visual-companion.md`）及相关段落 |
+| `vr-brainstorming` | obra/superpowers | `skills/brainstorming` | `22f0b46` | 改名；设计确认后交回工作流，不再调用 writing-plans；设计文档写入 `openspec/changes/<需求名>/design.md`；删除可视化服务（`scripts/`、`visual-companion.md`）及相关段落；前置阶段没有需求目录时写进 architecture.md |
 | `vr-test-driven-development` | obra/superpowers | `skills/test-driven-development` | `22f0b46` | 改名；删除对未收录的 writing-skills 的引用 |
 | `vr-systematic-debugging` | obra/superpowers | `skills/systematic-debugging` | `22f0b46` | 改名；Skill 引用改为 vr- 名称 |
 | `vr-verification-before-completion` | obra/superpowers | `skills/verification-before-completion` | `22f0b46` | 仅改名 |
-| `vr-requesting-code-review` | obra/superpowers | `skills/requesting-code-review` | `22f0b46` | 改名；示例里的计划路径改为 OpenSpec 的 `tasks.md` |
+| `vr-requesting-code-review` | obra/superpowers | `skills/requesting-code-review` | `22f0b46` | 改名；示例里的计划路径改为 OpenSpec 的 `tasks.md`；开头加 VibeRigor 说明：审查范围是任务起点到 HEAD，不建 worktree，不用于评审文档 |
 | `vr-receiving-code-review` | obra/superpowers | `skills/receiving-code-review` | `22f0b46` | 仅改名 |
-| `vr-domain-modeling` | mattpocock/skills | `skills/engineering/domain-modeling` | `fe3b143` | 改名；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称 |
+| `vr-domain-modeling` | mattpocock/skills | `skills/engineering/domain-modeling` | `fe3b143` | 改名；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称；ADR 的格式和保留规则以 vr-documentation-and-adrs 为准 |
 | `vr-codebase-design` | mattpocock/skills | `skills/engineering/codebase-design` | `fe3b143` | 改名；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称 |
-| `vr-improve-codebase-architecture` | mattpocock/skills | `skills/engineering/improve-codebase-architecture` | `fe3b143` | 改名；去掉 `disable-model-invocation`；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称；“Call the Skill tool”改为中性说法 |
+| `vr-improve-codebase-architecture` | mattpocock/skills | `skills/engineering/improve-codebase-architecture` | `fe3b143` | 改名；去掉 `disable-model-invocation`；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称；“Call the Skill tool”改为中性说法；修正两处引用的 Skill 名 |
 | `vr-grilling` | mattpocock/skills | `skills/productivity/grilling` | `fe3b143` | 仅改名 |
 | `vr-source-driven-development` | addyosmani/agent-skills | `skills/source-driven-development` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
-| `vr-doubt-driven-development` | addyosmani/agent-skills | `skills/doubt-driven-development` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；未收录的 debugging-and-error-recovery 改指 vr-systematic-debugging；对上游 agents/ 目录的引用改为通用的子 agent 说法 |
+| `vr-doubt-driven-development` | addyosmani/agent-skills | `skills/doubt-driven-development` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；未收录的 debugging-and-error-recovery 改指 vr-systematic-debugging；对上游 agents/ 目录的引用改为通用的子 agent 说法；开头加 VibeRigor 说明：默认跳过跨模型复核提问，未收录的命令和角色改用收录的 Skill |
 | `vr-context-engineering` | addyosmani/agent-skills | `skills/context-engineering` | `e997ac5` | 仅改名 |
 | `vr-api-and-interface-design` | addyosmani/agent-skills | `skills/api-and-interface-design` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
-| `vr-documentation-and-adrs` | addyosmani/agent-skills | `skills/documentation-and-adrs` | `e997ac5` | 改名；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称 |
-| `vr-incremental-implementation` | addyosmani/agent-skills | `skills/incremental-implementation` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
-| `vr-planning-and-task-breakdown` | addyosmani/agent-skills | `skills/planning-and-task-breakdown` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
+| `vr-documentation-and-adrs` | addyosmani/agent-skills | `skills/documentation-and-adrs` | `e997ac5` | 改名；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称；注明它是 ADR 格式的权威 |
+| `vr-incremental-implementation` | addyosmani/agent-skills | `skills/incremental-implementation` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；删除指向 TDD Skill 里不存在章节的引用 |
+| `vr-planning-and-task-breakdown` | addyosmani/agent-skills | `skills/planning-and-task-breakdown` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；开头加 VibeRigor 说明：只提供拆解方法，输出写进 tasks.md 或 roadmap.md |
 | `vr-code-simplification` | addyosmani/agent-skills | `skills/code-simplification` | `e997ac5` | 仅改名 |
 | `vr-deprecation-and-migration` | addyosmani/agent-skills | `skills/deprecation-and-migration` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
 | `vr-performance-optimization` | addyosmani/agent-skills | `skills/performance-optimization` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
@@ -41,7 +41,7 @@
 | `vr-spec-explore` | Fission-AI/OpenSpec | `skills/openspec-explore` | `7413e41` | 改名；删除命令行、多仓库存储和生命周期动作相关段落，改为直接读取 `openspec/` 下的文件；创建变更改由 vr-spec-propose 完成；示例里的调用名去掉 openspec- 前缀 |
 | `vr-spec-propose` | Fission-AI/OpenSpec | `skills/openspec-propose` | `7413e41` | 改名；按纯文件操作重写：产物模板和规则来自上游 `schemas/spec-driven`，放进 `templates/` 和 `references/change-format.md`；提案增加分级、需保留行为、验收条件；设计增加影响分析、兼容、回归范围、回退；任务必须带 Files、Steps、Verify 细节行；可只生成当前阶段要求的产物 |
 | `vr-spec-sync` | Fission-AI/OpenSpec | `skills/openspec-sync-specs` | `7413e41` | 改名；按纯文件操作重写，保留上游的合并规则；命令行校验改为自检清单 |
-| `vr-spec-verify` | Fission-AI/OpenSpec | `skills/openspec-verify-change` | `7413e41` | 改名；按纯文件操作重写，保留三个检查维度和分级；报告写入 `verification.md` |
+| `vr-spec-verify` | Fission-AI/OpenSpec | `skills/openspec-verify-change` | `7413e41` | 改名；按纯文件操作重写，保留三个检查维度和分级；报告写入 `verification.md`；写入的小节名与验证记录模板一致 |
 | `vr-spec-archive` | Fission-AI/OpenSpec | `skills/openspec-archive-change` | `7413e41` | 改名；按纯文件操作重写，保留上游的检查和同步评估；同步调用 vr-spec-sync |
 
 完整提交号：

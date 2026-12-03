@@ -6,7 +6,7 @@ license: MIT
 
 Verify that an implementation matches the change's tasks, delta specs and design.
 
-This check reads artifacts and searches code. It does not run tests or builds, so a clean report is not proof that the change works: acceptance still needs evidence from running things. It changes no files; do not implement tasks or archive the change here.
+This check reads artifacts and searches code. It does not run tests or builds, so a clean report is not proof that the change works: acceptance still needs evidence from running things. It changes no code and no planning artifacts; do not implement tasks or archive the change here. The only file it may write is the report section in `verification.md` described below.
 
 ## Steps
 
@@ -70,7 +70,7 @@ This check reads artifacts and searches code. It does not run tests or builds, s
    - No CRITICAL, some checks not verified: do not claim readiness; name each unverified check and its reason.
    - Otherwise: "No critical issues", with the warning and suggestion counts.
 
-   In a project using the VibeRigor workflow, write the summary table, the issue list and the assessment into the "Spec consistency" section of the change's `verification.md`.
+   In a project using the VibeRigor workflow, write the summary table, the issue list and the assessment into the “规格一致性” section of the change's `verification.md`.
 
 ## Heuristics
 
