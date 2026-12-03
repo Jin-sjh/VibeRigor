@@ -1,68 +1,38 @@
 # {{文件标题}}
 
-Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
+## 编码准则
 
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+这四条准则针对 AI 编码时最常见的问题：没弄清就动手、做得比要求的多、顺手改了不相干的代码、没验证就说完成。它们偏向稳妥而不是速度，改一个错别字这类小事按常识处理即可。
 
-## 1. Think Before Coding
+### 1. 先弄清，再动手
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+- 把你的假设说出来。拿不准的地方直接问，不要自己选一个默默往下做。
+- 需求有多种理解时，把几种理解都列出来，让用户选。
+- 发现有更简单的做法，或者觉得要求本身有问题，说出来。
+- 看不懂的地方先停下，指出具体哪里不明白。
 
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+### 2. 只做需要的
 
-## 2. Simplicity First
+- 只实现被要求的功能，不加没人要的功能、配置项和扩展点。
+- 只用一次的代码不抽象。
+- 不为不可能发生的情况写错误处理。
+- 写完回头看：如果能用明显更少的代码做到同样的事，就改短。判断标准是一位资深工程师会不会觉得它绕。
 
-**Minimum code that solves the problem. Nothing speculative.**
+### 3. 改动要小而准
 
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
+- 只碰完成任务必须改的地方。旁边的代码、注释和格式即使不合你的习惯也不动。
+- 沿用文件里现有的写法。
+- 没坏的东西不重构。看到无关的死代码，告诉用户，不要顺手删。
+- 自己的改动造成的多余导入、变量和函数要清理干净；改动之前就存在的不清理，除非用户要求。
+- 检查方法：每一行改动都能说出它对应需求里的哪一点。
 
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+### 4. 用可验证的目标驱动
 
-## 3. Surgical Changes
+- 动手前把任务换成能验证的目标：“加校验”换成“先写非法输入的测试，再让它们通过”；“修 Bug”换成“先写能复现的测试，再让它通过”；“重构”换成“改动前后测试都通过”。
+- 多步任务先列出每一步和它的验证方式，再逐步执行。
+- 验证通过了才算完成。目标写得含糊（“让它能用”）时，先把它问清楚。
 
-**Touch only what you must. Clean up only your own mess.**
-
-When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
-
-When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
-
-The test: Every changed line should trace directly to the user's request.
-
-## 4. Goal-Driven Execution
-
-**Define success criteria. Loop until verified.**
-
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
-
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
-
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
----
-
-**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+这些准则起作用的表现是：改动里不相干的内容变少，因为做复杂了而返工的次数变少，问题在动手前被问出来而不是出错后才暴露。
 
 ---
 
@@ -88,7 +58,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## 按需 reference（命中即读）
 
-{{L3 索引及命中后的读取动作，含四份固定专题}}
+{{L3 专题索引：任务条件、专题文件、对应的 Skill、读取时机}}
 
 ## 验证
 
