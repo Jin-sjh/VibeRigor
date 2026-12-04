@@ -22,6 +22,14 @@
 
 删除和改名只在主版本里做。
 
+## 0.1.1
+
+- **变化**：修正 README 与安装文档的示例命令，`--skill '*'` 改为 `--skill "*"`：cmd.exe 不剥离单引号，Skills CLI 会收到带引号的参数而报 `SKILLS_NO_MATCHING_SKILLS`；双引号在 POSIX shell、cmd 与 PowerShell 下都会被剥离，行为一致。
+- **删除的 Skill**：无
+- **改名的 Skill**：无
+- **迁移事项**：无
+- **进行中的任务**：无
+
 ## 0.1.0
 
 - **变化**：第一个带版本号的版本。新增“升级”范围，manifest 新增 `version` 字段。
