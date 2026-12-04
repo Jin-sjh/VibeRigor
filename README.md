@@ -24,7 +24,7 @@ Git，以及能运行 Skills CLI 的 Node.js（22 或更高）。
 在目标项目根安装本仓库的全部 Skill。`--agent` 填目标 Agent，如 `claude-code`、`codex`，可以填多个：
 
 ```sh
-npx --yes skills add Jin-sjh/VibeRigor --skill '*' --agent claude-code --copy -y
+npx --yes skills add Jin-sjh/VibeRigor --skill "*" --agent claude-code --copy -y
 ```
 
 接着在目标项目里打开 Agent，提出：
