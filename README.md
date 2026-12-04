@@ -21,11 +21,27 @@ Git，以及能运行 Skills CLI 的 Node.js（22 或更高）。
 
 ### 1. 接入（每个项目一次）
 
-在目标项目根安装本仓库的全部 Skill。`--agent` 填目标 Agent，如 `claude-code`、`codex`，可以填多个：
+在目标项目根安装本仓库的全部 Skill。`--agent` 填目标 Agent，可以填多个，用空格隔开。
+
+Claude Code：
 
 ```sh
 npx --yes skills add Jin-sjh/VibeRigor --skill "*" --agent claude-code --copy -y
 ```
+
+Codex：
+
+```sh
+npx --yes skills add Jin-sjh/VibeRigor --skill "*" --agent codex --copy -y
+```
+
+Qoder：
+
+```sh
+npx --yes skills add Jin-sjh/VibeRigor --skill "*" --agent qoder --copy -y
+```
+
+其他 Agent 的取值见 [各 Agent 的安装指令](docs/install-commands.md)。接入目前只支持 Claude Code 和 Codex：其他 Agent 能装上 Skill，但下面由 `vr-onboard` 写入口文件这一步还没有它们的写法。
 
 接着在目标项目里打开 Agent，提出：
 
@@ -92,6 +108,7 @@ Agent 会问清项目类型（新项目或历史项目），核对 Skill 是否�
 - 已用两个演示项目各试跑一次（历史项目：接入、前置阶段、一个 L2 任务；新项目：接入、前置阶段、首版的第一个变更），由全新上下文的子 agent 只凭装进项目的 Skill 文档执行。两轮共四次试跑都走到了归档。第一轮每次约 30 处文档缺口（各 1 处阻断），修复后的第二轮没有阻断问题，较重问题从每次 12 处降到 4–5 处，也已修复。第二轮还验证了：只凭入口区块和执行记录能在中断后准确接上；在换行符不同的克隆副本上哈希核对一致。
 - 在一个真实的 Claude Code 会话里做过一次加载检查（演示项目，只读）。通过的：38 个 Skill 全部进入可用列表且描述完整，按名称调用 `vr-spec-verify` 成功。没通过的：`CLAUDE.md` 的受管区块和 `.claude/rules/` 下按路径加载的规则都没有进入那次会话的上下文。两个文件的内容和格式核对无误，原因还没有定位；那次会话是从另一个会话启动的，项目放在系统临时目录下，需要在正常打开的项目里复测。
 - Codex 只验证了安装，没有在 Codex 会话里试过。
+- Skills CLI 1.10.0 支持的 79 个 Agent 取值都实测过安装，结果见 [各 Agent 的安装指令](docs/install-commands.md)。除 Claude Code 外都没有在会话里试过。
 - 升级路径没有试跑过。实测过的只有：`manifest.mjs` 的版本比对和登记；自检的三项版本检查；`skills remove` 会同时删掉目录和锁文件条目（Skills CLI 1.10.0）。有任务做到一半时升级、带删除或改名的主版本升级都没有验证。
 - 用户级已装有同名能力时（例如 `grilling` 与 `vr-grilling`），两者的描述相同，Agent 只能靠名称区分。
 - 真实项目上尚未使用过。
