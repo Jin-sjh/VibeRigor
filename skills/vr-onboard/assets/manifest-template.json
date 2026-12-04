@@ -11,5 +11,6 @@
     "changes": "openspec/changes",
     "specs": "openspec/specs"
   },
-  "files": {}
+  "files": {},
+  "version": null
 }

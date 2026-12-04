@@ -48,12 +48,14 @@
 
 manifest 的 `files` 记录每个受管文件上次写入时的 sha256。哈希按统一成 LF 换行后的内容计算，检出时换行符的变化不会被当成修改。
 
-哈希的计算、写入和核对都用 `vr-onboard` 自带的脚本，在项目根执行，不要手工拼命令或手工改 `files`：
+哈希和版本号的计算、写入和核对都用 `vr-onboard` 自带的脚本，在项目根执行，不要手工拼命令或手工改 `files` 和 `version`：
 
 ```sh
 node <vr-onboard 的目录>/scripts/manifest.mjs verify                 # 核对全部受管文件
 node <vr-onboard 的目录>/scripts/manifest.mjs record <键> [<键>...]   # 写入后登记哈希
 node <vr-onboard 的目录>/scripts/manifest.mjs forget <键>             # 文件不再受管时移除
+node <vr-onboard 的目录>/scripts/manifest.mjs version                 # 比对装着的版本与 manifest 里记的版本
+node <vr-onboard 的目录>/scripts/manifest.mjs stamp                   # 把装着的版本号写进 manifest
 ```
 
 键是文件相对项目根的路径。入口文件只对受管区块算哈希，键写成 `<入口文件>#viberigor`，范围是两个标记行之间的内容，不含标记行。
@@ -68,11 +70,12 @@ node <vr-onboard 的目录>/scripts/manifest.mjs forget <键>             # 文�
 
 ## manifest
 
-`.viberigor/manifest.json` 记录三类信息，初始内容见 [manifest 模板](../assets/manifest-template.json)：
+`.viberigor/manifest.json` 记录四类信息，初始内容见 [manifest 模板](../assets/manifest-template.json)：
 
 - `targets`：本项目接入的 Agent。每项写 Agent 的标识和它的入口文件。
 - `paths`：文件布局表各项的实际路径，未接入的填 `null`。`index`、`state`、`workflow`、`engine`、`rules` 填文件，其余填目录。
 - `files`：受管文件的键到哈希的映射，只由脚本写。受管文件是本体系生成的索引（`.viberigor/README.md`）、流程正文、项目版 Engine、模板、全局规则正文、目录规则、专题，以及入口文件的受管区块。执行记录、项目资料和各需求目录里的文档不算受管文件。
+- `version`：受管文件是照哪一版 Skill 生成的，只由脚本的 `stamp` 写，完整接入和升级结束时各写一次。没有这个字段或值为 `null` 的是加入版本号之前的旧接入。版本号的含义见 [升级说明](upgrade-notes.md)。
 
 填好的例子：
 
@@ -93,7 +96,8 @@ node <vr-onboard 的目录>/scripts/manifest.mjs forget <键>             # 文�
   "files": {
     ".viberigor/workflow/engineering.md": "sha256:3f2a…",
     "CLAUDE.md#viberigor": "sha256:9c41…"
-  }
+  },
+  "version": "0.1.0"
 }
 ```
 
@@ -113,7 +117,7 @@ node <vr-onboard 的目录>/scripts/manifest.mjs forget <键>             # 文�
 
 ## 提交
 
-本地提交是流程的一部分，按工程流程里的“提交约定”进行，不需要每次询问用户。推送、开 PR、合并、发布每一步都要用户当次明确同意。
+本地提交是流程的一部分，按工程流程里的“提交约定”进行，不需要每次询问用户。升级是例外：全程不提交，改动留给用户检查后自己提交。推送、开 PR、合并、发布每一步都要用户当次明确同意。
 
 ## 文档语言
 
@@ -152,9 +156,10 @@ node <vr-onboard 的目录>/scripts/manifest.mjs forget <键>             # 文�
 
 ## 验收
 
-接入或更新完成前逐项核对：
+接入、更新或升级完成前逐项核对：
 
 - 受管区块唯一，区块外内容未变。
 - 入口、流程、规则、索引里的每个引用都指向真实存在的文件。
 - manifest 的每个路径与实际文件一致，`files` 里每个受管文件的哈希与磁盘上的内容一致。
+- 完整接入和升级之后，`manifest.mjs version` 的 `step` 是 `none`。
 - 汇报时把“文件已写入”和“已在目标 Agent 里确认加载”分开说；后者未实测就写“待验证”。
