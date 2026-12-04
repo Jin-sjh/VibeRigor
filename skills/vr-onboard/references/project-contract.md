@@ -20,6 +20,7 @@
 | 跨需求的项目资料 | `.viberigor/artifacts/project/` |
 | 单个需求的全部文档 | `.viberigor/changes/<需求名>/`，见“需求产物” |
 | 正式规格 | `.viberigor/specs/<能力>/spec.md` |
+| 范围外问题清单 | `.viberigor/issues.md`，第一次记录时由 `vr-issue-capture` 创建 |
 | 技能、CI、检查脚本 | 各工具和 Agent 的原生位置 |
 
 写入分工：入口文件、manifest 和执行记录由主执行者统一写；模块只写自己的正文。
@@ -74,7 +75,7 @@ node <vr-onboard 的目录>/scripts/manifest.mjs stamp                   # 把�
 
 - `targets`：本项目接入的 Agent。每项写 Agent 的标识和它的入口文件。
 - `paths`：文件布局表各项的实际路径，未接入的填 `null`。`index`、`state`、`workflow`、`engine`、`rules` 填文件，其余填目录。
-- `files`：受管文件的键到哈希的映射，只由脚本写。受管文件是本体系生成的索引（`.viberigor/README.md`）、流程正文、项目版 Engine、模板、全局规则正文、目录规则、专题，以及入口文件的受管区块。执行记录、项目资料和各需求目录里的文档不算受管文件。
+- `files`：受管文件的键到哈希的映射，只由脚本写。受管文件是本体系生成的索引（`.viberigor/README.md`）、流程正文、项目版 Engine、模板、全局规则正文、目录规则、专题，以及入口文件的受管区块。执行记录、项目资料、范围外问题清单和各需求目录里的文档不算受管文件。
 - `version`：受管文件是照哪一版 Skill 生成的，只由脚本的 `stamp` 写，完整接入和升级结束时各写一次。没有这个字段或值为 `null` 的是加入版本号之前的旧接入。版本号的含义见 [升级说明](upgrade-notes.md)。
 
 填好的例子：

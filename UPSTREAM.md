@@ -1,6 +1,6 @@
 # 上游映射表
 
-`skills/` 里除 `vr-onboard`、`vr-workflow-setup`、`vr-rule-system` 之外的 Skill 都来自下表的上游仓库，以我们的版本为准，上游只在这里记录来源。首次收录时原样复制，只把 `SKILL.md` 的 `name` 改成带 `vr-` 前缀的名称；之后的修改记在下表“改动”一列。修改只为接入本体系的流程，不改方法本身。
+`skills/` 里除 `vr-onboard`、`vr-workflow-setup`、`vr-rule-system`、`vr-issue-capture` 之外的 Skill 都来自下表的上游仓库，以我们的版本为准，上游只在这里记录来源。首次收录时原样复制，只把 `SKILL.md` 的 `name` 改成带 `vr-` 前缀的名称；之后的修改记在下表“改动”一列。修改只为接入本体系的流程，不改方法本身。
 
 升级某个 Skill 时，对比上游新旧提交之间该目录的差异，手工合并进我们的版本，再更新本表的提交号。
 
@@ -23,7 +23,7 @@
 | `vr-context-engineering` | addyosmani/agent-skills | `skills/context-engineering` | `e997ac5` | 仅改名 |
 | `vr-api-and-interface-design` | addyosmani/agent-skills | `skills/api-and-interface-design` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
 | `vr-documentation-and-adrs` | addyosmani/agent-skills | `skills/documentation-and-adrs` | `e997ac5` | 改名；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称；注明它是 ADR 格式的权威 |
-| `vr-incremental-implementation` | addyosmani/agent-skills | `skills/incremental-implementation` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；删除指向 TDD Skill 里不存在章节的引用 |
+| `vr-incremental-implementation` | addyosmani/agent-skills | `skills/incremental-implementation` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；删除指向 TDD Skill 里不存在章节的引用；Scope Discipline 一节加 VibeRigor 说明：范围外的缺陷用 vr-issue-capture 记下 |
 | `vr-planning-and-task-breakdown` | addyosmani/agent-skills | `skills/planning-and-task-breakdown` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；开头加 VibeRigor 说明：只提供拆解方法，输出写进 tasks.md 或 roadmap.md |
 | `vr-code-simplification` | addyosmani/agent-skills | `skills/code-simplification` | `e997ac5` | 仅改名 |
 | `vr-deprecation-and-migration` | addyosmani/agent-skills | `skills/deprecation-and-migration` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |

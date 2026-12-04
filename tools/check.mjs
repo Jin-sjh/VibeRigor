@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const skillsDir = join(root, 'skills');
 // Skills written in this repo; every other skill must be listed in UPSTREAM.md.
-const OWN = new Set(['vr-onboard', 'vr-workflow-setup', 'vr-rule-system']);
+const OWN = new Set(['vr-onboard', 'vr-workflow-setup', 'vr-rule-system', 'vr-issue-capture']);
 // Sources of the files generated into a project; changing them means projects must regenerate.
 const TEMPLATES = ['skills/vr-workflow-setup/references/', 'skills/vr-workflow-setup/assets/', 'skills/vr-rule-system/references/', 'skills/vr-onboard/references/engine.md'];
 // Wording that only works on one agent, or names an upstream skill we renamed.
