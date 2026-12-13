@@ -1,80 +1,118 @@
 ---
 name: vr-spec-verify
-description: Check that an implementation matches its change artifacts - tasks, delta specs and design - and report gaps by severity. Use before regression testing or archiving to find work that was missed or drifted from the spec, or when the user asks to verify a change.
-license: MIT
+description: 对照一个变更的任务清单、规格变更和设计，检查已写好的代码有没有漏做、做偏或留下该删的行为，按 CRITICAL / WARNING / SUGGESTION 分级写进 verification.md。阶段 5 开始时、修复后复查时，或用户要求核对实现和规格是否一致时使用。只读产物和代码，不运行测试；运行测试和验收证据用完成前验证能力，审查代码质量用代码审查能力。
 ---
 
-Verify that an implementation matches the change's tasks, delta specs and design.
+# 规格一致性检查
 
-This check reads artifacts and searches code. It does not run tests or builds, so a clean report is not proof that the change works: acceptance still needs evidence from running things. It changes no code and no planning artifacts; do not implement tasks or archive the change here. The only file it may write is the report section in `verification.md` described below.
+把需求目录里写下的每一项承诺和实际代码逐条对上，找出没兑现的、兑现走样的、以及规格里没有却出现在代码里的行为。产出是 `verification.md` 里“规格一致性”一节：每个问题带位置、级别，以及该回到哪个阶段去修。
 
-## Steps
+## 在流程中的位置
 
-1. **Select the change**
+- 阶段：任务流程阶段 5 的第一步，排在六类验证、审查和 QA 之前；阶段 5 每轮修复后再做一次。L0、L1 没有需求目录，不适用。
+- 输入：需求目录 `.viberigor/changes/<变更名>/` 里的 `change.yaml`、`proposal.md`、`design.md`、`specs/` 下的规格变更、`tasks.md`、`verification.md`；`.viberigor/specs/` 下的正式规格；从 `verification.md` 开头的“任务起点提交”到 `HEAD` 的改动。文件格式见变更提案的格式说明。
+- 产出：只写 `verification.md` 的 `## 规格一致性` 一节，格式见 [报告格式](references/report-format.md)。不改代码，不改任何规划文件。
+- 结束后：把问题清单和每个问题的去向交回阶段 5。CRITICAL 由流程送回阶段 4（实现问题）或阶段 3、2（规格或设计问题）；WARNING 修复或进阶段小结的“未解决”由用户确认；SUGGESTION 可以不管。
 
-   Use the name given. Otherwise infer it from the conversation, or pick the only active change in `.viberigor/changes/` (ignore `archive/`). If several qualify, ask. Announce "Using change: <name>".
+这项检查靠阅读和搜索，不运行任何东西。结论“没有 CRITICAL”只说明计划和代码对得上，不说明代码能跑；验收条件的运行证据在阶段 5 后面的步骤里取得。
 
-2. **Read the artifacts**
+## 做法
 
-   Read `proposal.md`, `tasks.md`, `design.md` if present, and every delta spec under `specs/`. Note `skip_specs: true` in `change.yaml`.
+### 1. 确定变更和改动范围
 
-   A check whose artifact is intentionally absent (`skip_specs`, no `design.md`) is **Not applicable**. A check whose evidence is missing or unreadable is **Not verified**, with the reason. Never score either as passing.
+1. 用户点名了就用那个；否则看对话里正在做哪个；再否则看 `.viberigor/changes/`（不含 `archive/`）里是否只有一个变更。开始前说明本次检查的是哪个变更。
+2. 读 `verification.md` 的任务起点提交，列出起点到 `HEAD` 改过的文件。这份清单是后面搜索的主战场，也是判断“规格外的新行为”的依据。拿不到起点时在报告里注明，改为在全仓库搜索。
 
-3. **Completeness**
+### 2. 列出要兑现的承诺
 
-   **Tasks.** Count checkboxes in `tasks.md`: `[x]` is done, anything else unfinished. Each unfinished task is CRITICAL: "Complete task: <description>", or "mark it done if already implemented".
+把需求目录拆成一张对照清单，每一行是一项可以单独判定的承诺。按来源分四类，每类关心的问题不同：
 
-   **Spec coverage.** Extract every requirement from the delta specs and note its section.
+| 来源 | 一行是什么 | 要回答的问题 |
+|---|---|---|
+| `tasks.md` | 一个任务 | 打勾了吗？打勾的在“任务验证”里有通过记录吗？ |
+| 规格变更 | 一条需求，记下它在哪个变更小节 | 代码里能找到这条需求要求的行为吗？（删除类反过来：行为还在吗？） |
+| 规格变更里的场景 | 一个场景 | 条件分支写了吗？有测试照着它断言吗？ |
+| `design.md` | 一条决定（Decisions、Compatibility、Rollback 里写定的做法） | 代码走的是这条路，还是被放弃的那条？ |
 
-   - ADDED or MODIFIED: search the code for the behavior (for MODIFIED, the text in the delta, not the old wording). If it appears unimplemented: CRITICAL "Requirement not found: <name>".
-   - REMOVED: the behavior should be gone, so invert the check. The delta gives only the name, so first read the requirement's baseline in the main spec; if a sync already removed it, recover it from version control history of that spec file. With no usable baseline, mark it Not verified and do not search. Then search for the behavior; matches in `.viberigor/` or docs are not evidence. If a code path still delivers it: CRITICAL "Removed requirement still implemented: <name>", with file and lines. Never report a REMOVED requirement as missing.
-   - RENAMED: the name changes and the behavior stays. Read the baseline under the FROM name (or the TO name if already synced) and check that behavior is still implemented. If not: CRITICAL "Renamed requirement not found: <TO name>". Do not require code identifiers to be renamed. If the TO name is also MODIFIED, check it there instead.
+`change.yaml` 设了 `skip_specs: true`、或者没有 `design.md` 的，对应的行整类记为“不适用”。
 
-4. **Correctness**
+### 3. 逐行判定
 
-   Not applicable when the deltas contain only REMOVED or RENAMED requirements.
+每行只能落在四种结果之一：**符合**、**有问题**、**不适用**、**未核实**。后两种都不算通过，区别在原因：不适用是这个变更本来就不需要这项检查；未核实是本该检查，但证据缺了或读不了，要写明缺了什么。
 
-   **Requirement mapping.** For each ADDED or MODIFIED requirement, find the implementing code and note file and line range. If it diverges from the requirement's intent: WARNING "Implementation may diverge from spec: <details>".
+按规格变更的小节区分搜什么：
 
-   **Scenario coverage.** For each scenario under an ADDED or MODIFIED requirement, check that its conditions are handled and that a test covers it. If not: WARNING "Scenario not covered: <name>".
+- **新增、修改**：按规格变更里的文字找行为，修改类以新文字为准，不以正式规格里的旧说法为准。找到时记下文件和行号。
+- **删除**：要证明的是"这个行为已经不在了"，所以先得知道它原来是什么样子：
 
-5. **Coherence**
+  | 问题 | 做法 |
+  |---|---|
+  | 原来的行为去哪里读？ | 规格变更的删除块里没有行为描述，到正式规格里同名需求的正文和场景去读；正式规格已经同步删掉它的，用 `git log -p` 看那份文件删除前的版本 |
+  | 搜到什么才说明行为还在？ | 业务代码里仍有路径会产生那个行为。`.viberigor/` 下的规划文件、文档、注释里提到它，不说明任何问题 |
+  | 读不到原来的行为怎么办？ | 记未核实并写明缺了什么。不要拿需求标题当关键词去碰运气，标题相同不代表行为相同 |
 
-   **Design adherence.** Extract the decisions in `design.md` and check the implementation follows them. A contradiction is a WARNING: "Design decision not followed: <decision>", recommending either changing the code or revising the design.
+  删除类的正常结论是"行为已不在"，这一行判符合；只有行为还在才是问题。
+- **改名**：只检查一件事，改名没有让行为丢掉。到正式规格里读出这条需求的行为（还没同步时用旧标题找，已经同步时用新标题找），再确认代码仍然提供它。代码里的函数名、文件名属于实现，和规格标题没有对应关系，不检查。同一条需求如果还出现在修改小节，它的行为已经按修改类查过，改名这一行记不适用。
+- **场景**：只看新增和修改类需求下的场景。判断两件事：代码有没有处理场景里的条件；有没有测试按场景的条件和结果断言。只确认测试存在，不运行它。
+- **设计决定**：对每条决定，在改动范围里找实现它的位置；代码明显采用了设计里写明放弃的选项，就是问题。
 
-   **Code patterns.** Review new code against the project's naming, structure and style. A significant deviation is a SUGGESTION.
+最后反过来看一遍改动范围：有没有新增或改变的对外行为（接口、命令、页面上用户看到的结果、错误提示）在规格变更里找不到对应的需求。这种行为在阶段 6 不会被同步进正式规格，交付后规格就和系统对不上了。
 
-6. **Report**
+只读到任务证据、读不到规格变更和设计时，只判定任务这一类，其余全部记未核实。规格变更存在却解析不出一条需求，同样是未核实，不是不适用；规格变更里只有删除和改名时，场景这一类才是不适用。
 
-   ```markdown
-   ## Verification Report: <change-name>
+### 4. 定级和归因
 
-   | Dimension    | Status                         |
-   |--------------|--------------------------------|
-   | Completeness | X/Y tasks, N requirements      |
-   | Correctness  | M/N requirements covered       |
-   | Coherence    | Followed / Issues              |
+级别回答“带着这个问题能不能往下走”：
 
-   ### CRITICAL
-   ### WARNING
-   ### SUGGESTION
+- **CRITICAL**：承诺明确没兑现，阶段 5 后面的步骤做了也白做。例如：新增或修改的需求找不到实现；删除的需求还有代码在提供；改名后行为丢了；任务没打勾，或打了勾但“任务验证”里没有通过记录。
+- **WARNING**：找到了实现，但和承诺对不齐，需要人判断。实现可能偏离需求的意图；场景的条件没处理或没有对应测试；没照设计决定做；代码里有规格外的对外行为。
+- **SUGGESTION**：不影响承诺，只影响一致性。例如新代码和项目规则或相邻模块的约定明显不一样。
 
-   ### Assessment
-   ```
+定级看证据：能指出“哪里应该有、搜了哪里、没有”才定 CRITICAL；只是没找到明确证据、可能是搜索不到位的，降一级写成 WARNING，并写明搜了什么。风格上的小出入不报。
 
-   In each Status cell, report the checks that ran and `Not verified (<reason>)` for each that did not. Count only ADDED and MODIFIED requirements in N; report removals and renames separately.
+每个 CRITICAL 和 WARNING 还要标**归因**，它决定流程把问题送回哪里：
 
-   Assessment:
+| 归因 | 判断方式 | 送回 |
+|---|---|---|
+| 实现 | 规格和设计说得清楚，代码没做到 | 阶段 4 |
+| 规格 | 代码的做法是对的或用户想要的，规格变更没写或写错 | 阶段 3 |
+| 设计 | 实现中发现设计里的决定行不通，代码已经绕开了它 | 阶段 2 |
 
-   - Any CRITICAL: "X critical issue(s). Fix before continuing."
-   - No CRITICAL, some checks not verified: do not claim readiness; name each unverified check and its reason.
-   - Otherwise: "No critical issues", with the warning and suggestion counts.
+分不清代码和规格哪边对时，不要自己挑一边，标“待用户裁决”并写出两种读法。
 
-   In a project using the VibeRigor workflow, write the summary table, the issue list and the assessment into the “规格一致性” section of the change's `verification.md`.
+### 5. 写报告
 
-## Heuristics
+按 [报告格式](references/report-format.md) 写进 `verification.md` 的 `## 规格一致性`。每个问题都给出具体位置（`文件:行号`）和修法；修法要具体到改哪个文件、补哪个分支或哪条测试，让阶段 4 拿到就能动手。复查时整节替换为本轮结果，已修复的问题在本轮记为符合，并在处理栏里写明修复它的提交。
 
-- Use keyword search, file paths and reasonable inference; perfect certainty is not required.
-- When unsure, prefer SUGGESTION over WARNING and WARNING over CRITICAL.
-- Every issue carries a specific recommendation with `file:line` where it applies. No "consider reviewing".
-- Look for clear inconsistencies; do not nitpick style.
+### 6. 交回阶段 5
+
+向主流程报告：各级问题数量、每个 CRITICAL 的归因、所有未核实项及原因。有 CRITICAL 时不要说“可以继续”；没有 CRITICAL 但有未核实项时，也不要说“一致性已确认”，要点名哪些没查成。修复不在这里做。
+
+## 停下询问用户
+
+- 判断不了要检查哪个变更：用户没点名，又有不止一个进行中的变更都可能是。
+- 需求目录缺少流程要求的产物：没有 `tasks.md`；提案列了能力却既没有规格变更、也没设 `skip_specs`。这说明前面阶段的门禁没过，先问用户是补产物还是按现有内容检查。
+- 一个可能定为 CRITICAL 的问题，归因在代码和规格之间判断不了，而两种归因会让流程回到不同的阶段。
+- 发现的问题表明已确认的设计本身有错（例如设计里的做法在这个代码库里根本走不通），按 Engine 的停下条件处理。
+
+## 常见错误
+
+| 想法 | 实际 |
+|---|---|
+| “没有 CRITICAL，这个变更可以交付了” | 这项检查一条测试都没跑；它只给阶段 5 后面的步骤开了个头 |
+| “顺手把漏掉的那个分支补上” | 检查时改代码，报告就对不上被检查的那一版；问题记下来，由流程送回阶段 4 |
+| “这个删除需求在代码里搜不到，报缺失” | 删除类搜不到才是对的；要报的是行为还在 |
+| “标题搜不到，那就是没实现” | 按需求正文和场景描述的行为去搜，标题只是名字 |
+| “设计文件不在，这几项算通过” | 记“不适用”或“未核实”，并写原因；两种都不算通过 |
+| “代码多做了一个参数，反正没坏处” | 规格外的对外行为不会进正式规格，下一个变更会以为它不存在 |
+| “这个问题拿不准，先报 CRITICAL 保险” | 误报的 CRITICAL 会把流程白白打回阶段 4；证据不够就降级并写明 |
+
+## 完成标准
+
+- [ ] 报告开头写明了检查的变更名和改动范围（起点提交到 `HEAD`，或拿不到起点的原因）。
+- [ ] 任务、需求、场景、设计决定四类承诺都已逐行判定，每行是符合、有问题、不适用、未核实之一，后两种写了原因。
+- [ ] 删除类需求是按正式规格（或其历史）里的行为搜索的，没有一条被报成“没实现”。
+- [ ] 改动范围里规格外的对外行为已检查过。
+- [ ] 每个 CRITICAL 和 WARNING 都有 `文件:行号`、具体修法和归因。
+- [ ] 结果只写在 `verification.md` 的 `## 规格一致性`，没有改代码和规划文件。
+- [ ] 交回阶段 5 时说明了各级数量、CRITICAL 的去向和全部未核实项。

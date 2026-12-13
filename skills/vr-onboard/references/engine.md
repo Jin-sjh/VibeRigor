@@ -60,7 +60,7 @@ L0 和 L1 任务整个任务只输出一次小结。
 | 能力 | Skill | 何时用 |
 |---|---|---|
 | 变更提案 | `vr-spec-propose` | 建立需求目录，生成当前阶段要求的产物：提案、设计、规格变更、任务 |
-| 任务拆解 | `vr-planning-and-task-breakdown` | 用它的粒度和依赖标准检查 `tasks.md`；首版拆分时产出 `roadmap.md` |
+| 任务拆解 | `vr-task-breakdown` | 用它的粒度和依赖标准检查 `tasks.md`；首版拆分时产出 `roadmap.md` |
 | 规格一致性检查 | `vr-spec-verify` | 阶段 5 的第一步 |
 | 规格同步 | `vr-spec-sync` | 交付时把规格变更合并进正式规格 |
 | 变更归档 | `vr-spec-archive` | 任务结束时归档需求目录 |
@@ -69,10 +69,9 @@ L0 和 L1 任务整个任务只输出一次小结。
 
 | 能力 | Skill | 何时用 |
 |---|---|---|
-| 测试驱动 | `vr-test-driven-development` | 每个改变行为的任务，先写失败的测试 |
-| 增量实现 | `vr-incremental-implementation` | 每个任务的实现，小步切分 |
-| 调试 | `vr-systematic-debugging` | 缺陷或验证失败 |
-| 完成前验证 | `vr-verification-before-completion` | 阶段 4 结束时、交付前，以及任何时候声称“完成”或“通过”之前 |
+| 任务执行 | `vr-implement` | 阶段 4 的每个任务：先写失败的测试，再做最小实现，验证、记录、打勾、提交 |
+| 调试 | `vr-debug` | 缺陷或验证失败 |
+| 完成前验证 | `vr-verify-done` | 阶段 4 结束时、交付前，以及任何时候声称“完成”或“通过”之前 |
 | 范围外问题 | `vr-issue-capture` | 任何阶段发现不属于本任务范围的缺陷时记下；阶段 6 经用户同意后提交 |
 
 ### 专项
@@ -99,7 +98,7 @@ L0 和 L1 任务整个任务只输出一次小结。
 | Git 与版本 | `vr-git-workflow-and-versioning` | 提交、分支、PR、版本 |
 | 上线准备 | `vr-shipping-and-launch` | 需要上线检查和回退条件 |
 
-以下工作没有专门的 Skill，由主执行者按工程流程直接做：代码库扫描、架构还原、测试基线、工程评审、任务执行循环、经验记录。
+以下工作没有专门的 Skill，由主执行者按工程流程直接做：代码库扫描、架构还原、测试基线、工程评审、经验记录。
 
 ### 工程评审
 

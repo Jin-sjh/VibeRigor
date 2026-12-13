@@ -1,64 +1,106 @@
 ---
 name: vr-spec-archive
-description: Archive a finished change - check its tasks and artifacts, make sure its delta specs are merged into the main specs, then move the change directory to .viberigor/changes/archive/. Use when a delivered change should be closed, or when the user asks to archive a change.
-license: MIT
+description: 关闭一个已交付的变更：核对需求目录是否自足、任务是否做完、正式规格是否已经包含这次的规格变更，然后把整个目录移到 .viberigor/changes/archive/YYYY-MM-DD-<变更名>/。任务收尾归档需求目录、或用户要求归档某个变更时使用。不负责合并规格（用规格同步能力），不写 knowledge.md（由工程流程在归档前写好）。
 ---
 
-Archive a completed change.
+# 变更归档
 
-## Steps
+把一个做完的变更从 `.viberigor/changes/` 移进 `archive/`。移走之后，这个目录只剩两种读者：以后的阶段 2 来这里检索经验，审计或排查问题的人来这里找当时的依据。所以归档前要确认两件事：目录本身是自足的，`.viberigor/specs/` 已经反映了这次实际交付的行为。
 
-1. **Select the change**
+## 在流程中的位置
 
-   Use the name given. Otherwise infer it from the conversation, or pick the only active change in `.viberigor/changes/` (ignore `archive/`). If several qualify, ask. Announce "Using change: <name>".
+- 阶段：任务流程阶段 7，在 `knowledge.md` 写好之后。也可以在流程外单独被叫来。
+- 输入：`.viberigor/changes/<变更名>/` 下的全部文件，`.viberigor/specs/` 下对应的正式规格。目录和文件格式见变更提案能力的“需求目录格式”说明。
+- 产出：移到 `.viberigor/changes/archive/<目标名>/` 的需求目录。除非用户选择现在同步、由规格同步能力改写正式规格，本能力不改任何文件的内容。
+- 结束后：把归档后的路径、正式规格的状态和带着的警告交回阶段 7；在执行记录里记下路径和提交，由工程流程完成。
 
-2. **Check the artifacts**
+## 做法
 
-   The change should have `proposal.md` and `tasks.md`, and delta specs under `specs/` unless `change.yaml` sets `skip_specs: true`. `design.md` is optional. In a project using the VibeRigor workflow it should also have `verification.md` and `knowledge.md`. List anything missing and ask whether to proceed.
+### 1. 确定变更
 
-3. **Check the tasks**
+- **流程内**：阶段 1 建目录时，执行记录的当前摘要就写下了本任务的需求目录，归档的就是它。摘要里的目录和磁盘对不上（改过名、被移动过）时停下问。
+- **单独调用**：归档对象必须由用户点名。没点名时，把 `.viberigor/changes/` 下各目录连同 `proposal.md` 的标题和 `tasks.md` 的完成情况摆出来请用户指定，哪怕只有一个目录也不替用户认定。
 
-   Count the checkboxes in `tasks.md`: `[x]` in any case or spacing is done, every other marker is unfinished, lines without a checkbox are not counted. If any task is unfinished, show the count and ask whether to proceed.
+动手核对前在对话里写明要归档的目录路径。
 
-4. **Fix the archive target**
+### 2. 核对目录能不能独立被读懂
 
-   The target is `.viberigor/changes/archive/<target-name>`: the change name as-is when it already starts with a `YYYY-MM-DD-` prefix, otherwise today's date prepended. Never stack a second date. If the target already exists, stop before writing anything and suggest renaming the existing archive or this change.
+归档后没人会再回来补文件，缺什么现在就要知道。按“以后谁要读它”逐项看：
 
-5. **Bring the main specs up to date**
+| 文件 | 以后谁读 | 缺了的后果 |
+|---|---|---|
+| `proposal.md` | 想知道当初为什么做、范围多大的人 | 归档目录说不清这次是什么 |
+| `tasks.md` | 核对做了哪些事的人 | 无法判断交付是否完整 |
+| `specs/` 下的规格变更 | 追查某条正式规格从哪次变更来的人 | 设了 `skip_specs: true` 时不该有，不算缺 |
+| `design.md` | 下次改同一块的阶段 2 | L2 可以没有，不算缺 |
+| `verification.md` | 审计验收证据的人 | 流程内必须有；单独调用时提示即可 |
+| `knowledge.md` | 以后阶段 2 按 `modules`、`tags` 检索经验 | 流程内必须有，且开头的 `modules`、`tags` 已填；正文可以只写“无” |
 
-   If the change has delta specs, compare each with its main spec at `.viberigor/specs/<capability-path>/spec.md` and work out what would be applied.
+缺的文件列出来，作为警告带到第 6 步。流程内缺 `knowledge.md` 说明阶段 7 的顺序乱了，先回去写它，不要带着这个缺口归档。
 
-   - A missing main spec is an output of the sync, not proof that nothing is needed. With ADDED requirements, it will be created. With MODIFIED or RENAMED requirements, the capability is blocked: only ADDED can create a spec. With only REMOVED requirements, it is already retired when `change.yaml` declares `retire_capabilities: true`, and blocked otherwise.
+### 3. 核对任务清单
 
-   Show one combined summary, then ask:
+数 `tasks.md` 里的勾选框：只有 `[x]`（大小写都算）是做完了；空框和其他任何标记都算没做完；没有勾选框的行（细节行、标题）不计数。
 
-   - Something is blocked: explain why; offer "archive without syncing" or "cancel".
-   - Changes are needed: offer "sync now" (recommended), "archive without syncing" or "cancel".
-   - Already in sync: offer "archive now", "sync anyway" or "cancel".
+有没做完的，列出编号和标题，作为警告带到第 6 步。清单里一个勾选框都没有，不发警告。
 
-   When syncing, follow `vr-spec-sync` for this change now, in this session, and wait for it to finish; never archive while a sync is still running. If the sync stops or its self-check fails, stop here. Nothing has moved, so the user can fix the problem and start again.
+### 4. 定下归档目标
 
-   After a sync, compare again: every capability with a delta must now read as already in sync. If one does not, report the difference and stop.
+1. 目标名：变更名已经以 `YYYY-MM-DD-` 开头时原样使用，否则在前面加上今天的日期。不出现两个日期。
+2. 如果 `.viberigor/changes/archive/<目标名>` 已经存在，立刻停下：读出那个已有归档的 `proposal.md` 标题，告诉用户它和这次是不是同一件事，交给用户处理。
 
-6. **Move the change**
+### 5. 判断正式规格的状态
 
-   Check once more that the target does not exist, then create `.viberigor/changes/archive/` if needed and move the whole change directory to the target. `change.yaml`, `verification.md` and `knowledge.md` move with it.
+有规格变更时，对每个能力判断“现在同步的话，正式规格还会不会变”，结论只有三种：已一致、待合并、合不进。判断标准和正式规格还不存在时的几种情况见 [同步状态的判断](references/sync-assessment.md)。
 
-7. **Summarize**
+结果写成一张表：能力路径、结论、对不上的需求名。然后：
 
-   ```markdown
-   ## Archive Complete
+- **全部已一致**：报告“已同步”，进入第 6 步。流程内这是预期结果，因为阶段 6 刚做过同步。
+- **流程内出现待合并或合不进**：说明阶段 6 交付的正式规格和现在的需求目录不一致，交付阶段“正式规格、`tasks.md`、实际交付三者一致”的门禁其实没守住。先比对规格变更在阶段 6 提交之后有没有改动，再把表和原因交给用户，由用户决定回到阶段 6 还是更早。归档这一步不自己动正式规格。
+- **单独调用时出现待合并**：这个变更没走过交付阶段。请用户选：先用规格同步能力把差异合进正式规格再归档；或者保留差异归档，正式规格维持原样，小结里点名这些能力未同步；或者这次不归档。
+- **单独调用时出现合不进**：先修规格变更或能力路径，修好前不进入同步；用户坚持现在归档时，按“保留差异归档”处理。
 
-   **Change:** <change-name>
-   **Archived to:** .viberigor/changes/archive/<target-name>/
-   **Specs:** <"Synced to main specs" only if the post-sync comparison passed; otherwise "No delta specs" or "Sync skipped">
+走了同步的，等规格同步能力给出结果再继续。它报告失败就到此为止；成功时回到本步开头整张表重判，表里每一行都是已一致、第 4 步的目标仍然空着，才进入第 6 步。移动始终是最后一个动作，之前任何一步停下，需求目录都完好在原处。
 
-   <"All artifacts present. All tasks complete." or the warnings it was archived with>
-   ```
+### 6. 移动
 
-## Guardrails
+1. 移动前最后查一次目标是否存在；存在就停下，报告这次已经同步过哪些正式规格。
+2. 需要时建 `.viberigor/changes/archive/`，把整个需求目录移到目标位置，`change.yaml`、`source/`、`verification.md`、`knowledge.md` 一起走。只移动，不删除，不改归档里任何文件的内容。
+3. 移动后确认原位置已不存在、目标位置文件齐全。
 
-- Warnings do not block an archive; show them and ask.
-- Always run the sync assessment and show its summary before asking, when delta specs exist.
-- Never move the change before the sync has finished and been checked.
-- Never delete a change; archiving moves it.
+### 7. 交回阶段 7
+
+阶段小结要让用户一眼看出这个变更是否干净地关闭了：
+
+- **产物**：归档后的目录路径。
+- **正式规格**：“已同步”只在第 5 步的最终判断全部已一致时才能写；否则写“没有规格变更（skip_specs）”或“未同步，用户选择直接归档”，并列出未同步的能力。
+- **未解决**：带着归档的警告，即缺的文件、没做完的任务及其编号。没有就写“目录齐全，任务全部完成”。
+
+## 停下询问用户
+
+- 单独调用时用户没有点名归档哪个目录；流程内执行记录里的目录和磁盘对不上。
+- 目录缺文件，或任务没做完：归档后这些缺口会原样留给以后的读者，列出来请用户决定是先补齐还是就这样归档。
+- 归档目标已存在，无论在哪一步发现。
+- 流程内判断出有待合并或合不进的能力。
+- 单独调用时有待合并或合不进的能力：按第 5 步给出选项。
+- 规格同步报告停止或自检失败，或同步后的复核不是全部已一致。
+
+## 常见错误
+
+| 想法 | 实际 |
+|---|---|
+| “阶段 6 同步过了，第 5 步不用做” | 阶段 6 之后规格变更可能又改过；不判断就写“已同步”，正式规格和交付对不上也没人发现 |
+| “找不到这个能力的正式规格文件，跳过它” | 对照提案的 Capabilities：列为新增的，是阶段 6 漏了；列为修改的，是能力路径写错。两种都要进表 |
+| “单独调用时用户选了同步，先移走再同步也一样” | 同步的输入就是需求目录；移动永远排在同步结果出来之后 |
+| “流程内报了待合并，顺手补同步就好” | 待合并说明前面某一步出了偏差，先查原因；补上可能把没确认过的规格写进正式规格 |
+| “归档目录里的 `tasks.md` 有个没勾的，顺手勾上” | 归档是记录当时的状态，只移动，不改内容 |
+| “归档完顺便删掉已经没用的 `source/`” | 原文是“收到过什么”的记录，随目录一起归档 |
+
+## 完成标准
+
+- [ ] 需求目录整个位于 `.viberigor/changes/archive/<目标名>/`，目标名只有一个日期前缀，原位置已不存在。
+- [ ] 归档目录里的文件内容和移动前一致；正式规格只经规格同步能力改过。
+- [ ] 有规格变更时，第 5 步的最终判断已向用户报告；写了“已同步”的，每个有规格变更的能力都判断为已一致。
+- [ ] 缺的文件和没做完的任务都已告诉用户，并得到继续归档的答复。
+- [ ] 流程内：`knowledge.md` 在归档目录里，`modules`、`tags` 已填。
+- [ ] 归档后的路径、正式规格状态和警告已交回当前阶段。
