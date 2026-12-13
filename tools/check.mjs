@@ -6,8 +6,13 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const skillsDir = join(root, 'skills');
-// Skills written in this repo; every other skill must be listed in UPSTREAM.md.
-const OWN = new Set(['vr-onboard', 'vr-workflow-setup', 'vr-rule-system', 'vr-issue-capture']);
+// The skills that set the system up. Naming other skills is their job, and they do not follow the skill template.
+const SETUP = new Set(['vr-onboard', 'vr-workflow-setup', 'vr-rule-system']);
+// Sections every rewritten skill must have; see "写一个 Skill" in CONTRIBUTING.md.
+const REQUIRED_SECTIONS = ['在流程中的位置', '做法', '停下询问用户', '完成标准'];
+const MAX_SKILL_LINES = 200;
+// Version checks only apply to changes bound for main: pass --target=<branch> locally, CI passes the pull request's base.
+const target = process.argv.find(arg => arg.startsWith('--target='))?.slice('--target='.length) || process.env.GITHUB_BASE_REF || 'main';
 // Sources of the files generated into a project; changing them means projects must regenerate.
 const TEMPLATES = ['skills/vr-workflow-setup/references/', 'skills/vr-workflow-setup/assets/', 'skills/vr-rule-system/references/', 'skills/vr-rule-system/assets/', 'skills/vr-onboard/references/engine.md'];
 // Wording that only works on one agent, or names an upstream skill we renamed.
@@ -54,12 +59,31 @@ const engineFile = join(skillsDir, 'vr-onboard', 'references', 'engine.md');
 const engineSkills = new Set([...read(engineFile).matchAll(/`(vr-[a-z0-9-]+)`/g)].map(m => m[1]));
 for (const skill of engineSkills) if (!skillSet.has(skill)) fail(engineFile, `Engine names "${skill}", which is not in skills/`);
 
-// 3. UPSTREAM.md lists exactly the vendored skills.
+// 3. UPSTREAM.md: the "映射" table lists the skills that still hold adapted text; every other skill is ours.
 const upstreamFile = join(root, 'UPSTREAM.md');
-const mapped = new Set([...read(upstreamFile).matchAll(/^\| `(vr-[a-z0-9-]+)` \|/gm)].map(m => m[1]));
-for (const skill of skills) if (!OWN.has(skill) && !mapped.has(skill)) fail(upstreamFile, `vendored skill "${skill}" has no row`);
+const mappingSection = read(upstreamFile).split(/^## /m).find(part => part.startsWith('映射')) ?? '';
+const mapped = new Set([...mappingSection.matchAll(/^\| `(vr-[a-z0-9-]+)` \|/gm)].map(m => m[1]));
 for (const skill of mapped) if (!skillSet.has(skill)) fail(upstreamFile, `row "${skill}" has no directory in skills/`);
-for (const skill of OWN) if (mapped.has(skill)) fail(upstreamFile, `"${skill}" is our own skill and must not be listed`);
+for (const skill of SETUP) if (mapped.has(skill)) fail(upstreamFile, `"${skill}" is our own skill and must not be listed`);
+// Rewritten skills: original, and neither a setup skill nor still in the mapping table.
+const rewritten = new Set(skills.filter(skill => !SETUP.has(skill) && !mapped.has(skill)));
+
+// 3a. Rewritten skills follow the template and name no other skill.
+for (const skill of rewritten) {
+  const file = join(skillsDir, skill, 'SKILL.md');
+  if (!existsSync(file)) continue;
+  const text = read(file);
+  const lines = text.split('\n').length - (text.endsWith('\n') ? 1 : 0);
+  if (lines > MAX_SKILL_LINES) fail(file, `${lines} lines, more than ${MAX_SKILL_LINES}; move details into references/`);
+  for (const section of REQUIRED_SECTIONS) {
+    if (!new RegExp(`^## ${section}\\s*$`, 'm').test(text)) fail(file, `missing section "## ${section}"`);
+  }
+  for (const other of walk(join(skillsDir, skill)).filter(f => /\.(md|ya?ml|json)$/.test(f))) {
+    for (const [, name] of read(other).matchAll(/\b(vr-[a-z0-9]+(?:-[a-z0-9]+)*)\b/g)) {
+      if (name !== skill && skillSet.has(name)) fail(other, `names the skill "${name}"; name the capability instead`);
+    }
+  }
+}
 
 const notesFile = join(skillsDir, 'vr-onboard', 'references', 'upgrade-notes.md');
 
@@ -104,7 +128,9 @@ const git = (...args) => {
 const base = process.env.VIBERIGOR_CHECK_BASE
   || (process.env.GITHUB_ACTIONS ? git('rev-parse', '--verify', 'HEAD^1') : git('merge-base', 'HEAD', 'origin/main') ?? git('merge-base', 'HEAD', 'main'));
 let skipped = '';
-if (!base || git('cat-file', '-e', `${base}^{commit}`) === null) {
+if (target !== 'main') {
+  skipped = ` Version checks skipped: the target is ${target}, not main.`;
+} else if (!base || git('cat-file', '-e', `${base}^{commit}`) === null) {
   skipped = ' Version checks skipped: no base commit to compare with.';
 } else if (version) {
   const changed = [
@@ -129,5 +155,5 @@ if (errors.length) {
   console.error(`\n${errors.length} problem(s).`);
   process.exitCode = 1;
 } else {
-  console.log(`OK: ${skills.length} skills, ${engineSkills.size} named in the Engine table, ${mapped.size} mapped to upstream, version ${version}.${skipped}`);
+  console.log(`OK: ${skills.length} skills, ${engineSkills.size} named in the Engine table, ${mapped.size} mapped to upstream, ${rewritten.size} rewritten, version ${version}.${skipped}`);
 }
