@@ -44,7 +44,6 @@ VibeRigor 正在把改编自上游的 Skill 逐个重写为原创，做法见 [S
 | `vr-frontend-ui-engineering` | addyosmani/agent-skills | `skills/frontend-ui-engineering` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
 | `vr-idea-refine` | addyosmani/agent-skills | `skills/idea-refine` | `e997ac5` | 改名；AskUserQuestion 工具改为直接询问用户 |
 | `vr-spec-explore` | Fission-AI/OpenSpec | `skills/openspec-explore` | `7413e41` | 改名；删除命令行、多仓库存储和生命周期动作相关段落，改为直接读取 `.viberigor/` 下的需求目录和规格；创建变更改由 vr-spec-propose 完成；示例里的调用名去掉 openspec- 前缀 |
-| `vr-spec-propose` | Fission-AI/OpenSpec | `skills/openspec-propose` | `7413e41` | 改名；按纯文件操作重写：产物模板和规则来自上游 `schemas/spec-driven`，放进 `templates/` 和 `references/change-format.md`；提案增加分级、需保留行为、验收条件；设计增加影响分析、兼容、回归范围、回退；任务必须带 Files、Steps、Verify 细节行；可只生成当前阶段要求的产物；目录从 `openspec/` 移到 `.viberigor/`，元信息文件 `.openspec.yaml` 改名为 `change.yaml` 并去掉 `schema` |
 | `vr-spec-sync` | Fission-AI/OpenSpec | `skills/openspec-sync-specs` | `7413e41` | 改名；按纯文件操作重写，保留上游的合并规则；命令行校验改为自检清单 |
 | `vr-spec-verify` | Fission-AI/OpenSpec | `skills/openspec-verify-change` | `7413e41` | 改名；按纯文件操作重写，保留三个检查维度和分级；报告写入 `verification.md`；写入的小节名与验证记录模板一致 |
 | `vr-spec-archive` | Fission-AI/OpenSpec | `skills/openspec-archive-change` | `7413e41` | 改名；按纯文件操作重写，保留上游的检查和同步评估；同步调用 vr-spec-sync |
@@ -62,6 +61,7 @@ VibeRigor 正在把改编自上游的 Skill 逐个重写为原创，做法见 [S
 
 | 我们的 Skill | 参考思路的上游 | 上游路径 |
 |---|---|---|
+| `vr-spec-propose` | Fission-AI/OpenSpec | `skills/openspec-propose`、`schemas/spec-driven` |
 
 ## 许可证
 

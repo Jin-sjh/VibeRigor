@@ -1,21 +1,21 @@
 # Tasks
 
-## 1. <!-- Task group name -->
+## 1. <!-- 任务组名 -->
 
-- [ ] 1.1 <!-- What this task delivers, in one line -->
-  - Files: <!-- files to create or edit -->
-  - Steps: <!-- e.g. write the failing test → implement → run the check -->
-  - Verify: <!-- the exact command, test name or observable result that proves it is done -->
-- [ ] 1.2 <!-- What this task delivers -->
+- [ ] 1.1 <!-- 这个任务交付什么，一行 -->
+  - Files: <!-- 要建或要改的文件 -->
+  - Steps: <!-- 如：写会失败的测试 → 实现 → 运行检查 -->
+  - Verify: <!-- 证明完成的具体命令、测试名或看得见的结果 -->
+- [ ] 1.2 <!-- 这个任务交付什么 -->
   - Files:
   - Steps:
   - Verify:
   - Depends on: 1.1
 
-## 2. <!-- Task group name -->
+## 2. <!-- 任务组名 -->
 
-- [ ] 2.1 <!-- A task that changes no behavior -->
+- [ ] 2.1 <!-- 不改变行为的任务 -->
   - Files:
   - Steps:
-  - Verify: <!-- build and rule checks -->
-  - No test needed: <!-- reason -->
+  - Verify: <!-- 构建和规则检查 -->
+  - No test needed: <!-- 原因 -->
