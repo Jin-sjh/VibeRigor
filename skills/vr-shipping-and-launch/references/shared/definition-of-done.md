@@ -41,7 +41,7 @@ The depth behind these items lives in `vr-code-review-and-quality` (the five-axi
 
 ### Documentation
 - [ ] Public interfaces, APIs, and user-facing behavior are documented
-- [ ] Architectural decisions worth preserving are recorded (see `vr-documentation-and-adrs`)
+- [ ] Architectural decisions worth preserving are recorded (see `vr-decision-record`)
 - [ ] Documentation describes the current state in timeless language, not the change history
 
 ### Ship-readiness

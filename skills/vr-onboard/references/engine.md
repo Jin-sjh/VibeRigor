@@ -46,13 +46,11 @@ L0 和 L1 任务整个任务只输出一次小结。
 
 | 能力 | Skill | 何时用 |
 |---|---|---|
-| 领域建模 | `vr-domain-modeling` | 整理和统一术语，产出术语表 |
-| 模块设计 | `vr-codebase-design` | 模块的职责、接口和依赖 |
-| 存量架构分析 | `vr-improve-codebase-architecture` | 重构类任务：找出值得加深的模块，逐个讨论怎么改。不用于前置阶段的架构还原 |
-| 接口设计 | `vr-api-and-interface-design` | 公共契约或跨模块数据格式变化 |
-| 决策记录 | `vr-documentation-and-adrs` | 重要决策需要留档；检查文档是否过期。ADR 的格式和保留规则以它为准 |
-| 依据官方文档 | `vr-source-driven-development` | 用到框架或库，做法要以官方文档为准 |
-| 上下文整理 | `vr-context-engineering` | 组织项目资料和规则文件 |
+| 领域建模 | `vr-domain-model` | 整理和统一术语，写术语表；任务中引入或改名业务概念时增改条目 |
+| 模块设计 | `vr-module-design` | 模块的职责、接口和依赖；重构类任务找出值得加深的现有模块，逐个讨论怎么改。不用于前置阶段的架构还原 |
+| 接口设计 | `vr-interface-design` | 公共契约或跨模块数据格式的设计和变化；架构重构的接口影响分析 |
+| 决策记录 | `vr-decision-record` | 重要决策需要留档；检查文档是否过期。ADR 的格式和保留规则以它为准 |
+| 依据官方文档 | `vr-official-docs` | 用到框架、库、运行时或外部服务的 API 时，按实际版本的官方文档决定做法并记下出处 |
 
 ### 规格与任务
 

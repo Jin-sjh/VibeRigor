@@ -15,13 +15,6 @@ VibeRigor 正在把改编自上游的 Skill 逐个重写为原创，做法见 [S
 |---|---|---|---|---|
 | `vr-requesting-code-review` | obra/superpowers | `skills/requesting-code-review` | `22f0b46` | 改名；示例里的计划路径改为 OpenSpec 的 `tasks.md`；开头加 VibeRigor 说明：审查范围是任务起点到 HEAD，不建 worktree，不用于评审文档；审查模板里去掉建 worktree 的做法 |
 | `vr-receiving-code-review` | obra/superpowers | `skills/receiving-code-review` | `22f0b46` | 仅改名 |
-| `vr-domain-modeling` | mattpocock/skills | `skills/engineering/domain-modeling` | `fe3b143` | 改名；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称；ADR 的格式和保留规则以 vr-documentation-and-adrs 为准 |
-| `vr-codebase-design` | mattpocock/skills | `skills/engineering/codebase-design` | `fe3b143` | 改名；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称 |
-| `vr-improve-codebase-architecture` | mattpocock/skills | `skills/engineering/improve-codebase-architecture` | `fe3b143` | 改名；去掉 `disable-model-invocation`；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称；“Call the Skill tool”改为中性说法；修正两处引用的 Skill 名；引用的 Skill 随重构改为新名称 |
-| `vr-source-driven-development` | addyosmani/agent-skills | `skills/source-driven-development` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
-| `vr-context-engineering` | addyosmani/agent-skills | `skills/context-engineering` | `e997ac5` | 仅改名 |
-| `vr-api-and-interface-design` | addyosmani/agent-skills | `skills/api-and-interface-design` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
-| `vr-documentation-and-adrs` | addyosmani/agent-skills | `skills/documentation-and-adrs` | `e997ac5` | 改名；开头加 VibeRigor 路径说明（术语表、ADR）；Skill 引用改为 vr- 名称；注明它是 ADR 格式的权威 |
 | `vr-code-simplification` | addyosmani/agent-skills | `skills/code-simplification` | `e997ac5` | 仅改名 |
 | `vr-deprecation-and-migration` | addyosmani/agent-skills | `skills/deprecation-and-migration` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；引用的 Skill 随重构改为新名称 |
 | `vr-performance-optimization` | addyosmani/agent-skills | `skills/performance-optimization` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
@@ -31,7 +24,7 @@ VibeRigor 正在把改编自上游的 Skill 逐个重写为原创，做法见 [S
 | `vr-accessibility-engineering` | addyosmani/agent-skills | `skills/accessibility-engineering` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；删除指向未收录的 agents/ 目录的引用 |
 | `vr-code-review-and-quality` | addyosmani/agent-skills | `skills/code-review-and-quality` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；删除对未收录的 constraint-driven-development 的引用 |
 | `vr-browser-testing-with-devtools` | addyosmani/agent-skills | `skills/browser-testing-with-devtools` | `e997ac5` | 仅改名 |
-| `vr-git-workflow-and-versioning` | addyosmani/agent-skills | `skills/git-workflow-and-versioning` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
+| `vr-git-workflow-and-versioning` | addyosmani/agent-skills | `skills/git-workflow-and-versioning` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；引用的 Skill 随重构改为新名称 |
 | `vr-shipping-and-launch` | addyosmani/agent-skills | `skills/shipping-and-launch` | `e997ac5` | 改名；Skill 引用改为 vr- 名称；引用的 Skill 随重构改为新名称 |
 | `vr-frontend-ui-engineering` | addyosmani/agent-skills | `skills/frontend-ui-engineering` | `e997ac5` | 改名；Skill 引用改为 vr- 名称 |
 
@@ -60,6 +53,12 @@ VibeRigor 正在把改编自上游的 Skill 逐个重写为原创，做法见 [S
 | `vr-clarify` | mattpocock/skills | `skills/productivity/grilling` |
 | `vr-design-options` | obra/superpowers | `skills/brainstorming` |
 | `vr-critique` | addyosmani/agent-skills | `skills/doubt-driven-development` |
+| `vr-domain-model` | mattpocock/skills | `skills/engineering/domain-modeling` |
+| `vr-module-design` | mattpocock/skills | `skills/engineering/codebase-design`、`skills/engineering/improve-codebase-architecture` |
+| `vr-interface-design` | addyosmani/agent-skills | `skills/api-and-interface-design` |
+| `vr-decision-record` | addyosmani/agent-skills、mattpocock/skills | `skills/documentation-and-adrs`、`skills/engineering/domain-modeling`（ADR 格式） |
+| `vr-official-docs` | addyosmani/agent-skills | `skills/source-driven-development` |
+| `vr-rule-system`（规则冲突、常驻与按需的分界） | addyosmani/agent-skills | `skills/context-engineering` |
 
 ## 许可证
 
