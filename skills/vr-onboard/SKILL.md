@@ -17,7 +17,7 @@ description: 为目标项目接入、更新或升级 VibeRigor 工程体系：�
 
 ## 2. 读协议和现状
 
-读 [项目文件协议](references/project-contract.md)，再读目标项目已有的入口文件、`.viberigor/manifest.json` 和执行记录。有未结束的执行段就从它恢复。
+读 [项目文件协议](references/project-contract.md)，再读目标项目已有的入口文件、`.viberigor/manifest.json` 和执行记录。有未结束的执行段就从它恢复；范围是升级、而未结束的是任务的执行段时，不恢复任务，按 [升级](references/upgrade.md) 第 2 步的“进行中的任务”处理。
 
 未初始化的项目按 [manifest 模板](assets/manifest-template.json) 建清单，按 [执行记录模板](assets/workflow-state-template.md) 建执行记录。然后在执行记录里登记本次执行段。执行记录只由本入口和之后的主执行者写，两个模块不写。
 

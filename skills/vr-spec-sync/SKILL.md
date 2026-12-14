@@ -1,83 +1,117 @@
 ---
 name: vr-spec-sync
-description: Merge a change's delta specs into the main specs under .viberigor/specs/, without archiving the change. Use when the main specs must be brought up to date with a delivered change, or when the user asks to sync specs.
-license: MIT
+description: 把一个变更的规格变更合并进 .viberigor/specs/ 下的正式规格，不归档变更。交付时要让正式规格跟上已交付的行为、变更归档需要先同步、或用户要求同步规格时使用。不写也不改规格变更（用变更提案能力），不移动需求目录（用变更归档能力）。
 ---
 
-Merge delta specs from a change into the main specs.
+# 规格同步
 
-You do the merge yourself: read each delta spec and edit the main spec directly. This allows an intelligent merge, such as adding one scenario without replacing the whole requirement.
+把需求目录里 `specs/<能力路径>/spec.md` 记录的增、改、删、改名，逐条落到 `.viberigor/specs/<能力路径>/spec.md` 上，产出更新后的正式规格和一份同步报告。
 
-## Steps
+正式规格是"系统现在的行为"的唯一记录：以后每个变更在阶段 1、2 调查时读它，在阶段 3 写修改类规格变更时从它整块复制需求。这里合错一条，错误会被后面的变更继续抄下去，所以宁可停下，也不猜。
 
-1. **Select the change**
+## 在流程中的位置
 
-   Use the name given. Otherwise infer it from the conversation, or pick the only active change in `.viberigor/changes/` (ignore `archive/`). If several qualify, list those that have a `specs/` directory and ask. Announce "Using change: <name>".
+- 阶段：任务流程阶段 6，交付顺序的第一步；变更归档在移动目录之前也会调用它，这时可能只给出部分能力。
+- 输入：`.viberigor/changes/<变更名>/` 下的 `change.yaml`、`proposal.md` 的 Capabilities、全部规格变更；`.viberigor/specs/` 下对应的正式规格；有 `verification.md` 时看它的审查记录。
+- 产出：`.viberigor/specs/<能力路径>/spec.md` 的新建、修改或删除；一份同步报告。不提交，不改 `prd.md`，不碰需求目录里的任何文件。
+- 结束后：把同步报告交回调用方。阶段 6 用它核对门禁"实际交付范围、正式规格和 `tasks.md` 三者一致"，并据此回写 `prd.md`、写变更说明、提交；变更归档用它决定能否继续归档。
 
-2. **Find the delta specs**
+## 做法
 
-   The delta specs are the `spec.md` files under `.viberigor/changes/<name>/specs/`. If there are none, say so and stop. If the caller named a subset, sync only that subset and never widen it; a named file that does not exist is reported, not dropped.
+### 1. 确定变更和要同步的范围
 
-3. **Merge each delta into its main spec**
+1. 定变更名，依据从强到弱：调用方（阶段 6 或变更归档）传进来的名字；执行记录当前摘要里写的需求目录；`.viberigor/changes/` 下除 `archive/` 外唯一的目录。三者都定不下来就停下，把候选目录连同各自的规格变更份数列给用户挑。定下后、动笔前，在回复里写出变更名和准备处理的能力路径：接下来要改的是全项目共用的正式规格，这是用户拦下错误选择的最后机会。
+2. 读 `change.yaml`，按下面的情况决定往下走还是结束：
 
-   For each delta at `specs/<capability-path>/spec.md`, the main spec is `.viberigor/specs/<capability-path>/spec.md`. Read both before editing.
+   | 情况 | 处理 |
+   |---|---|
+   | `skip_specs: true`，没有 `specs/` | 无需同步。报告"本变更不改需求层面的行为"，结束，算成功 |
+   | `skip_specs: true`，却有规格变更 | 两者矛盾，停下问 |
+   | 没有 `skip_specs`，也没有规格变更 | 对照提案的 Capabilities：列了能力就是漏写了规格变更，停下问；也没列就按无需同步报告 |
+   | 有规格变更 | 继续 |
 
-   **The main spec does not exist yet (new capability).** Only ADDED requirements can create it. If the delta has MODIFIED or RENAMED requirements, stop for this capability and report that its main spec does not exist; never invent the missing requirement. Skip REMOVED with a warning. Create the main spec only when there are ADDED requirements to put in it: title `# <capability> Specification`, a `## Purpose` copied verbatim from the delta (a brief TBD placeholder if the delta has none), and `## Requirements` holding the ADDED requirements.
+3. 调用方只点名部分能力时，处理范围就是这份清单。变更归档会这样做，是因为其余能力另有原因暂不进正式规格，例如对应的实现还没交付；替它补上，正式规格就记下了系统并不具备的行为。所以定性、编辑、报告都只覆盖清单，中途发现其余能力也"顺手能合"也不合。清单里有 `specs/` 下不存在的能力路径，说明调用方和需求目录对不上，整个同步不开始，先把对不上的路径交回调用方。
 
-   **ADDED**: add the requirement. If one with the same name already exists, update it to match.
+### 2. 先给每个能力定性，再动笔
 
-   **MODIFIED**: find the requirement by name and apply the change: new scenarios, changed scenarios, changed statement. Keep scenarios and content the delta does not mention.
+逐个读规格变更和对应的正式规格（要读完整，包括全部场景），按 [合并判定表](references/merge-rules.md) 给每个能力定下一种结果：
 
-   **REMOVED**: delete the whole requirement block. If that would leave the spec with no requirements, the capability is being retired; delete `spec.md` (and its directory once empty) only when all of these hold:
+- **合并**：正式规格已存在，每条操作都能落下去。
+- **新建**：正式规格不存在，只有新增。
+- **退役**：删除会让正式规格清空，且退役前的三问都答"是"。
+- **已同步**：每条操作都已经体现在正式规格里。
+- **阻塞**：判定表里任何一个"阻塞"或"停下问"的格子。
 
-   1. this run removed the requirements that emptied it; the spec was not already empty;
-   2. the spec still has its `## Purpose` and nothing besides the title, Purpose, the Requirements header and requirement blocks;
-   3. the change's `change.yaml` declares `retire_capabilities: true`;
-   4. the file is inside the project's real `.viberigor/specs/` (do not follow a symlink out of it).
+全部定性完之前不写任何文件。只要有一个能力阻塞，阶段 6 的门禁就不可能通过，所以先把阻塞的能力和原因报给用户，由用户决定：先修规格变更再整体同步，还是这次只同步其余能力。用户选后者时，阻塞的能力保持原样，在报告里继续列为阻塞。
 
-   If any condition fails, leave the main spec untouched, stop for this capability, and say which condition blocked it. When only the marker is missing, say that: it is the one thing the user can add. Never leave an empty `## Requirements` section.
+定性时顺带看一眼规格变更和实际交付是否一致：`verification.md` 的审查记录写了某个修复改变了对外行为，规格变更里却找不到对应的需求，就停下问。规格变更要由变更提案能力去改，同步时不替它改。
 
-   **RENAMED**: find the FROM requirement and rename it to TO.
+### 3. 按定性结果编辑正式规格
 
-   **`## Purpose` in the delta**: an existing main spec's Purpose is authoritative; leave it alone.
+- **合并**：在同一份文件里按 改名 → 删除 → 修改 → 新增 的顺序落下每条操作。只动操作点名的需求块，其余内容一字不改、顺序不变。
+- **新建**：按判定表建出标题、Purpose、Requirements 三部分，格式见变更提案的格式说明里"正式规格"一节。
+- **退役**：删除 `spec.md`，目录空了一并删除。
+- **已同步**：不动。
 
-4. **Self-check every main spec you wrote**
+无论哪种，正式规格里都不能留下 `## ADDED Requirements` 这类变更标题。
 
-   - No delta headers remain (`## ADDED Requirements`, `## MODIFIED Requirements`, `## REMOVED Requirements`, `## RENAMED Requirements`); every requirement sits under one `## Requirements` section.
-   - Every requirement is `### Requirement: <name>` with a SHALL or MUST statement and at least one `#### Scenario:` (four hashes) that has a WHEN or GIVEN line and a THEN line.
-   - Each MODIFIED requirement still has every scenario it had before, apart from those the delta changed on purpose.
-   - Each REMOVED requirement is gone; each RENAMED one appears under the new name and not the old.
-   - Content the delta did not mention is unchanged and in its original order.
-   - No two requirements in one spec share a name.
+### 4. 自检写过的每份正式规格
 
-   A failed check means the sync failed: report what differs and do not claim success.
+逐份核对，任何一条不满足就是同步失败，报告差在哪里，不说"已同步"：
 
-5. **Summarize**
+- [ ] 没有 `## ADDED/MODIFIED/REMOVED/RENAMED Requirements` 标题，所有需求都在唯一的 `## Requirements` 下。
+- [ ] 每条需求是 `### Requirement: <名称>`，说明里有 SHALL 或 MUST，至少一个 `#### Scenario:`，每个场景有 WHEN 或 GIVEN 行和 THEN 行。
+- [ ] 修改过的需求，同步前的场景都还在，除非规格变更有意改写了它。
+- [ ] 删除的需求不在了；改名的需求只以新名出现。
+- [ ] 规格变更没提到的内容和同步前一致，顺序也一致。
+- [ ] 同一份规格里没有两条同名需求。
+- [ ] 没有空的 `## Requirements`。
 
-   Per capability: requirements added, modified, removed and renamed; any new spec left with a TBD Purpose; any capability retired, naming the deleted file and its Purpose and how to recover it from version control.
+最后对本次处理的每个能力按判定表的"已同步"标准再比一次：都应判为已同步。变更归档在同步后也会做同样的比较，这里先过一遍。
 
-## Main spec format
+### 5. 写同步报告
 
-```markdown
-# <capability> Specification
+报告分两部分，先写决定门禁的，再写供后续文档使用的：
 
-## Purpose
-Short description of what this capability does and why it exists.
+**一、门禁前要用户处理的**（没有就写"无"）
 
-## Requirements
+- 阻塞的能力：卡在哪里，改哪个文件的哪一处才能通过。
+- 新建后 Purpose 还是 `TBD` 的正式规格：请用户提供 Purpose，补齐后才算交付完整。
+- 退役的能力：删掉的文件路径、它原来的 Purpose，以及从版本控制取回它的命令，请用户确认这正是想要的结果。
 
-### Requirement: New Feature
-The system SHALL do something new.
+**二、本次同步的明细**
 
-#### Scenario: Basic case
-- **WHEN** user does X
-- **THEN** system does Y
-```
+逐个能力写正式规格路径、结果（合并、新建、退役、已同步、阻塞），以及按需求标题列出的新增、修改、删除、改名。阶段 6 回写 `prd.md` 的核心需求表、写变更说明，都照这一部分来，"来源"链接指向这里的路径。被忽略的规格变更 Purpose、跳过的删除项附在对应能力下面。
 
-## Guardrails
+正式规格的改动留在工作区，由阶段 6 提交。
 
-- Read both the delta and the main spec before changing anything.
-- Never copy a delta file into a main spec as-is; merge its content.
-- Keep what the delta does not mention.
-- The merge is idempotent: running it twice gives the same result.
-- If something is unclear, ask.
+## 停下询问用户
+
+- 变更选不定，或调用方点名的能力不存在。
+- `skip_specs` 和规格变更互相矛盾，或提案列了能力却没有规格变更。
+- 任何能力被判为阻塞（在写任何文件之前问）。
+- 修改操作的块里缺了正式规格中已有的场景。
+- 需求标题和正式规格只差大小写、空格或标点，判断不了是不是同一条。
+- 正式规格里本来就有两条同名需求。
+- 规格变更与 `verification.md` 记录的实际交付不一致。
+- 自检失败，且原因不是自己刚才的编辑失误。
+
+## 常见错误
+
+| 想法 | 实际 |
+|---|---|
+| "修改块里没写那个场景，大概是不需要了" | 可能是别的变更先同步加进来的；缺场景就停下问 |
+| "正式规格里找不到要修改的需求，当新增加进去吧" | 规格变更写的是基于某个旧版本的修改，凭空加进去会出现一条没人确认过的需求 |
+| "阻塞的只有一个能力，其余的先合了再说" | 先报给用户，由用户决定是否只合其余部分；擅自部分合并，门禁时三者对不上 |
+| "规格变更和实际交付对不上，顺手在同步时改正" | 规格变更是用户确认过的内容，改它要回到变更提案能力 |
+| "删到最后一条了，整份删掉更干净" | 没有 `retire_capabilities: true` 就不删，正式规格保持原样 |
+| "同步完顺便提交、归档" | 提交由阶段 6 安排，归档是变更归档能力的事 |
+
+## 完成标准
+
+- [ ] 只处理了这个变更、且在调用方点名范围内的能力，需求目录里的文件没有改动。
+- [ ] 动笔前给每个能力定了性，阻塞的能力已经报给用户并按用户的决定处理。
+- [ ] 写过的每份正式规格都通过了第 4 步的自检，本次处理的能力都判为已同步（阻塞的除外）。
+- [ ] 新建的正式规格的 Purpose 来自规格变更原文，或标了 `TBD` 并写进报告。
+- [ ] 删除的正式规格都通过了退役前的三问，报告里有恢复它的办法。
+- [ ] 同步报告逐个能力列出了结果和需求标题，交回了调用方；没有提交，没有归档。

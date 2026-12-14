@@ -31,36 +31,33 @@ L0 和 L1 任务整个任务只输出一次小结。
 
 ## 能力对照表
 
-表里的 Skill 都在本仓库的 `skills/` 下，随安装一起装进项目。上游来源见仓库根目录的 `UPSTREAM.md`。
+表里的 Skill 都在本仓库的 `skills/` 下，随安装一起装进项目。
 
 ### 需求与产品
 
 | 能力 | Skill | 何时用 |
 |---|---|---|
-| 构想打磨 | `vr-idea-refine` | 想法还模糊，需要先发散再收敛 |
-| 需求澄清 | `vr-grilling` | 需求、范围或验收不清楚，逐项追问 |
-| 需求探索 | `vr-spec-explore` | 问题本身还没想清楚，先讨论和调查，不写任何文件 |
-| 方案比较 | `vr-brainstorming` | 目标清楚，有多个可选方案；产出确认过的设计 |
-| 反方检查 | `vr-doubt-driven-development` | 会影响后续决策又缺少直接证据的推断、重要决策。用户没有要求时跳过它的跨模型复核提问 |
+| 构想探索 | `vr-explore` | 想法或问题本身还没想清楚：先发散再收敛，讨论和调查，不写任何文件 |
+| 需求澄清 | `vr-clarify` | 需求、范围、验收或需保留的现有行为不清楚，一次一个问题逐项追问 |
+| 方案比较 | `vr-design-options` | 目标清楚，有多个可选方案；产出各决策点的方案对比和用户的选择，由变更提案写进 `design.md` |
+| 评审 | `vr-critique` | 反方检查：会影响后续决策又缺少直接证据的推断、重要决策；工程评审：新项目的 `architecture.md`、L3 及以上任务的 `design.md` |
 
 ### 架构与设计
 
 | 能力 | Skill | 何时用 |
 |---|---|---|
-| 领域建模 | `vr-domain-modeling` | 整理和统一术语，产出术语表 |
-| 模块设计 | `vr-codebase-design` | 模块的职责、接口和依赖 |
-| 存量架构分析 | `vr-improve-codebase-architecture` | 重构类任务：找出值得加深的模块，逐个讨论怎么改。不用于前置阶段的架构还原 |
-| 接口设计 | `vr-api-and-interface-design` | 公共契约或跨模块数据格式变化 |
-| 决策记录 | `vr-documentation-and-adrs` | 重要决策需要留档；检查文档是否过期。ADR 的格式和保留规则以它为准 |
-| 依据官方文档 | `vr-source-driven-development` | 用到框架或库，做法要以官方文档为准 |
-| 上下文整理 | `vr-context-engineering` | 组织项目资料和规则文件 |
+| 领域建模 | `vr-domain-model` | 整理和统一术语，写术语表；任务中引入或改名业务概念时增改条目 |
+| 模块设计 | `vr-module-design` | 模块的职责、接口和依赖；重构类任务找出值得加深的现有模块，逐个讨论怎么改。不用于前置阶段的架构还原 |
+| 接口设计 | `vr-interface-design` | 公共契约或跨模块数据格式的设计和变化；架构重构的接口影响分析 |
+| 决策记录 | `vr-decision-record` | 重要决策需要留档；检查文档是否过期。ADR 的格式和保留规则以它为准 |
+| 依据官方文档 | `vr-official-docs` | 用到框架、库、运行时或外部服务的 API 时，按实际版本的官方文档决定做法并记下出处 |
 
 ### 规格与任务
 
 | 能力 | Skill | 何时用 |
 |---|---|---|
 | 变更提案 | `vr-spec-propose` | 建立需求目录，生成当前阶段要求的产物：提案、设计、规格变更、任务 |
-| 任务拆解 | `vr-planning-and-task-breakdown` | 用它的粒度和依赖标准检查 `tasks.md`；首版拆分时产出 `roadmap.md` |
+| 任务拆解 | `vr-task-breakdown` | 用它的粒度和依赖标准检查 `tasks.md`；首版拆分时产出 `roadmap.md` |
 | 规格一致性检查 | `vr-spec-verify` | 阶段 5 的第一步 |
 | 规格同步 | `vr-spec-sync` | 交付时把规格变更合并进正式规格 |
 | 变更归档 | `vr-spec-archive` | 任务结束时归档需求目录 |
@@ -69,50 +66,36 @@ L0 和 L1 任务整个任务只输出一次小结。
 
 | 能力 | Skill | 何时用 |
 |---|---|---|
-| 测试驱动 | `vr-test-driven-development` | 每个改变行为的任务，先写失败的测试 |
-| 增量实现 | `vr-incremental-implementation` | 每个任务的实现，小步切分 |
-| 调试 | `vr-systematic-debugging` | 缺陷或验证失败 |
-| 完成前验证 | `vr-verification-before-completion` | 阶段 4 结束时、交付前，以及任何时候声称“完成”或“通过”之前 |
+| 任务执行 | `vr-implement` | 阶段 4 的每个任务：先写失败的测试，再做最小实现，验证、记录、打勾、提交 |
+| 调试 | `vr-debug` | 缺陷或验证失败 |
+| 完成前验证 | `vr-verify-done` | 阶段 4 结束时、交付前，以及任何时候声称“完成”或“通过”之前 |
 | 范围外问题 | `vr-issue-capture` | 任何阶段发现不属于本任务范围的缺陷时记下；阶段 6 经用户同意后提交 |
 
 ### 专项
 
 | 能力 | Skill |
 |---|---|
-| 前端工程 | `vr-frontend-ui-engineering` |
-| 代码简化 | `vr-code-simplification` |
-| 迁移 | `vr-deprecation-and-migration` |
-| 性能优化 | `vr-performance-optimization` |
-| 安全加固 | `vr-security-and-hardening` |
-| 流水线 | `vr-ci-cd-and-automation` |
-| 可观测性 | `vr-observability-and-instrumentation` |
-| 无障碍 | `vr-accessibility-engineering` |
+| 前端工程 | `vr-frontend` |
+| 代码简化 | `vr-simplify` |
+| 迁移 | `vr-migration` |
+| 性能优化 | `vr-performance` |
+| 安全加固 | `vr-security` |
+| 流水线 | `vr-ci-cd` |
+| 可观测性 | `vr-observability` |
+| 无障碍 | `vr-accessibility` |
 
 ### 验证与交付
 
 | 能力 | Skill | 何时用 |
 |---|---|---|
-| 代码审查 | `vr-requesting-code-review` | 默认；范围是任务起点到当前 `HEAD` 的提交 |
-| 存量审查 | `vr-code-review-and-quality` | 历史项目的系统性审查 |
-| 处理审查意见 | `vr-receiving-code-review` | 收到审查意见后 |
-| 浏览器测试 | `vr-browser-testing-with-devtools` | Web 产品的真实路径 QA；需要目标 Agent 有浏览器工具 |
-| Git 与版本 | `vr-git-workflow-and-versioning` | 提交、分支、PR、版本 |
-| 上线准备 | `vr-shipping-and-launch` | 需要上线检查和回退条件 |
+| 代码审查 | `vr-code-review` | 阶段 5 审查任务起点到当前 `HEAD` 的提交；核实并处理收到的审查意见；历史项目的系统性审查 |
+| 浏览器测试 | `vr-browser-qa` | Web 产品的真实路径 QA；需要目标 Agent 有浏览器工具 |
+| Git 与版本 | `vr-git` | 提交、分支、PR、合并、版本与发布；阶段 5 核对提交信息 |
+| 上线准备 | `vr-launch` | 变更要发到生产：阶段 2 写放量和回退方案，阶段 5 演练，阶段 6 按方案发布；L4 和系统迁移必用 |
+| 代码库扫描 | `vr-codebase-scan` | 历史项目前置阶段 1，还原主链路并写项目概况 |
+| 测试基线 | `vr-test-baseline` | 历史项目前置阶段 3、新项目第一个变更交付后建立基线；每次交付后更新 |
 
-以下工作没有专门的 Skill，由主执行者按工程流程直接做：代码库扫描、架构还原、测试基线、工程评审、任务执行循环、经验记录。
-
-### 工程评审
-
-评审对象是文档：新项目前置阶段的 `architecture.md`，或 L3 及以上任务的 `design.md`。历史项目的架构还原是对现状的记录，不做工程评审。目标 Agent 支持子 agent 时，交给一个全新上下文的子 agent，只给它评审对象、相关的需求文档（`prd.md` 或 `proposal.md`）和下面的清单；不支持时由主执行者逐条自查，并请用户重点看标出的风险。
-
-- 需求里的每一条是否都有对应的设计，有没有设计了却没人要的内容。
-- 模块边界和职责是否清楚，有没有循环依赖。
-- 对外接口和数据格式的变化是否兼容，不兼容的有没有迁移办法。
-- 涉及存量数据或外部系统的步骤，备份和回退是否可行。
-- 测试策略能不能验证验收条件。
-- 有没有更简单的做法能达到同样的目的。
-
-评审只提问题，按“必须解决、建议解决、可以不管”分级。必须解决的回到本阶段修订，结论写进阶段小结。
+以下工作没有专门的 Skill，由主执行者按工程流程直接做：架构还原、经验记录。
 
 ## 选择规则
 

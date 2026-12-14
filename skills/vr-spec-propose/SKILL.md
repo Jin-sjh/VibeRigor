@@ -1,83 +1,86 @@
 ---
 name: vr-spec-propose
-description: Create or continue a change under .viberigor/changes/ with its planning artifacts - proposal, delta specs, design and tasks. Use when a requirement needs a written proposal, when an existing requirements document must be turned into a proposal, when the specs or the task list for a change must be drafted or revised, or when the user asks to propose or plan a change.
-license: MIT
+description: 建立或继续一个需求目录（.viberigor/changes/<变更名>/），写出当前阶段要求的规划文件：提案、设计、规格变更、任务清单。需求要落成提案、已有需求文档要转写成提案、要起草或修订某个变更的规格变更或任务清单时使用。只做规划，不写业务代码；正式规格的合并不用它，用规格同步能力。
 ---
 
-Create a change and write its planning artifacts.
+# 变更提案
 
-**Planning boundary**: this skill writes planning artifacts only. Do not edit project code, and do not start implementing when the artifacts are done, even if the original request asked for a build or a fix.
+把一个需求落成需求目录里的规划文件。阶段 1–3 的门禁都是用户读这些文件后做决定，阶段 4 照着任务清单干活，所以每个文件都要经得起两种读法：用户能凭它拍板，执行者能凭它动手。
 
-The artifacts, in dependency order:
+## 在流程中的位置
 
-| Artifact | File | Answers |
-|---|---|---|
-| proposal | `proposal.md` | why, what changes, acceptance criteria |
-| specs | `specs/<capability-path>/spec.md` | what the system must do (a delta, not the main spec) |
-| design | `design.md` | how |
-| tasks | `tasks.md` | the implementation steps |
+- 阶段：任务流程阶段 1、2、3，每次只写那个阶段要的文件。
 
-File formats and rules are in [change-format.md](references/change-format.md); read it before writing. Templates are in [templates/](templates/).
+  | 阶段 | 写什么 | 前提 |
+  |---|---|---|
+  | 1 需求与分级 | 建目录和 `change.yaml`，写 `proposal.md` | 无 |
+  | 2 方案 | `design.md` | 提案已确认 |
+  | 3 规格与任务 | `specs/<能力路径>/spec.md`、`tasks.md` | 提案和设计已确认 |
 
-**Which artifacts to write**: when a workflow stage calls this skill, write only the artifacts that stage asks for and stop. Called on its own, write all four. A workflow may ask for `design.md` before the delta specs; both depend only on the proposal, so follow the order the workflow gives.
+  不在流程里、被单独叫来时，按上表顺序一次写全。
+- 输入：需求（口述或文档）、相关代码和测试、`.viberigor/specs/` 下的正式规格、架构文档；阶段 2 还有方案比较的结论和已归档的 `knowledge.md`。
+- 产出：上表里的文件，格式见 [需求目录格式](references/change-format.md)，骨架在 [templates/](templates/)。
+- 结束后：产物交回当前阶段，由工程流程安排阶段小结、确认和下一步。
 
-## Steps
+## 做法
 
-1. **Understand the request**
+### 1. 定位变更
 
-   If the request is unclear, ask what the user wants to build or fix. Derive a kebab-case change name ("add user authentication" → `add-user-auth`).
+1. 看 `.viberigor/changes/`（不含 `archive/`）里有没有同一件事的目录。有就在它上面继续。
+2. 没有就新建：变更名用小写英文加短横线描述这件事，如 `reset-password-by-email`；首版建设中的变更直接用 `roadmap.md` 里的名称。目录里先只放 `change.yaml`。
+3. 需求来自文档时，按格式说明把原文存进 `source/`，再写提案。原文里有客户数据、密钥这类不该进仓库的内容时先停下问。
 
-   Ask before creating anything when an ambiguity would change scope, observable behavior, compatibility or acceptance criteria. For minor details, make a reasonable assumption and record it in the artifact.
+### 2. 调查
 
-   **When the user provides a requirements document**, it is the input: do not re-ask what it already settles. Read it in full, list what it leaves out or leaves vague against the proposal's required sections, and list where it contradicts the main specs, the architecture docs or the code's actual behavior. Ask only about those gaps and conflicts. Once the change directory exists, copy the document into its `source/` directory as described in the format reference; if it contains customer data, secrets or anything else that should not enter the repository, stop and ask the user before copying.
+文件里的每个判断都要有出处。动笔前把下面几个问题查到能回答为止：
 
-2. **Find or create the change directory**
+| 问题 | 后面谁要用 |
+|---|---|
+| 这次会碰到哪些模块和文件？ | 提案的 Impact、设计的影响分析 |
+| 这块现在实际是怎么工作的，有哪些测试守着？ | 需保留的现有行为、回归范围 |
+| `.viberigor/specs/` 里哪些规格管着这块？每份读完整，包括场景 | 能力清单里哪些算新增、哪些算修改 |
+| 以前的变更在这块踩过什么坑？（阶段 2，查归档的 `knowledge.md`） | 设计的 Context |
 
-   Look in `.viberigor/changes/` (ignore `archive/`). If a change with this name exists, continue it; do not create a second one. Otherwise create `.viberigor/changes/<change-name>/` with `change.yaml` as described in the format reference. Do not create other directories ahead of time; `.viberigor/specs/` and `.viberigor/changes/archive/` appear when a sync or an archive first writes into them.
+四个问题都有了带依据的答案（文件和行号、测试名），或者明确标了"未核实"，调查才算结束。
 
-3. **Inspect the project before drafting**
+### 3. 写文件
 
-   Read the relevant implementation, nearby tests, configuration and docs. Read every main spec in `.viberigor/specs/` that looks related, in full, including scenarios. Ground scope, approach and tasks in what you find; separate observed behavior from assumptions; surface conflicts with existing specs instead of silently picking a side. Do this discovery now rather than leaving "explore the codebase" as a task.
+- 用 `templates/` 里对应的骨架，各小节怎么写见格式说明。
+- 门禁确认的是用户最后看到的那一版文件。写阶段 2、3 的文件时，以磁盘上已确认的提案和设计为准，和它们对不上的地方先回去问，不要在新文件里悄悄改口径。
+- 每写好一个文件（规格变更是每个能力一份），就在执行记录的步骤表里登记一次，新会话接手时能看出做到了哪里。
 
-4. **Write each requested artifact, in order**
+### 4. 交给阶段小结
 
-   Before each one, re-read the artifacts it depends on from disk. Use the matching template for structure and follow the rules below. Confirm the file exists after writing, then say "Created <artifact>".
+阶段小结要让用户能直接做出门禁决定，所以按决定来组织：
 
-5. **Report**
+- **请用户确认的**：阶段 1 是范围和验收条件，阶段 2 是方案和其中的高风险取舍，阶段 3 是任务顺序。每项指到文件里的具体小节，不复述全文。
+- **请用户裁决的**：标了"假设"的地方、标了"未核实"的结论、需求和现状对不上的地方。
+- **产物**栏只列文件路径；本阶段有意没写的文件（如 `skip_specs` 时的规格变更）写一句原因。
 
-   The change name and location, each artifact written with one line on its content, any artifact skipped and why, and what is still open.
+## 停下询问用户
 
-## Artifact rules
+- 某个模糊点会改变提案里 Acceptance Criteria 或 Existing Behavior To Preserve 的任何一条写法。不会改变它们的，自己定下来，在用到它的那一节注明"假设：…"，并在阶段小结的"未解决"里列出。
+- 需求描述和代码的实际行为、正式规格或架构文档对不上，又查不出哪边是对的。
+- 设计里还有会改动任务的问题，却已经到了写任务清单的时候。
+- 原文里有不该进仓库的内容。
+- 有一个名字相近的已有变更，判断不了是不是同一件事。
 
-**proposal.md**
+## 常见错误
 
-- Why in one or two sentences. What Changes as specific bullets, breaking changes marked **BREAKING**.
-- Classification, Existing Behavior To Preserve and Acceptance Criteria are filled in; each acceptance criterion can be checked by a test, a command or an observable result.
-- Capabilities is the contract with the specs: every capability listed gets a spec file. Reuse an existing capability's exact path rather than adding a near-duplicate. List a capability as modified only when its requirements change, not just its implementation.
-- No capability at all means the change alters no behavior: set `skip_specs: true` in `change.yaml`.
-- Written from a requirements document: fill in Source with the document's path under `source/`, its date or version, and what the clarifying questions added. Existing Behavior To Preserve is checked against the architecture docs and the code, not copied from the document. Without a document, delete the Source section.
-- One to two pages. How it is built belongs in `design.md`.
+| 想法 | 实际 |
+|---|---|
+| "需求里说要做出来，规划写完就开始实现" | 规划和实现之间隔着用户确认，写完就停 |
+| "这个能力的名字不顺眼，换个新的" | 同一行为分散在两个能力里，以后没人知道该改哪份；已有能力照用原路径 |
+| "代码改了，所以这个能力算修改" | 只有需求层面的行为变了才算 |
+| "这次不改行为，但没有规格变更看着不完整" | 设 `skip_specs: true`；编出来的需求会被合并进正式规格 |
+| "修改需求时只写改动的那句" | 正式规格里的需求块会被整块替换，缺的部分就没了 |
+| "最后加一组任务统一写测试" | 阶段 4 每个任务都先写测试，测试属于各自的任务 |
 
-**specs**
+## 完成标准
 
-- One delta file per capability in the proposal, written one at a time; say which capability before each. Do not rewrite a delta that already exists unless asked.
-- For a modified capability, confirm the path exists under `.viberigor/specs/` and follow the MODIFIED rules in the format reference.
-
-**design.md**
-
-- Fill every section of the template; write "None" rather than deleting a section, except Checkpoints (L3 and above only) and Open Questions.
-- Decisions state why this over the alternatives. Open Questions holds only unknowns that can wait; anything that would change the specs, the approach or the tasks is resolved with the user now.
-
-**tasks.md**
-
-- Check `design.md` for open questions that would change what gets built and resolve them first.
-- Every task has `Files`, `Steps` and `Verify` detail bullets, and `Depends on` when it has prerequisites. `Verify` names the exact command, test or observable result. Detail bullets never use checkboxes.
-- Order by dependency. Keep each task small enough to finish and verify on its own.
-- A task that changes no behavior says `No test needed: <reason>`.
-
-## Guardrails
-
-- Planning only: no project code, no implementation.
-- Re-read dependency artifacts from disk, not from memory of the conversation.
-- Never write a main spec under `.viberigor/specs/` from this skill; main specs change only through `vr-spec-sync` or `vr-spec-archive`.
-- If the project's rules or context files constrain an artifact, apply them without copying their text into it.
+- [ ] 只写了当前阶段要求的文件，没有改业务代码，也没有改 `.viberigor/specs/` 下的正式规格。
+- [ ] 提案的必填小节都已填写，每条验收条件都能用测试、命令或看得见的结果检查。
+- [ ] 提案里列出的每个能力都有对应的规格变更，或 `change.yaml` 设了 `skip_specs: true`。
+- [ ] 设计里没有会改动任务的未决问题。
+- [ ] 每个任务都有 `Files`、`Steps`、`Verify`，`Steps` 是能直接执行的动作，前置任务排在前面。
+- [ ] 写好的文件都登记进了执行记录。

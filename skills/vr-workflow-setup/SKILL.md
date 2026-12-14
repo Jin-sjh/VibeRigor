@@ -28,7 +28,7 @@ description: 为新项目或历史项目配置规格驱动的工程流程：一�
 
 ## 3. 生成项目版 Engine、模板和索引
 
-1. 把 Engine 写到 `.viberigor/workflow/engine.md`，逐字保留，只做这几处改动：删掉开头说明项目化做法的那一段；“表里的 Skill 都在本仓库的 `skills/` 下……见 `UPSTREAM.md`”一句改成“表里的 Skill 装在 `<目标 Agent 的项目技能目录>`”；对照表删去安装核对里记为缺失的行，并在表后列出这些缺口。
+1. 把 Engine 写到 `.viberigor/workflow/engine.md`，逐字保留，只做这几处改动：删掉开头说明项目化做法的那一段；“表里的 Skill 都在本仓库的 `skills/` 下，随安装一起装进项目”一句改成“表里的 Skill 装在 `<目标 Agent 的项目技能目录>`”；对照表删去安装核对里记为缺失的行，并在表后列出这些缺口。
 2. 把 `assets/` 下的模板复制到 `.viberigor/workflow/templates/`：验证记录、经验记录、架构、测试基线、PR 描述；新项目另加 PRD 和首版拆分，历史项目另加项目概况。项目已有 PR 模板时（如 `.github/pull_request_template.md`、`.github/PULL_REQUEST_TEMPLATE/`、`.gitlab/merge_request_templates/`）不复制 PR 描述模板，在“项目命令与文档位置”里登记项目的模板，也不在 `.github/` 等平台目录下新建模板。
 3. 生成 `.viberigor/README.md`，列出各份正文的位置和读取顺序。尚未产生的文件（如前置阶段的产物）不列，等前置阶段的收尾步骤再补。
 

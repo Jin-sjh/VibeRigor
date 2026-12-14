@@ -18,4 +18,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # On pull requests GITHUB_BASE_REF is the target branch: version checks only run for main.
       - run: node tools/check.mjs

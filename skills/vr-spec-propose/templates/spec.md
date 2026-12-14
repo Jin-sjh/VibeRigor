@@ -1,13 +1,13 @@
 # Spec Delta
 
 ## Purpose
-<!-- New capabilities only: one or two sentences (50+ characters) on what this capability is for. Delete this section for an existing capability. -->
+<!-- 规格同步会把这一节原样放进新建的正式规格，作为它的开头说明（至少 50 个字符）。给已有能力写规格变更时，这一节不起作用，删掉。 -->
 
 ## ADDED Requirements
 
-### Requirement: <!-- requirement name -->
-<!-- One behavior, stated with SHALL or MUST, 500 characters or fewer. -->
+### Requirement: <!-- 需求名 -->
+<!-- 一个能单独判定通过或失败的行为，用 SHALL 或 MUST 陈述，500 字符以内。 -->
 
-#### Scenario: <!-- scenario name -->
-- **WHEN** <!-- condition -->
-- **THEN** <!-- expected outcome -->
+#### Scenario: <!-- 场景名 -->
+- **WHEN** <!-- 触发条件 -->
+- **THEN** <!-- 预期结果 -->
