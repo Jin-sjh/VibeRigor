@@ -56,6 +56,6 @@
 
 按 `roadmap.md` 的顺序，每个变更走一遍 [任务流程](task-workflow.md)，变更名用 `roadmap.md` 里的名称。变更的阶段 1 通过后在 `roadmap.md` 里把它标为“进行中”，交付并归档后标为“已完成”，再开始下一个。
 
-第一个变更交付后建立测试基线：执行构建、类型检查、Lint 和全部测试，按 [测试基线模板](../assets/baseline-template.md) 写 `.viberigor/artifacts/project/context/baseline.md`。此后每个变更交付时更新它，用来区分新增失败和已知失败。第一个变更交付后命令才齐全，这时按“收尾”一节同样的做法，再更新一次流程正文的命令表、索引和项目规则的验证命令。
+第一个变更交付后用测试基线能力建立测试基线：执行构建、类型检查、Lint 和全部测试，按 [测试基线模板](../assets/baseline-template.md) 写 `.viberigor/artifacts/project/context/baseline.md`。此后每个变更交付时更新它，用来区分新增失败和已知失败。第一个变更交付后命令才齐全，这时按“收尾”一节同样的做法，再更新一次流程正文的命令表、索引和项目规则的验证命令。
 
 范围或架构在建设中发生变化时，先更新 `prd.md`、`architecture.md` 和 `roadmap.md` 并得到用户确认，再继续。

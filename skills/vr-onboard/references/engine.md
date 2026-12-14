@@ -88,14 +88,14 @@ L0 和 L1 任务整个任务只输出一次小结。
 
 | 能力 | Skill | 何时用 |
 |---|---|---|
-| 代码审查 | `vr-requesting-code-review` | 默认；范围是任务起点到当前 `HEAD` 的提交 |
-| 存量审查 | `vr-code-review-and-quality` | 历史项目的系统性审查 |
-| 处理审查意见 | `vr-receiving-code-review` | 收到审查意见后 |
-| 浏览器测试 | `vr-browser-testing-with-devtools` | Web 产品的真实路径 QA；需要目标 Agent 有浏览器工具 |
-| Git 与版本 | `vr-git-workflow-and-versioning` | 提交、分支、PR、版本 |
-| 上线准备 | `vr-shipping-and-launch` | 需要上线检查和回退条件 |
+| 代码审查 | `vr-code-review` | 阶段 5 审查任务起点到当前 `HEAD` 的提交；核实并处理收到的审查意见；历史项目的系统性审查 |
+| 浏览器测试 | `vr-browser-qa` | Web 产品的真实路径 QA；需要目标 Agent 有浏览器工具 |
+| Git 与版本 | `vr-git` | 提交、分支、PR、合并、版本与发布；阶段 5 核对提交信息 |
+| 上线准备 | `vr-launch` | 变更要发到生产：阶段 2 写放量和回退方案，阶段 5 演练，阶段 6 按方案发布；L4 和系统迁移必用 |
+| 代码库扫描 | `vr-codebase-scan` | 历史项目前置阶段 1，还原主链路并写项目概况 |
+| 测试基线 | `vr-test-baseline` | 历史项目前置阶段 3、新项目第一个变更交付后建立基线；每次交付后更新 |
 
-以下工作没有专门的 Skill，由主执行者按工程流程直接做：代码库扫描、架构还原、测试基线、经验记录。
+以下工作没有专门的 Skill，由主执行者按工程流程直接做：架构还原、经验记录。
 
 ## 选择规则
 
