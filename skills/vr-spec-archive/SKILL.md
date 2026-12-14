@@ -65,7 +65,7 @@ description: 关闭一个已交付的变更：核对需求目录是否自足、�
 ### 6. 移动
 
 1. 移动前最后查一次目标是否存在；存在就停下，报告这次已经同步过哪些正式规格。
-2. 需要时建 `.viberigor/changes/archive/`，把整个需求目录移到目标位置，`change.yaml`、`source/`、`verification.md`、`knowledge.md` 一起走。只移动，不删除，不改归档里任何文件的内容。
+2. 需要时建 `.viberigor/changes/archive/`，把整个需求目录移到目标位置，`change.yaml`、`source/`、`verification.md`、`knowledge.md` 一起走。只移动，不删除，不改归档里任何文件的内容。项目是 Git 仓库时用 `git mv` 保留历史；目录里有还没跟踪的文件（如刚写的 `knowledge.md`）时先 `git add` 再移动。
 3. 移动后确认原位置已不存在、目标位置文件齐全。
 
 ### 7. 交回阶段 7
