@@ -31,7 +31,7 @@ L0 和 L1 任务整个任务只输出一次小结。
 
 ## 能力对照表
 
-表里的 Skill 都在本仓库的 `skills/` 下，随安装一起装进项目。上游来源见仓库根目录的 `UPSTREAM.md`。
+表里的 Skill 都在本仓库的 `skills/` 下，随安装一起装进项目。
 
 ### 需求与产品
 
@@ -75,14 +75,14 @@ L0 和 L1 任务整个任务只输出一次小结。
 
 | 能力 | Skill |
 |---|---|
-| 前端工程 | `vr-frontend-ui-engineering` |
-| 代码简化 | `vr-code-simplification` |
-| 迁移 | `vr-deprecation-and-migration` |
-| 性能优化 | `vr-performance-optimization` |
-| 安全加固 | `vr-security-and-hardening` |
-| 流水线 | `vr-ci-cd-and-automation` |
-| 可观测性 | `vr-observability-and-instrumentation` |
-| 无障碍 | `vr-accessibility-engineering` |
+| 前端工程 | `vr-frontend` |
+| 代码简化 | `vr-simplify` |
+| 迁移 | `vr-migration` |
+| 性能优化 | `vr-performance` |
+| 安全加固 | `vr-security` |
+| 流水线 | `vr-ci-cd` |
+| 可观测性 | `vr-observability` |
+| 无障碍 | `vr-accessibility` |
 
 ### 验证与交付
 

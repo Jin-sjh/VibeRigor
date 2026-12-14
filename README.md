@@ -277,7 +277,7 @@ Agent 会问清项目类型（新项目或历史项目），核对 Skill 是否�
 | [vr-workflow-setup](skills/vr-workflow-setup/SKILL.md) | 配置工程流程：前置阶段加七阶段任务流程 |
 | [vr-rule-system](skills/vr-rule-system/SKILL.md) | 建设 L1 工具检查、L2 目录规则、L3 全局正文与专题 |
 | [vr-issue-capture](skills/vr-issue-capture/SKILL.md) | 记下开发中发现的范围外缺陷，交付时经同意提交到问题跟踪系统 |
-| 其余 `vr-` 开头的 Skill | 流程各阶段用到的能力，来自上游开源项目并做了适配，见 [上游映射表](UPSTREAM.md) |
+| 其余 `vr-` 开头的 Skill | 流程各阶段用到的能力，均为原创；编写时参考的开源项目见 [致谢](ACKNOWLEDGEMENTS.md) |
 
 ## 工作原理
 
@@ -315,4 +315,4 @@ node tools/check.mjs
 
 ## 许可证
 
-本仓库以 [MIT](LICENSE) 许可证发布。收录的第三方 Skill 的来源与各自的许可证见 [上游映射表](UPSTREAM.md)。
+本仓库以 [MIT](LICENSE) 许可证发布。所有 Skill 均为原创，编写时参考的开源项目见 [致谢](ACKNOWLEDGEMENTS.md)。

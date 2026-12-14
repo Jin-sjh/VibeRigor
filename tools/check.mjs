@@ -1,4 +1,4 @@
-// Repository self-check: skills, the Engine table, the upstream map and links must agree.
+// Repository self-check: skills, the Engine table, the acknowledgements and links must agree.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -59,14 +59,12 @@ const engineFile = join(skillsDir, 'vr-onboard', 'references', 'engine.md');
 const engineSkills = new Set([...read(engineFile).matchAll(/`(vr-[a-z0-9-]+)`/g)].map(m => m[1]));
 for (const skill of engineSkills) if (!skillSet.has(skill)) fail(engineFile, `Engine names "${skill}", which is not in skills/`);
 
-// 3. UPSTREAM.md: the "映射" table lists the skills that still hold adapted text; every other skill is ours.
-const upstreamFile = join(root, 'UPSTREAM.md');
-const mappingSection = read(upstreamFile).split(/^## /m).find(part => part.startsWith('映射')) ?? '';
-const mapped = new Set([...mappingSection.matchAll(/^\| `(vr-[a-z0-9-]+)` \|/gm)].map(m => m[1]));
-for (const skill of mapped) if (!skillSet.has(skill)) fail(upstreamFile, `row "${skill}" has no directory in skills/`);
-for (const skill of SETUP) if (mapped.has(skill)) fail(upstreamFile, `"${skill}" is our own skill and must not be listed`);
-// Rewritten skills: original, and neither a setup skill nor still in the mapping table.
-const rewritten = new Set(skills.filter(skill => !SETUP.has(skill) && !mapped.has(skill)));
+// 3. ACKNOWLEDGEMENTS.md lists skills that drew ideas from upstream projects; every listed skill must exist.
+const ackFile = join(root, 'ACKNOWLEDGEMENTS.md');
+const acknowledged = new Set([...read(ackFile).matchAll(/^\| `(vr-[a-z0-9-]+)`/gm)].map(m => m[1]));
+for (const skill of acknowledged) if (!skillSet.has(skill)) fail(ackFile, `row "${skill}" has no directory in skills/`);
+// Every skill except the setup skills follows the template.
+const rewritten = new Set(skills.filter(skill => !SETUP.has(skill)));
 
 // 3a. Rewritten skills follow the template and name no other skill.
 for (const skill of rewritten) {
@@ -155,5 +153,5 @@ if (errors.length) {
   console.error(`\n${errors.length} problem(s).`);
   process.exitCode = 1;
 } else {
-  console.log(`OK: ${skills.length} skills, ${engineSkills.size} named in the Engine table, ${mapped.size} mapped to upstream, ${rewritten.size} rewritten, version ${version}.${skipped}`);
+  console.log(`OK: ${skills.length} skills, ${engineSkills.size} named in the Engine table, ${rewritten.size} following the template, version ${version}.${skipped}`);
 }
