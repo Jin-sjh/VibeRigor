@@ -30,7 +30,7 @@ const read = file => readFileSync(file, 'utf8');
 
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
-    if (entry.name === '.git' || entry.name === 'node_modules') return [];
+    if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === 'dist') return [];
     const path = join(dir, entry.name);
     return entry.isDirectory() ? walk(path) : [path];
   });
@@ -90,6 +90,8 @@ for (const file of walk(root).filter(f => f.endsWith('.md'))) {
   const text = read(file);
   const prose = withoutFences(text);
   const inSkills = file.startsWith(skillsDir);
+  // Files of the Agensi pack link to paths inside the pack; tools/pack-agensi.mjs checks them there.
+  if (file.startsWith(join(root, 'packaging', 'agensi'))) continue;
 
   for (const [, target] of prose.matchAll(/\]\(([^)\s]+)\)/g)) {
     if (/^(https?:|mailto:|#)/.test(target) || /[<>{}]/.test(target)) continue;
