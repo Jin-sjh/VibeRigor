@@ -22,6 +22,48 @@
 
 删除和改名只在主版本里做。
 
+## 1.0.0
+
+- **变化**：Skill 库全部重写为原创，按流程职责重新划分并改用短名，共 35 个。几个能力合并成一个 Skill：构想打磨和需求探索合成构想探索，三个代码审查 Skill 合成代码审查，测试驱动和增量实施合成任务执行，模块设计吸收了存量架构分析。新增代码库扫描（`vr-codebase-scan`）和测试基线（`vr-test-baseline`），这两项工作以前由主执行者直接做。Engine 对照表、流程正文和项目规则模板随之更新：阶段 2 写明前端、代码简化、可观测性、上线准备的入口，阶段 5 写明 CI 的等价命令在本地跑、CI 结果在阶段 6 推送后读取，项目规则模板的“规则维护”增加一条规则与代码冲突时停下请人裁定。需求目录和正式规格的文件格式不变，已有产物不用迁移。
+- **删除的 Skill**：
+  - `vr-context-engineering`（内容并入 `vr-rule-system`）
+- **改名的 Skill**：
+  - `vr-idea-refine` → `vr-explore`
+  - `vr-spec-explore` → `vr-explore`
+  - `vr-grilling` → `vr-clarify`
+  - `vr-brainstorming` → `vr-design-options`
+  - `vr-doubt-driven-development` → `vr-critique`
+  - `vr-domain-modeling` → `vr-domain-model`
+  - `vr-codebase-design` → `vr-module-design`
+  - `vr-improve-codebase-architecture` → `vr-module-design`
+  - `vr-api-and-interface-design` → `vr-interface-design`
+  - `vr-documentation-and-adrs` → `vr-decision-record`
+  - `vr-source-driven-development` → `vr-official-docs`
+  - `vr-planning-and-task-breakdown` → `vr-task-breakdown`
+  - `vr-test-driven-development` → `vr-implement`
+  - `vr-incremental-implementation` → `vr-implement`
+  - `vr-systematic-debugging` → `vr-debug`
+  - `vr-verification-before-completion` → `vr-verify-done`
+  - `vr-requesting-code-review` → `vr-code-review`
+  - `vr-receiving-code-review` → `vr-code-review`
+  - `vr-code-review-and-quality` → `vr-code-review`
+  - `vr-browser-testing-with-devtools` → `vr-browser-qa`
+  - `vr-git-workflow-and-versioning` → `vr-git`
+  - `vr-shipping-and-launch` → `vr-launch`
+  - `vr-frontend-ui-engineering` → `vr-frontend`
+  - `vr-code-simplification` → `vr-simplify`
+  - `vr-deprecation-and-migration` → `vr-migration`
+  - `vr-performance-optimization` → `vr-performance`
+  - `vr-security-and-hardening` → `vr-security`
+  - `vr-ci-cd-and-automation` → `vr-ci-cd`
+  - `vr-observability-and-instrumentation` → `vr-observability`
+  - `vr-accessibility-engineering` → `vr-accessibility`
+- **迁移事项**：
+  1. 在 L3 规则索引和各专题文件里，把上面“改名的 Skill”里出现的旧名换成新名。改前按“更新前对比”核对哈希，`CHANGED` 的停下问用户；只换名字，其余内容不动。写入后登记。
+  2. 全局规则正文的“规则维护”一节，在“一条规范只保留一份权威正文”那一条之后加一条：“工作中发现规则与代码不符或规则之间矛盾时，不自行选一边，停下列出双方和出处请人裁定，裁定后修正规则或把代码偏离记为待修。”已经有同义条目的不加。改前核对哈希，写入后登记。
+  3. 执行记录、归档的需求目录和 `knowledge.md` 里出现的旧名不改，它们是历史记录。
+- **进行中的任务**：无。先把进行中的任务走到归档再升级。
+
 ## 0.6.0
 
 - **变化**：提交信息格式成为每个项目都接入的 L1 检查：`vr-rule-system` 新增检查脚本和“提交信息检查”一文，接本地 `commit-msg` hook 和 CI。任务流程的提交约定写明格式的出处和检查被拒时的做法，任务开始前核对检查已启用，阶段 5 增加一步核对本任务的提交信息。验证记录模板的“回归验证”增加“提交信息”一行。
