@@ -24,6 +24,12 @@ Codex：
 npx --yes skills add Jin-sjh/VibeRigor --skill "*" --agent codex --copy -y
 ```
 
+OpenCode：
+
+```sh
+npx --yes skills add Jin-sjh/VibeRigor --skill "*" --agent opencode --copy -y
+```
+
 Qoder（中国版把取值换成 `qoder-cn`）：
 
 ```sh
