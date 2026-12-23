@@ -68,7 +68,9 @@ npx --yes skills add Jin-sjh/VibeRigor --skill "*" --agent claude-code qoder --c
 
 码道 CodeArts Agent：
 
+```sh
 npx --yes skills add Jin-sjh/VibeRigor --skill "*" --agent codearts-agent --copy -y
+```
 
 
 ## 其他 Agent
