@@ -66,6 +66,11 @@ npx --yes skills add Jin-sjh/VibeRigor --skill "*" --agent codebuddy --copy -y
 npx --yes skills add Jin-sjh/VibeRigor --skill "*" --agent claude-code qoder --copy -y
 ```
 
+码道 CodeArts Agent：
+
+npx --yes skills add Jin-sjh/VibeRigor --skill "*" --agent codearts-agent --copy -y
+
+
 ## 其他 Agent
 
 把下面指令里的 `<取值>` 换成表中的 `--agent` 取值：
